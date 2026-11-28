@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T05:56:37+09:00",
+  "generatedAt": "2026-11-29T07:50:34+09:00",
   "policy": "unified-search-v3-private-source-labelled-user-judgment",
   "canonicalOfficialJobs": 14910,
   "canonicalFoundationOfficialJobs": 9,
@@ -24,17 +24,17 @@
       "count": 264,
       "rawCandidateCount": 564,
       "excludedFromUnifiedCount": 300,
-      "lastVerifiedAt": "2026-11-28T23:12:49+09:00",
+      "lastVerifiedAt": "2026-11-29T07:00:00+09:00",
       "verificationFreshness": {
-        "state": "stale",
-        "ageHours": 6.73,
+        "state": "fresh",
+        "ageHours": 0.84,
         "maxAgeHours": 6,
-        "evidenceAt": "2026-11-28T23:12:49+09:00"
+        "evidenceAt": "2026-11-29T07:00:00+09:00"
       },
       "missingAfterCount": 0,
       "detailErrorCount": 0,
       "publicationPolicy": "live-only-closed-excluded-14d-unknown-window",
-      "unverifiedLinkCount": 110,
+      "unverifiedLinkCount": 116,
       "displayedAsPrivate": 264
     },
     "cleaneye": {
@@ -50,7 +50,7 @@
       "lastVerifiedAt": "2026-10-13T18:36:07+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1115.34,
+        "ageHours": 1117.24,
         "maxAgeHours": 24,
         "evidenceAt": "2026-10-13T18:36:07+09:00"
       },
@@ -70,12 +70,12 @@
       "count": 4086,
       "rawCandidateCount": 4086,
       "excludedFromUnifiedCount": 0,
-      "lastVerifiedAt": "2026-11-29T02:07:07+09:00",
+      "lastVerifiedAt": "2026-11-29T06:53:18+09:00",
       "verificationFreshness": {
         "state": "fresh",
-        "ageHours": 3.83,
+        "ageHours": 0.96,
         "maxAgeHours": 6,
-        "evidenceAt": "2026-11-29T02:06:56+09:00"
+        "evidenceAt": "2026-11-29T06:53:08+09:00"
       },
       "missingAfterCount": 0,
       "detailErrorCount": 0,
@@ -96,7 +96,7 @@
       "lastVerifiedAt": "2026-11-29T05:22:06+09:00",
       "verificationFreshness": {
         "state": "fresh",
-        "ageHours": 0.58,
+        "ageHours": 2.47,
         "maxAgeHours": 6,
         "evidenceAt": "2026-11-29T05:22:06+09:00"
       },
@@ -119,7 +119,7 @@
       "lastVerifiedAt": "2026-11-29T05:12:57+09:00",
       "verificationFreshness": {
         "state": "fresh",
-        "ageHours": 0.73,
+        "ageHours": 2.63,
         "maxAgeHours": 6,
         "evidenceAt": "2026-11-29T05:12:57+09:00"
       },
@@ -142,7 +142,7 @@
       "lastVerifiedAt": "2026-10-12T18:48:38+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1139.13,
+        "ageHours": 1141.03,
         "maxAgeHours": 12,
         "evidenceAt": "2026-10-12T18:48:38+09:00"
       },
@@ -165,7 +165,7 @@
       "lastVerifiedAt": "2026-10-12T02:45:15+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1155.19,
+        "ageHours": 1157.09,
         "maxAgeHours": 12,
         "evidenceAt": "2026-10-12T02:45:15+09:00"
       },
@@ -185,7 +185,6 @@
   "allPublicationEnabledSourcesHealthy": true,
   "allPublicationEnabledSourcesFresh": false,
   "stalePrivateSources": [
-    "lessoninfo",
     "cleaneye",
     "seekle",
     "boramyc"
@@ -201,16 +200,16 @@
     "publishedSourceOccurrencesBeforeDedup": 264,
     "sourceStatusCounts": {
       "closed": 1,
-      "current": 156,
+      "current": 150,
       "deadline-unknown": 285,
       "excluded": 2,
       "out-of-scope": 13,
-      "unverified-link": 107
+      "unverified-link": 113
     },
     "selectedStatusCounts": {
-      "current": 156,
+      "current": 150,
       "out-of-scope": 1,
-      "unverified-link": 107
+      "unverified-link": 113
     },
     "excludedStatusCounts": {
       "closed": 1,
@@ -218,11 +217,11 @@
       "excluded": 2,
       "out-of-scope": 12
     },
-    "selectedWithVerifiedDirectUrl": 151,
-    "selectedWithoutVerifiedDirectUrl": 113,
-    "sourceLabeledCurrentSelected": 156,
+    "selectedWithVerifiedDirectUrl": 145,
+    "selectedWithoutVerifiedDirectUrl": 119,
+    "sourceLabeledCurrentSelected": 150,
     "unknownDeadlineExcluded": 285,
-    "unverifiedLinkSelected": 107,
+    "unverifiedLinkSelected": 113,
     "notice": "Source status/current and selected counts do not prove an open vacancy or clickable application destination.",
     "displayedAsPrivateAfterDedup": 264
   }
