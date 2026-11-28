@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-11-28T23:23:28+09:00",
-  "startedAt": "2026-11-28T23:14:59+09:00",
+  "generatedAt": "2026-11-29T07:10:44+09:00",
+  "startedAt": "2026-11-29T07:02:51+09:00",
   "policy": "lessoninfo-culture-cold-link-v2",
   "healthy": true,
-  "totalInputJobs": 156,
+  "totalInputJobs": 150,
   "expiredCultureRemoved": 0,
   "expiredCultureExamples": [],
-  "eligibleCultureRows": 153,
-  "verifiedCultureRows": 151,
-  "verifiedOfficialRows": 150,
-  "verifiedLessoninfoRows": 1,
+  "eligibleCultureRows": 147,
+  "verifiedCultureRows": 145,
+  "verifiedOfficialRows": 143,
+  "verifiedLessoninfoRows": 2,
   "unverifiedCultureRows": 2,
   "verificationMissingCount": 0,
   "verificationMissingExamples": [],
@@ -17,15 +17,15 @@
     "culture:id:94673"
   ],
   "reasonCounts": {
-    "cold-browser-official-title-match": 55,
-    "cold-browser-id-title-match": 1,
-    "cold-browser-artmore-id-title-match": 95,
+    "cold-browser-id-title-match": 2,
+    "cold-browser-official-title-match": 54,
+    "cold-browser-artmore-id-title-match": 89,
     "cold-browser-route-mismatch": 2
   },
-  "artmoreFallbackAttemptedRows": 97,
-  "artmoreFallbackRecoveredRows": 95,
+  "artmoreFallbackAttemptedRows": 91,
+  "artmoreFallbackRecoveredRows": 89,
   "artmoreFallbackOutcomeCounts": {
-    "recovered": 95,
+    "recovered": 89,
     "artmore-title-mismatch": 2
   },
   "artmoreFallbackPolicy": "exact-rec-idx+detail-route+title+cold-mobile-v1"
