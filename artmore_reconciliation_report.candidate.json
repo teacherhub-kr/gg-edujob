@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-11-28T18:08:15+09:00",
+  "generatedAt": "2026-11-28T23:25:52+09:00",
   "source": "아트모아",
   "policy": "artmore-active-browser-v1-candidate",
   "publicationEnabled": false,
-  "healthy": true,
-  "traversalComplete": true,
-  "candidateIdCount": 213,
-  "publishedIdCount": 213,
+  "healthy": false,
+  "traversalComplete": false,
+  "candidateIdCount": 170,
+  "publishedIdCount": 170,
   "missingAfterCount": 0,
   "missingAfter": [],
   "sourceReports": [
@@ -269,87 +269,14 @@
           "lastId": null
         }
       ]
-    },
-    {
-      "region": "경기",
-      "code": "2083",
-      "pagesVisited": 10,
-      "ids": 43,
-      "pages": [
-        {
-          "page": 1,
-          "rowCount": 9,
-          "newIdCount": 9,
-          "firstId": "95866",
-          "lastId": "95822"
-        },
-        {
-          "page": 2,
-          "rowCount": 9,
-          "newIdCount": 9,
-          "firstId": "95782",
-          "lastId": "95646"
-        },
-        {
-          "page": 3,
-          "rowCount": 7,
-          "newIdCount": 7,
-          "firstId": "95654",
-          "lastId": "95422"
-        },
-        {
-          "page": 4,
-          "rowCount": 8,
-          "newIdCount": 8,
-          "firstId": "95292",
-          "lastId": "95207"
-        },
-        {
-          "page": 5,
-          "rowCount": 2,
-          "newIdCount": 2,
-          "firstId": "95216",
-          "lastId": "94937"
-        },
-        {
-          "page": 6,
-          "rowCount": 1,
-          "newIdCount": 1,
-          "firstId": "94781",
-          "lastId": "94781"
-        },
-        {
-          "page": 7,
-          "rowCount": 1,
-          "newIdCount": 1,
-          "firstId": "94583",
-          "lastId": "94583"
-        },
-        {
-          "page": 8,
-          "rowCount": 3,
-          "newIdCount": 3,
-          "firstId": "94374",
-          "lastId": "94062"
-        },
-        {
-          "page": 9,
-          "rowCount": 3,
-          "newIdCount": 3,
-          "firstId": "93910",
-          "lastId": "93639"
-        },
-        {
-          "page": 10,
-          "rowCount": 0,
-          "newIdCount": 0,
-          "firstId": null,
-          "lastId": null
-        }
-      ]
     }
   ],
-  "errors": [],
+  "errors": [
+    {
+      "region": "경기",
+      "error": "RuntimeError: direct region contract not preserved for 경기: area=[] current="
+    }
+  ],
   "regionsAllowed": [
     "서울",
     "경기"
