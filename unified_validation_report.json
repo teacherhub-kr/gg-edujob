@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-11-30T03:25:13+09:00",
+  "generatedAt": "2026-11-30T04:15:42+09:00",
   "healthy": true,
-  "total": 9050,
+  "total": 9046,
   "official": 4412,
-  "privateDisplayed": 4638,
+  "privateDisplayed": 4634,
   "enabledPrivateSources": [
     "lessoninfo",
     "cleaneye",
@@ -14,8 +14,8 @@
     "boramyc"
   ],
   "degradedPrivateSources": [],
-  "privateStableIds": 4638,
-  "privateRepresentedDirectly": 4638,
+  "privateStableIds": 4634,
+  "privateRepresentedDirectly": 4634,
   "privateRepresentedByOfficial": 0,
   "missingPrivateIds": 0,
   "missingPrivateBySource": {
@@ -46,7 +46,7 @@
   "futurePrivateDates": 0,
   "nonDirectPrivateLinks": 0,
   "nonDirectPrivateLinkExamples": [],
-  "verifiedLessoninfoCultureLinks": 148,
+  "verifiedLessoninfoCultureLinks": 146,
   "verifiedLessoninfoCultureLinkExamples": [
     {
       "source": "lessoninfo",
@@ -169,8 +169,13 @@
       "resolvedUrlType": "official"
     }
   ],
-  "failClosedLessoninfoCultureLinks": 112,
+  "failClosedLessoninfoCultureLinks": 115,
   "failClosedLessoninfoCultureLinkExamples": [
+    {
+      "source": "lessoninfo",
+      "sourceIdentity": "culture:id:95884",
+      "title": "세종문화회관 '공연장 안내원 52기' 모집 공고"
+    },
     {
       "source": "lessoninfo",
       "sourceIdentity": "culture:id:95751",
@@ -265,14 +270,9 @@
       "source": "lessoninfo",
       "sourceIdentity": "culture:id:95643",
       "title": "문화•관광 기획자를 찾습니다(지역:공주시)"
-    },
-    {
-      "source": "lessoninfo",
-      "sourceIdentity": "culture:id:95642",
-      "title": "(CNCITY에너지) 클래식 공연스태프 모집(재스민 페스티벌/행사/단기)"
     }
   ],
-  "projectedVerifiedLessoninfoCultureLinks": 148,
+  "projectedVerifiedLessoninfoCultureLinks": 146,
   "projectedVerifiedLessoninfoCultureLinkExamples": [
     {
       "source": "lessoninfo",
@@ -413,7 +413,7 @@
   "sourceValidationPopulations": {
     "lessoninfo": {
       "rawCount": 565,
-      "currentCount": 266
+      "currentCount": 267
     },
     "cleaneye": {
       "rawCount": 18,
@@ -424,12 +424,12 @@
       "currentCount": 4086
     },
     "artmore": {
-      "rawCount": 214,
-      "currentCount": 214
+      "rawCount": 203,
+      "currentCount": 203
     },
     "gonggonggangsa": {
-      "rawCount": 74,
-      "currentCount": 71
+      "rawCount": 77,
+      "currentCount": 77
     },
     "seekle": {
       "rawCount": 7,

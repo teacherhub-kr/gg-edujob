@@ -1,13 +1,22 @@
 {
   "policy": "search-result-card-exact-detail-or-nonclickable-v2",
-  "totalRows": 9050,
-  "nonDirectBeforeRepair": 115,
+  "totalRows": 9046,
+  "nonDirectBeforeRepair": 118,
   "recoveredRows": 0,
-  "nonDirectAfterRepair": 115,
-  "cultureFoundationRows": 61,
+  "nonDirectAfterRepair": 118,
+  "cultureFoundationRows": 60,
   "cultureFoundationNonDirectRows": 16,
   "recoveredExamples": [],
   "nonDirectExamples": [
+    {
+      "sourceIdentity": "culture:id:95884",
+      "source": "레슨인포",
+      "title": "세종문화회관 '공연장 안내원 52기' 모집 공고",
+      "school": "레슨인포 구인",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
     {
       "sourceIdentity": "culture:id:95798",
       "source": "레슨인포",
@@ -333,9 +342,27 @@
       "direct": false
     },
     {
+      "sourceIdentity": "culture:id:95532",
+      "source": "레슨인포",
+      "title": "롯데뮤지엄 “사랑을 담아, 미셸 들라크루아 드림” 전시 도슨트 모집공고",
+      "school": "레슨인포 구인",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
       "sourceIdentity": "culture:id:95530",
       "source": "레슨인포",
       "title": "부산광역시 임기제공무원 임용시험 공고(클래식부산 부산오페라하우스 공연기획팀장/무대기술팀장)",
+      "school": "레슨인포 구인",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95529",
+      "source": "레슨인포",
+      "title": "2026 음악저널 편집기자(인턴) 채용 공고",
       "school": "레슨인포 구인",
       "url": "",
       "reason": "lessoninfo-generic-or-missing-id",
@@ -880,33 +907,6 @@
       "url": "",
       "reason": "lessoninfo-generic-or-missing-id",
       "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95402",
-      "source": "레슨인포",
-      "title": "(재)중랑문화재단 2026년 직원(정규직) 신규채용 공고",
-      "school": "중랑문화재단",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95395",
-      "source": "레슨인포",
-      "title": "[월간사진] 전시·콘텐츠 담당자 채용",
-      "school": "월간사진",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95392",
-      "source": "레슨인포",
-      "title": "[서울옥션] 브랜드기획팀 전시장 리셉션 및 인포데스크 인턴 상시채용 (인재 Pool 등록)",
-      "school": "서울옥션",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
     }
   ],
   "cultureFoundationExamples": [
@@ -1123,15 +1123,6 @@
       "title": "진행중 (복사) 성동문화재단(소월아트홀, 성수아트홀) 공연장안내원 모집 공고",
       "school": "성동문화재단",
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95764",
-      "reason": "artmore-rec-idx",
-      "direct": true
-    },
-    {
-      "sourceIdentity": "artmore:95766",
-      "source": "아트모아",
-      "title": "진행중 [대림문화재단] 대림미술관 크루 모집",
-      "school": "대림문화재단",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95766",
       "reason": "artmore-rec-idx",
       "direct": true
     },
