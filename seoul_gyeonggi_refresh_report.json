@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-11-29T10:50:26+09:00",
+  "generatedAt": "2026-11-29T18:04:05+09:00",
   "state": "verified",
   "policy": "seoul-gyeonggi-isolated-verified-v1",
   "counts": {
-    "gyeonggi": 14228,
-    "seoul": 681
+    "gyeonggi": 14231,
+    "seoul": 674
   },
   "supportCompleteness": {
     "lookbackDays": 90,
@@ -16,11 +16,11 @@
   "incheon": "untouched; not scanned",
   "seoulCentralIdReconciliation": {
     "verified": true,
-    "expectedSourceIds": 393,
-    "previousMissing": 30,
-    "recoveredNow": 30,
+    "expectedSourceIds": 387,
+    "previousMissing": 32,
+    "recoveredNow": 32,
     "missingAfter": 0,
-    "checkedAt": "2026-11-29T10:43:27+09:00",
+    "checkedAt": "2026-11-29T17:56:57+09:00",
     "policy": "source-native-independent-list-fail-closed-v1"
   },
   "primaryCollectorWarnings": []
