@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-11-29T11:03:34+09:00",
+  "generatedAt": "2026-11-29T12:47:10+09:00",
   "healthy": true,
-  "total": 9192,
+  "total": 9194,
   "official": 4555,
-  "privateDisplayed": 4637,
+  "privateDisplayed": 4639,
   "enabledPrivateSources": [
     "lessoninfo",
     "cleaneye",
@@ -14,8 +14,8 @@
     "boramyc"
   ],
   "degradedPrivateSources": [],
-  "privateStableIds": 4637,
-  "privateRepresentedDirectly": 4637,
+  "privateStableIds": 4639,
+  "privateRepresentedDirectly": 4639,
   "privateRepresentedByOfficial": 0,
   "missingPrivateIds": 0,
   "missingPrivateBySource": {
@@ -46,13 +46,25 @@
   "futurePrivateDates": 0,
   "nonDirectPrivateLinks": 0,
   "nonDirectPrivateLinkExamples": [],
-  "verifiedLessoninfoCultureLinks": 145,
+  "verifiedLessoninfoCultureLinks": 148,
   "verifiedLessoninfoCultureLinkExamples": [
     {
       "source": "lessoninfo",
+      "sourceIdentity": "culture:id:95886",
+      "verifiedUrl": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95886",
+      "resolvedUrlType": "official"
+    },
+    {
+      "source": "lessoninfo",
+      "sourceIdentity": "culture:id:95885",
+      "verifiedUrl": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95885",
+      "resolvedUrlType": "official"
+    },
+    {
+      "source": "lessoninfo",
       "sourceIdentity": "culture:id:95875",
-      "verifiedUrl": "https://www.lessoninfo.co.kr/culture-jobs/detail.php?id=95875&ckattempt=1",
-      "resolvedUrlType": "lessoninfo"
+      "verifiedUrl": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95875",
+      "resolvedUrlType": "official"
     },
     {
       "source": "lessoninfo",
@@ -155,22 +167,15 @@
       "sourceIdentity": "culture:id:95841",
       "verifiedUrl": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95841",
       "resolvedUrlType": "official"
-    },
-    {
-      "source": "lessoninfo",
-      "sourceIdentity": "culture:id:95840",
-      "verifiedUrl": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95840",
-      "resolvedUrlType": "official"
-    },
-    {
-      "source": "lessoninfo",
-      "sourceIdentity": "culture:id:95837",
-      "verifiedUrl": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95837",
-      "resolvedUrlType": "official"
     }
   ],
-  "failClosedLessoninfoCultureLinks": 113,
+  "failClosedLessoninfoCultureLinks": 112,
   "failClosedLessoninfoCultureLinkExamples": [
+    {
+      "source": "lessoninfo",
+      "sourceIdentity": "culture:id:95751",
+      "title": "다온갤러리에서 함께할 매니저를 구합니다"
+    },
     {
       "source": "lessoninfo",
       "sourceIdentity": "culture:id:95746",
@@ -265,20 +270,27 @@
       "source": "lessoninfo",
       "sourceIdentity": "culture:id:95642",
       "title": "(CNCITY에너지) 클래식 공연스태프 모집(재스민 페스티벌/행사/단기)"
-    },
-    {
-      "source": "lessoninfo",
-      "sourceIdentity": "culture:id:95641",
-      "title": "홍보 마케팅 / 티켓 매니지먼트 담당자"
     }
   ],
-  "projectedVerifiedLessoninfoCultureLinks": 145,
+  "projectedVerifiedLessoninfoCultureLinks": 148,
   "projectedVerifiedLessoninfoCultureLinkExamples": [
     {
       "source": "lessoninfo",
+      "sourceIdentity": "culture:id:95886",
+      "verifiedUrl": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95886",
+      "resolvedUrlType": "official"
+    },
+    {
+      "source": "lessoninfo",
+      "sourceIdentity": "culture:id:95885",
+      "verifiedUrl": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95885",
+      "resolvedUrlType": "official"
+    },
+    {
+      "source": "lessoninfo",
       "sourceIdentity": "culture:id:95875",
-      "verifiedUrl": "https://www.lessoninfo.co.kr/culture-jobs/detail.php?id=95875&ckattempt=1",
-      "resolvedUrlType": "lessoninfo"
+      "verifiedUrl": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95875",
+      "resolvedUrlType": "official"
     },
     {
       "source": "lessoninfo",
@@ -381,18 +393,6 @@
       "sourceIdentity": "culture:id:95841",
       "verifiedUrl": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95841",
       "resolvedUrlType": "official"
-    },
-    {
-      "source": "lessoninfo",
-      "sourceIdentity": "culture:id:95840",
-      "verifiedUrl": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95840",
-      "resolvedUrlType": "official"
-    },
-    {
-      "source": "lessoninfo",
-      "sourceIdentity": "culture:id:95837",
-      "verifiedUrl": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95837",
-      "resolvedUrlType": "official"
     }
   ],
   "projectedNonDirectPrivateLinks": 0,
@@ -412,8 +412,8 @@
   "badCrossSourceAliasEvidence": 0,
   "sourceValidationPopulations": {
     "lessoninfo": {
-      "rawCount": 564,
-      "currentCount": 264
+      "rawCount": 565,
+      "currentCount": 266
     },
     "cleaneye": {
       "rawCount": 18,

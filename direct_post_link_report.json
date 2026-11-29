@@ -1,10 +1,10 @@
 {
   "policy": "search-result-card-exact-detail-or-nonclickable-v2",
-  "totalRows": 9192,
-  "nonDirectBeforeRepair": 116,
+  "totalRows": 9194,
+  "nonDirectBeforeRepair": 115,
   "recoveredRows": 0,
-  "nonDirectAfterRepair": 116,
-  "cultureFoundationRows": 60,
+  "nonDirectAfterRepair": 115,
+  "cultureFoundationRows": 61,
   "cultureFoundationNonDirectRows": 16,
   "recoveredExamples": [],
   "nonDirectExamples": [
@@ -13,6 +13,15 @@
       "source": "레슨인포",
       "title": "2026년 제3차 (재)제물포문화재단 직원채용(기간제근로자) 공고",
       "school": "제물포문화재단",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95751",
+      "source": "레슨인포",
+      "title": "다온갤러리에서 함께할 매니저를 구합니다",
+      "school": "다온갤러리",
       "url": "",
       "reason": "lessoninfo-generic-or-missing-id",
       "direct": false
@@ -495,24 +504,6 @@
       "direct": false
     },
     {
-      "sourceIdentity": "culture:id:95495",
-      "source": "레슨인포",
-      "title": "국립고궁박물관 ≪독대 獨對 안중근이 남긴 여덟 글자≫ 운영 매니저, 스태프 모집",
-      "school": "국립고궁박물관",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95494",
-      "source": "레슨인포",
-      "title": "[10월마감] 케이옥션 신입·경력 경매스페셜리스트 양성과정 채용",
-      "school": "10월마감",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
       "sourceIdentity": "culture:id:95493",
       "source": "레슨인포",
       "title": "[아미고발레] 발레 강사 모집(무용 전공자 우대 / 대학생 가능)",
@@ -526,15 +517,6 @@
       "source": "레슨인포",
       "title": "<톡톡 라이브쇼> 헬로카봇 티켓매니저/MD판매원/하우스어셔 (주말) 인력 구인",
       "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95489",
-      "source": "레슨인포",
-      "title": "[주식회사 아트나] 문화예술 기획팀 경력직 모집 공고",
-      "school": "주식회사 아트나",
       "url": "",
       "reason": "lessoninfo-generic-or-missing-id",
       "direct": false
@@ -907,9 +889,36 @@
       "url": "",
       "reason": "lessoninfo-generic-or-missing-id",
       "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95387",
+      "source": "레슨인포",
+      "title": "[해븐프로덕션] 연극 <스타크로스드> 평일 티켓 매니저 인력 공고",
+      "school": "해븐프로덕션",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95386",
+      "source": "레슨인포",
+      "title": "[국제갤러리 리셉션 채용공고]",
+      "school": "국제갤러리 리셉션 채용공고",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
     }
   ],
   "cultureFoundationExamples": [
+    {
+      "sourceIdentity": "culture:id:95886",
+      "source": "레슨인포",
+      "title": "[송파문화재단] 12월 5일 송파아트홀 공연 하우스 어셔 아르바이트 모집",
+      "school": "송파문화재단",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95886",
+      "reason": "cold-browser-verified-url",
+      "direct": true
+    },
     {
       "sourceIdentity": "culture:id:95870",
       "source": "레슨인포",
