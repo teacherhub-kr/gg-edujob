@@ -9,6 +9,7 @@ from urllib.parse import parse_qs, urlencode, urlparse, urlunparse
 import build_unified_search as base
 from private_source_registry import PRIVATE_SOURCES, lessoninfo_culture_failclosed, lessoninfo_full_candidate_publishable, merge_lessoninfo_full_candidates, publication_enabled, source_health, source_verification_freshness
 from source_registry import official_source_count
+from full_metro_promotion import verified_full_metro_proof
 
 KST = timezone(timedelta(hours=9))
 _BASE_CANONICAL_URL = base.canonical_url
@@ -351,6 +352,9 @@ def summarize_lessoninfo_evidence(rows, selected, projected, publication_enabled
 def main():
     official_data=load("jobs.json",{})
     regional_snapshot=verified_regional_snapshot()
+    full_metro_proof=verified_full_metro_proof(official_data, regional_snapshot) if regional_snapshot is not None else None
+    if full_metro_proof is not None:
+        regional_snapshot=None
     official_jobs=rows_from(regional_snapshot) if regional_snapshot is not None else rows_from(official_data)
     foundation_official_data=load("official_foundation_jobs.json",{}); foundation_official_jobs=rows_from(foundation_official_data)
     ledger=load("source_id_ledger.json",{"entries":{}}); protected=base.latest_official_ids(ledger)
@@ -396,6 +400,8 @@ def main():
         raise SystemExit(f"jobs.json officialSourceCount={embedded_official_sources} does not match sources.json={expected_official_sources}")
     foundation_source_ids={str(j.get("foundationRegistryId") or "") for j in foundation_official_jobs if str(j.get("foundationRegistryId") or "")}
     payload={"updatedAt":datetime.now(KST).strftime("%Y-%m-%d %H:%M KST"),"dataset":"unified-search-v3-multi-private","officialSourceCount":expected_official_sources,"foundationOfficialSourceCount":len(foundation_source_ids),"totalSourceCount":expected_official_sources+enabled_private_sources,"sources":official_data.get("sources",{}) if isinstance(official_data,dict) else {},"privateSources":private_meta,"counts":{"total":len(rows),**per_feed,"foundationOfficial":len(projected_foundation_official),"privateSourceOccurrences":{spec["key"]:private_meta[spec["key"]]["count"] for spec in PRIVATE_SOURCES}},"jobs":rows}
+    if full_metro_proof is not None:
+        payload["fullMetroPublication"] = full_metro_proof
     if regional_snapshot is not None:
         payload["regionalPublication"] = regional_snapshot["regionalPublication"]
         # Keep the registered Incheon source metadata for historical attribution,
