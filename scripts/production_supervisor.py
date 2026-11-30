@@ -27,7 +27,7 @@ REAL_FAILURES = {"failure", "timed_out", "startup_failure"}
 FAST_REFRESH_AFTER = timedelta(hours=3, minutes=15)
 P0_STALE_AFTER = timedelta(hours=6)
 WATCHDOG_LIVENESS_AFTER = timedelta(hours=1, minutes=30)
-WATCHDOG_WORKFLOW = "fast-refresh-watchdog.yml"
+WATCHDOG_WORKFLOW = "production-operations-watchdog.yml"
 REQUIRED_REGISTRY_MINIMUMS = {"gyeonggi": 26, "seoul": 12, "incheon": 1}
 INCHEON_REQUIRED_BOARD_IDS = {"1981", "1534"}
 

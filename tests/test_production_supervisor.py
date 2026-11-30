@@ -417,6 +417,28 @@ class ProductionSupervisorTests(unittest.TestCase):
         failures, _ = consecutive_real_failures(kept)
         self.assertEqual(failures, 0)
 
+    def test_watchdog_history_targets_current_production_workflow(self):
+        from pathlib import Path
+
+        self.assertEqual(WATCHDOG_WORKFLOW, "production-operations-watchdog.yml")
+        workflow = Path(".github/workflows") / WATCHDOG_WORKFLOW
+        self.assertTrue(workflow.is_file())
+        self.assertIn("schedule:", workflow.read_text(encoding="utf-8"))
+        self.assertNotIn("fast-refresh-watchdog.yml", PRODUCTION_EVENTS)
+        now = datetime(2026, 11, 30, 4, 0, tzinfo=timezone.utc)
+        stamp = (now - timedelta(minutes=20)).isoformat()
+        rows = [
+            {"id": 1, "event": "schedule", "head_branch": "main", "status": "completed",
+             "conclusion": "success", "created_at": stamp, "updated_at": stamp},
+            {"id": 2, "event": "workflow_dispatch", "head_branch": "main", "status": "completed",
+             "conclusion": "success", "created_at": stamp, "updated_at": stamp},
+            {"id": 3, "event": "pull_request", "head_branch": "main", "status": "completed",
+             "conclusion": "success", "created_at": stamp, "updated_at": stamp},
+        ]
+        kept = production_runs(WATCHDOG_WORKFLOW, rows)
+        self.assertEqual({row["id"] for row in kept}, {1, 2})
+        self.assertFalse(watchdog_schedule_lag(datetime.fromisoformat(stamp), now))
+
     def test_production_event_contract_is_explicit_for_every_writer(self):
         self.assertEqual(set(PRODUCTION_EVENTS), set(TARGETS.values()) | {WATCHDOG_WORKFLOW})
         for filename in TARGETS.values():
