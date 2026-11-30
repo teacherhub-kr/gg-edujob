@@ -110,6 +110,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           ACTION: ${{ steps.regional_gate.outputs.action }}
+          FULL_TRIAL: ${{ steps.regional_gate.outputs.full_trial }}
         run: |
           set -euo pipefail
           case "$ACTION" in
@@ -141,6 +142,23 @@ jobs:
           if [ "${active:-0}" -gt 0 ]; then
             echo "Production workflow already active; no duplicate dispatch: ${workflow}."
             exit 0
+          fi
+          if [ "${FULL_TRIAL:-false}" = 'true' ]; then
+            # Recheck exact main and the one-shot evidence immediately before dispatch.
+            git fetch origin main
+            if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+              echo 'Main advanced; defer the controlled trial to the next watchdog.'
+              exit 0
+            fi
+            PYTHONPATH=scripts python - <<'PY'
+          import json
+          from datetime import datetime, timezone
+          from full_metro_trial import trial_available
+          with open('/tmp/production-supervisor.json', encoding='utf-8') as stream:
+              state = json.load(stream)
+          if not trial_available(state, 'fast', datetime.now(timezone.utc)):
+              raise SystemExit('Controlled trial evidence changed; no dispatch')
+          PY
           fi
           gh api --method POST \
             -H 'Accept: application/vnd.github+json' \

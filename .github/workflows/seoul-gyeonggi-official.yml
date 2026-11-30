@@ -10,6 +10,10 @@ on:
     paths:
       - '.github/workflows/seoul-gyeonggi-official.yml'
       - 'scripts/wake_overdue_supervisor.py'
+      - 'scripts/seoul_gyeonggi_watchdog.py'
+      - 'scripts/full_metro_trial.py'
+      - 'scripts/full_metro_promotion.py'
+      - '.github/workflows/production-operations-watchdog.yml'
       - 'tests/test_wake_overdue_supervisor.py'
       - 'scripts/publish_seoul_gyeonggi_snapshot.py'
       - 'scripts/revalidate_regional_publication.py'
@@ -19,6 +23,7 @@ on:
       - 'scripts/build_unified_search_multi.py'
       - 'scripts/validate_required_metro_publication.py'
       - 'tests/test_seoul_gyeonggi_snapshot.py'
+      - 'tests/test_full_metro_trial.py'
       - 'tests/test_guri_support_board_contract.py'
       - 'tests/test_mircms_pagination_proof.py'
       - 'scripts/complete_support_coverage.py'
@@ -197,7 +202,7 @@ jobs:
         run: |
           python -m py_compile scripts/revalidate_regional_publication.py scripts/publish_seoul_gyeonggi_snapshot.py scripts/build_unified_search_multi.py scripts/validate_required_metro_publication.py scripts/reconcile_seoul_central_ids.py scripts/verify_central_pagination.py scripts/quarantine_verified_delisted_support.py
           python scripts/revalidate_regional_publication.py
-          PYTHONPATH=scripts python -m unittest tests.test_publication_transaction tests.test_verified_delisted_support tests.test_seoul_central_id_reconciliation tests.test_seoul_gyeonggi_snapshot tests.test_guri_support_board_contract tests.test_mircms_pagination_proof tests.test_official_direct_schedule
+          PYTHONPATH=scripts python -m unittest tests.test_publication_transaction tests.test_verified_delisted_support tests.test_seoul_central_id_reconciliation tests.test_seoul_gyeonggi_snapshot tests.test_full_metro_trial tests.test_full_metro_promotion tests.test_guri_support_board_contract tests.test_mircms_pagination_proof tests.test_official_direct_schedule
       - name: Capture immutable official baseline
         if: github.event_name != 'pull_request'
         run: |
