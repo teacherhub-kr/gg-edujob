@@ -51,7 +51,7 @@ jobs:
           from datetime import datetime, timezone
           from pathlib import Path
 
-          HARD_TIMEOUT_GRACE_SECONDS = 130 * 60
+          HARD_TIMEOUT_GRACE_SECONDS = 340 * 60
           now_epoch = int(os.environ["NOW_EPOCH"])
           data = json.loads(Path("/tmp/fast-runs.json").read_text(encoding="utf-8"))
           for run in data.get("workflow_runs", []):
@@ -70,7 +70,7 @@ jobs:
           PY
           )"
           for run_id in $stale_ids; do
-            echo "Cancelling stale Fast run ${run_id}: exceeded 120-minute job timeout plus 10-minute grace."
+            echo "Cancelling stale Fast run ${run_id}: exceeded 330-minute job timeout plus 10-minute grace."
             gh api --method POST               -H 'Accept: application/vnd.github+json'               "/repos/${GITHUB_REPOSITORY}/actions/runs/${run_id}/cancel"
           done
       - name: Decide one safe action and manage incidents

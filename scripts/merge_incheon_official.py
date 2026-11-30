@@ -531,6 +531,9 @@ def scrape_board(board: dict, lookback_days: int, max_pages: int, check_only: bo
     previous_response = None
     page_response_evidence = []
     for page in range(1, max_pages + 1):
+        # Log only board identity and progress; never tokens, response bodies or job details.
+        if page == 1 or page % 10 == 0:
+            print(f"ICE_PAGE_PROGRESS board={board['bbsId']} next_page={page} scanned={pages_scanned}", flush=True)
         page_url = with_page(board["url"], page)
         try:
             if page == 1 or previous_response is None:
@@ -712,7 +715,9 @@ def scrape_incheon_central(lookback_days: int = 90, max_pages: int = 1000, check
     seen = set()
 
     for board in REQUIRED_BOARDS:
+        print(f"ICE_BOARD_START board={board['bbsId']} lookback={lookback_days}", flush=True)
         rows, meta = scrape_board(board, lookback_days, max_pages, check_only)
+        print(f"ICE_BOARD_END board={board['bbsId']} pages={meta.get('pagesScanned')} complete={meta.get('coverageComplete')} stop={meta.get('stopReason')}", flush=True)
         board_health.append(meta)
         for row in rows:
             sid = canonical_source_id(row) or row.get("id", "")
@@ -816,6 +821,7 @@ def scrape_incheon_with_transient_retry(
         delay = max(0.0, float(retry_delay_seconds)) * (attempt + 1)
         if delay:
             time.sleep(delay)
+        print(f"ICE_TRANSIENT_RETRY attempt={attempt + 1} of {retries} delay={delay}", flush=True)
         reset_session()
         rows, meta = scrape_incheon_central(lookback_days, max_pages, check_only)
     return rows, meta

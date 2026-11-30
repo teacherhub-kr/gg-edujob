@@ -473,12 +473,40 @@ class ProductionSupervisorTests(unittest.TestCase):
 
         text = Path(".github/workflows/production-operations-watchdog.yml").read_text(encoding="utf-8")
         self.assertIn("Cancel stale Fast run beyond hard-timeout grace", text)
-        self.assertIn("HARD_TIMEOUT_GRACE_SECONDS = 130 * 60", text)
+        self.assertIn("HARD_TIMEOUT_GRACE_SECONDS = 340 * 60", text)
         self.assertIn('run.get("status") != "in_progress"', text)
         self.assertIn('run.get("event") != "workflow_dispatch"', text)
         self.assertIn('run.get("head_branch") != "main"', text)
         self.assertIn("/actions/runs/${run_id}/cancel", text)
-        self.assertIn("120-minute job timeout plus 10-minute grace", text)
+        self.assertIn("330-minute job timeout plus 10-minute grace", text)
+
+    def test_fast_stage_budgets_and_watchdog_grace_are_consistent(self):
+        import re
+        from pathlib import Path
+
+        fast = Path(".github/workflows/update-jobs.yml").read_text(encoding="utf-8")
+        watchdog = Path(".github/workflows/production-operations-watchdog.yml").read_text(encoding="utf-8")
+        job_budget = int(re.search(r"(?m)^    timeout-minutes: (\d+)$", fast).group(1))
+        cancel_budget = int(re.search(r"HARD_TIMEOUT_GRACE_SECONDS = (\d+) \* 60", watchdog).group(1))
+        self.assertEqual(job_budget, 330)
+        self.assertEqual(cancel_budget, job_budget + 10)
+        self.assertIn("PYTHONUNBUFFERED: '1'", fast)
+        expected = [
+            ("Fast crawl of Seoul and Gyeonggi central portals and support offices", 45),
+            ("Collect complete Incheon central and Neulbom 90-day population", 125),
+            ("Collect complete five Incheon support offices and verify regions", 40),
+            ("Refresh official reconciliation evidence for current fast dataset", 90),
+            ("Pre-publication official-ID delta reconciliation", 90),
+        ]
+        for name, budget in expected:
+            self.assertIn(f"- name: {name}\n        timeout-minutes: {budget}", fast)
+        self.assertLess(fast.index(expected[0][0]), fast.index(expected[1][0]))
+        self.assertLess(fast.index(expected[1][0]), fast.index(expected[2][0]))
+        self.assertIn("python scripts/merge_incheon_official.py --lookback-days 90 --transient-retries 2 --retry-delay-seconds 15", fast)
+        self.assertIn("python scripts/collect_incheon_support.py --lookback-days 90", fast)
+        self.assertIn('age_seconds" -le 600', fast)
+        self.assertIn("python scripts/validate_reconciliation_policy_v3.py", fast)
+        self.assertIn("Final publication guard", fast)
 
     def test_watchdog_does_not_cancel_in_progress_decision(self):
         from pathlib import Path

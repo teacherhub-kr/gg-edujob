@@ -13,7 +13,11 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    # Finite whole-job ceiling: the 90-day independent proof alone took about 60 minutes.
+    # Leave room for a necessary second proof, without changing the publication guards.
+    timeout-minutes: 330
+    env:
+      PYTHONUNBUFFERED: '1'
     steps:
       - uses: actions/checkout@v7
         with:
@@ -87,14 +91,33 @@ jobs:
           python -m py_compile scripts/scrape_jobs.py scripts/merge_incheon_official.py scripts/collect_incheon_support.py scripts/verify_required_regions.py scripts/ensure_incheon_registry.py scripts/repair_gyeonggi_support.py scripts/resolve_support_links.py scripts/enrich_support_periods.py scripts/enrich_seoul_get_fallback.py scripts/recover_seoul_office_cms_jobs.py scripts/verify_jobs.py scripts/merge_recovery_snapshot.py scripts/update_collection_state.py scripts/update_collector_status.py scripts/sanitize_job_dates.py scripts/validate_reconciliation_policy.py scripts/validate_reconciliation_policy_v3.py scripts/sync_effective_audit_status.py scripts/reconcile_source_ids.py scripts/verify_central_reconciliation_consistency.py scripts/stable_source_identity.py scripts/verify_support_completeness.py
           git diff --exit-code -- scripts
 
-      - name: Fast crawl of central portals and support-office current pages
-        timeout-minutes: 55
+      - name: Fast crawl of Seoul and Gyeonggi central portals and support offices
+        timeout-minutes: 45
         run: |
+          set -euo pipefail
           python scripts/update_collector_status.py --workflow fast --stage fast-crawl --state running
-          python scripts/scrape_jobs.py
-          python scripts/merge_incheon_official.py --lookback-days 90 --transient-retries 2 --retry-delay-seconds 15
-          python scripts/collect_incheon_support.py --lookback-days 90
+          echo "FAST_STAGE_START seoul-gyeonggi $(date -u +%FT%TZ) budget=45m"
+          time python scripts/scrape_jobs.py
+          echo "FAST_STAGE_END seoul-gyeonggi $(date -u +%FT%TZ)"
+
+      - name: Collect complete Incheon central and Neulbom 90-day population
+        timeout-minutes: 125
+        run: |
+          set -euo pipefail
+          python scripts/update_collector_status.py --workflow fast --stage incheon-central --state running
+          echo "FAST_STAGE_START incheon-central $(date -u +%FT%TZ) budget=125m"
+          time python scripts/merge_incheon_official.py --lookback-days 90 --transient-retries 2 --retry-delay-seconds 15
+          echo "FAST_STAGE_END incheon-central $(date -u +%FT%TZ)"
+
+      - name: Collect complete five Incheon support offices and verify regions
+        timeout-minutes: 40
+        run: |
+          set -euo pipefail
+          python scripts/update_collector_status.py --workflow fast --stage incheon-support --state running
+          echo "FAST_STAGE_START incheon-support $(date -u +%FT%TZ) budget=40m"
+          time python scripts/collect_incheon_support.py --lookback-days 90
           python scripts/verify_required_regions.py
+          echo "FAST_STAGE_END incheon-support $(date -u +%FT%TZ)"
 
       - name: Fast re-check of Gyeonggi support-office boards
         timeout-minutes: 25
@@ -111,6 +134,7 @@ jobs:
           python scripts/merge_recovery_snapshot.py --previous /tmp/jobs_previous.json --report missing_recovery_report.json
 
       - name: Resolve exact detail links and enrich application/hiring periods
+        timeout-minutes: 40
         run: |
           python scripts/update_collector_status.py --workflow fast --stage detail-enrichment --state running
           python scripts/resolve_support_links.py
@@ -118,6 +142,7 @@ jobs:
           python scripts/enrich_seoul_get_fallback.py
 
       - name: Recover verified Seoul support-office CMS recruitment posts
+        timeout-minutes: 25
         run: |
           python scripts/update_collector_status.py --workflow fast --stage seoul-cms-recovery --state running
           python scripts/recover_seoul_office_cms_jobs.py
@@ -155,7 +180,7 @@ jobs:
           python scripts/update_collection_state.py
 
       - name: Refresh official reconciliation evidence for current fast dataset
-        timeout-minutes: 60
+        timeout-minutes: 90
         shell: bash
         run: |
           set -euo pipefail
@@ -168,7 +193,9 @@ jobs:
           python scripts/verify_central_pagination.py
           python scripts/stamp_reconciliation_scan.py --central
           python scripts/verify_gyeonggi_central_90d.py
-          python scripts/reconcile_source_ids.py
+          echo "FAST_STAGE_START independent-44-source-reconciliation $(date -u +%FT%TZ)"
+          time python scripts/reconcile_source_ids.py
+          echo "FAST_STAGE_END independent-44-source-reconciliation $(date -u +%FT%TZ)"
           python scripts/stamp_reconciliation_scan.py --reconciliation
           rm -f official_id_restore_report.json
           python scripts/validate_reconciliation_policy_v3.py
@@ -181,12 +208,13 @@ jobs:
           date -u +%s > /tmp/fast_reconciliation_completed_epoch
 
       - name: Verify current support traversal and exact links after reconciliation
+        timeout-minutes: 25
         run: |
           python scripts/resolve_support_links.py
           python scripts/verify_support_completeness.py
 
       - name: Pre-publication official-ID delta reconciliation
-        timeout-minutes: 60
+        timeout-minutes: 90
         shell: bash
         run: |
           set -euo pipefail
