@@ -201,6 +201,10 @@ jobs:
           python scripts/validate_reconciliation_policy_v3.py
           python scripts/verify_central_pagination.py
           python scripts/stamp_reconciliation_scan.py --central
+          # The full 44-source crawl can take longer than the existing 45-minute
+          # consistency window. Refresh independent Gyeonggi evidence, as in
+          # the successful read-only population preflight. Do not widen skew.
+          python scripts/verify_gyeonggi_central_90d.py
           python scripts/verify_central_reconciliation_consistency.py
           # Mark the completion time only after the full reconciliation and its
           # independent consistency checks succeed. This marker exists only inside
@@ -239,6 +243,11 @@ jobs:
             echo "Reconciliation proof missing/stale; performing full pre-publication re-read."
             python scripts/reconcile_source_ids.py
             python scripts/stamp_reconciliation_scan.py --reconciliation
+            # A fresh full reread needs fresh independent evidence as well.
+            python scripts/verify_central_pagination.py
+            python scripts/stamp_reconciliation_scan.py --central
+            python scripts/verify_gyeonggi_central_90d.py
+            python scripts/verify_central_reconciliation_consistency.py
           fi
           python scripts/resolve_support_links.py
           python scripts/verify_support_completeness.py

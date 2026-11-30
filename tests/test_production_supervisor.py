@@ -508,6 +508,28 @@ class ProductionSupervisorTests(unittest.TestCase):
         self.assertIn("python scripts/validate_reconciliation_policy_v3.py", fast)
         self.assertIn("Final publication guard", fast)
 
+    def test_fast_independent_proofs_are_refreshed_after_each_full_reconciliation(self):
+        from pathlib import Path
+
+        fast = Path(".github/workflows/update-jobs.yml").read_text(encoding="utf-8")
+        sections = (
+            fast.split("- name: Refresh official reconciliation evidence for current fast dataset", 1)[1]
+                .split("- name: Verify current support traversal and exact links after reconciliation", 1)[0],
+            fast.split('if [ "$reuse_recent_reconciliation" -ne 1 ]; then', 1)[1]
+                .split("\n          fi", 1)[0],
+        )
+        for section in sections:
+            # Re-prove after the full scan, not before a potentially hour-long read.
+            order = [
+                section.index("python scripts/reconcile_source_ids.py"),
+                section.index("python scripts/stamp_reconciliation_scan.py --reconciliation"),
+                section.rindex("python scripts/verify_central_pagination.py"),
+                section.rindex("python scripts/stamp_reconciliation_scan.py --central"),
+                section.rindex("python scripts/verify_gyeonggi_central_90d.py"),
+                section.index("python scripts/verify_central_reconciliation_consistency.py"),
+            ]
+            self.assertEqual(order, sorted(set(order)))
+
     def test_watchdog_does_not_cancel_in_progress_decision(self):
         from pathlib import Path
 
