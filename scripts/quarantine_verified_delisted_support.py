@@ -104,9 +104,10 @@ def confirmed_unavailable(session, url: str, board: str) -> bool:
 def quarantine(jobs, findings, registry, scan_board, probe):
     suspects = suspect_rows(jobs, findings, registry)
     if not suspects:
-        return list(jobs), {"checkedDeadLinks": 0, "quarantined": 0, "ids": []}
+        return list(jobs), {"checkedDeadLinks": 0, "quarantined": 0, "ids": [], "checks": []}
     verified = {}
     delisted = set()
+    checks = []
     for row, source, board in suspects:
         key = (source["name"], board)
         if key not in verified:
@@ -124,7 +125,11 @@ def quarantine(jobs, findings, registry, scan_board, probe):
             if not verified[key]:
                 raise ValueError("official 90-day board has no strong native IDs")
         sid = canonical_board_id(row["url"], board)
-        if sid not in verified[key] and probe(row["url"], board):
+        listed = sid in verified[key]
+        confirmed = None if listed else bool(probe(row["url"], board))
+        checks.append({"source": source["name"], "nativeId": sid,
+                       "listedInComplete90d": listed, "detailUnavailableConfirmed": confirmed})
+        if not listed and confirmed:
             delisted.add((source["name"], board, sid))
     removal_urls = {
         row["url"] for row, src, board in suspects
@@ -135,6 +140,7 @@ def quarantine(jobs, findings, registry, scan_board, probe):
         "checkedDeadLinks": len(suspects),
         "quarantined": len(jobs) - len(safe),
         "ids": sorted(sid for _, _, sid in delisted),
+        "checks": checks,
         "policy": "complete-live-90d-absent-and-confirmed-http400-404-410-v1",
     }
     return safe, report
@@ -159,7 +165,7 @@ def proactively_quarantine_office(jobs, registry, office, scan_board, probe):
                   canonical_board_id(j.get("url", ""), board)]
     if not candidates:
         return list(jobs), {"checkedDeadLinks": 0, "quarantined": 0, "ids": [],
-                            "sourceScanned": False}
+                            "sourceScanned": False, "checks": []}
     full_rows, health = scan_board(board, src)
     if not (health.get("coverageComplete") is True and
             not health.get("accessError") and not health.get("paginationRepeated") and
@@ -175,13 +181,18 @@ def proactively_quarantine_office(jobs, registry, office, scan_board, probe):
         raise ValueError("too many missing Kimpo posting IDs; refuse bulk quarantine")
     removed_urls = set()
     native_ids = set()
+    checks = []
     for j in missing:
-        if probe(j["url"], board):
+        sid = canonical_board_id(j["url"], board)
+        confirmed = bool(probe(j["url"], board))
+        checks.append({"source": office, "nativeId": sid,
+                       "listedInComplete90d": False, "detailUnavailableConfirmed": confirmed})
+        if confirmed:
             removed_urls.add(j["url"])
-            native_ids.add(canonical_board_id(j["url"], board))
+            native_ids.add(sid)
     result = [j for j in jobs if str(j.get("url") or "") not in removed_urls]
     return result, {"checkedDeadLinks": len(missing), "quarantined": len(jobs) - len(result),
-                    "ids": sorted(native_ids), "sourceScanned": True}
+                    "ids": sorted(native_ids), "sourceScanned": True, "checks": checks}
 
 def main():
     path = ROOT / "jobs.json"
@@ -205,6 +216,10 @@ def main():
         "quarantined": proactive["quarantined"] + sampled["quarantined"],
         "ids": sorted(set(proactive["ids"] + sampled["ids"])),
         "proactiveKimpoFullScan": proactive["sourceScanned"],
+        # Redacted, bounded evidence explains retained as well as removed IDs.
+        # No response bodies, title, or extra HTTP request.
+        "proactiveChecks": proactive["checks"],
+        "sampledChecks": sampled["checks"],
         "policy": "complete-live-90d-absent-and-confirmed-http400-404-410-v1",
     }
     if report["quarantined"]:

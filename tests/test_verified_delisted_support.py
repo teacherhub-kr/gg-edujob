@@ -47,6 +47,22 @@ class VerifiedDelistedLinkTests(unittest.TestCase):
         self.assertEqual(result,original)
         p.assert_not_called()
 
+    def test_kimpo_1149351_diagnostics_distinguish_retained_reasons(self):
+        original = [row(1149351)]
+        finding = [failed(1149351)]
+        for listed, confirmed in ((True, None), (False, False), (False, True)):
+            with self.subTest(listed=listed, confirmed=confirmed):
+                board_rows = [row(1149351)] if listed else [row(1148251)]
+                p = Mock(return_value=confirmed)
+                result, report = q.quarantine(original, finding, REGISTRY,
+                                              lambda *a: (board_rows, proof()), p)
+                self.assertEqual(report["checks"], [
+                    {"source": "김포교육지원청", "nativeId": "1149351",
+                     "listedInComplete90d": listed, "detailUnavailableConfirmed": confirmed}
+                ])
+                self.assertEqual(len(result), 0 if confirmed else 1)
+                self.assertEqual(p.call_count, 0 if listed else 1)
+
     def test_incomplete_90day_board_fails_closed(self):
         original=[row(1148220)]
         for health in ({"coverageComplete":False},
@@ -117,6 +133,18 @@ class ProactiveKimpoSourceCoverageTests(unittest.TestCase):
         self.assertEqual(result,original)
         self.assertEqual(report["quarantined"],0)
         probe.assert_not_called()
+
+    def test_proactive_retained_absent_id_has_bounded_diagnostic(self):
+        original = [row(1149351), row(1148251)]
+        p = Mock(return_value=False)
+        result, report = q.proactively_quarantine_office(
+            original, REGISTRY, "김포교육지원청", lambda *a: ([row(1148251)], proof()), p)
+        self.assertEqual(result, original)
+        self.assertEqual(report["checks"], [
+            {"source": "김포교육지원청", "nativeId": "1149351",
+             "listedInComplete90d": False, "detailUnavailableConfirmed": False}
+        ])
+        p.assert_called_once()
 
     def test_failed_independent_source_proof_cannot_authorize_any_deletion(self):
         original=[row(1148220)]
