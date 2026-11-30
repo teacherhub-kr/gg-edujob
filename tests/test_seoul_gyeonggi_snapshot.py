@@ -599,6 +599,40 @@ class ProtectedRegionalWatchdogTests(unittest.TestCase):
         )
         self.assertEqual(action, "skip-active-run")
 
+    def test_one_controlled_trial_keeps_verified_published_baseline(self):
+        report, snapshot, unified = self.matching_regional_proof()
+        state = {"generatedAt": self.NOW.isoformat(), "action": "fast",
+                 "activeTargets": [], "activePrivateTargets": []}
+        action, _ = scheduler.decide("fast", report, [], self.NOW,
+            snapshot=snapshot, unified=unified, unified_runs=[], full_trial=True,
+            supervisor_state=state)
+        self.assertEqual(action, "fast")
+        action, _ = scheduler.decide("fast", report, [], self.NOW,
+            snapshot=snapshot, unified=unified, full_trial=True)
+        self.assertEqual(action, "skip-incheon-hold")
+        action, _ = scheduler.decide("fast", report, [], self.NOW,
+            snapshot=snapshot, unified={}, unified_runs=[], full_trial=True,
+            supervisor_state=state)
+        self.assertEqual(action, "unified")
+
+    def test_full_production_proof_uses_existing_supervisor_and_no_regional_shadow(self):
+        report, snapshot, _ = self.matching_regional_proof()
+        proof = {"generatedAt": self.NOW.isoformat(), "state": "verified"}
+        unified = {"fullMetroPublication": proof, "jobs": [{}] * 120}
+        state = {"generatedAt": self.NOW.isoformat(), "action": "fast",
+                 "activeTargets": [], "activePrivateTargets": []}
+        action, _ = scheduler.decide("fast", report, [], self.NOW,
+            snapshot=snapshot, unified=unified, full_proof=proof,
+            supervisor_state=state)
+        self.assertEqual(action, "fast")
+        action, _ = scheduler.decide("fast", report, [], self.NOW,
+            snapshot=snapshot, unified=unified, full_proof=proof)
+        self.assertEqual(action, "skip-full-metro-supervisor")
+        action, _ = scheduler.decide("fast", report, [], self.NOW,
+            snapshot=snapshot, unified={}, full_proof=proof, unified_runs=[],
+            supervisor_state=state)
+        self.assertEqual(action, "unified")
+
 
 if __name__ == "__main__":
     unittest.main()

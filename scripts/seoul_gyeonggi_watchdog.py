@@ -12,6 +12,9 @@ import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from full_metro_trial import current_supervisor, trial_available
+from full_metro_promotion import verified_full_metro_proof
+
 REGIONAL_ACTION = "seoul-gyeonggi"
 BLOCKED_ICE_ACTIONS = {"fast", "recovery", "completeness"}
 ACTIVE = {"queued", "in_progress", "waiting", "requested", "pending"}
@@ -158,7 +161,7 @@ def unified_retry_gate(runs, snapshot_at, now):
     return True, "Unified retry gate clear"
 
 
-def decide(selected, report, runs, now, *, snapshot=None, unified=None, unified_runs=None, private_fallback=None):
+def decide(selected, report, runs, now, *, snapshot=None, unified=None, unified_runs=None, private_fallback=None, full_trial=False, full_proof=None, supervisor_state=None):
     """Return (action, reason), never edit data, never declare Incheon healthy."""
     if selected in {"skip-active-run", "skip-status-running"}:
         return selected, "another official writer is active"
@@ -178,6 +181,33 @@ def decide(selected, report, runs, now, *, snapshot=None, unified=None, unified_
     public_fresh = bool(snapshot_age is not None and timedelta(0) <= snapshot_age < timedelta(hours=6))
     refresh_not_due = bool(snapshot_age is not None and timedelta(0) <= snapshot_age < REGIONAL_REFRESH_AFTER)
     official_paused = selected in BLOCKED_ICE_ACTIONS
+    supervisor_current = current_supervisor(supervisor_state, selected, now)
+    # Only actual current production evidence (not the PR proof) changes mode.
+    # The separate scheduled regional heartbeat has no supervisor state and
+    # must not queue a two-region crawl over the verified full publication.
+    if full_proof is not None:
+        if not supervisor_current:
+            return "skip-full-metro-supervisor", "full production proof current; defer to the existing supervisor"
+        full_at = parse_time(full_proof.get("generatedAt"))
+        published = (unified or {}).get("fullMetroPublication") if isinstance(unified, dict) else None
+        if published == full_proof and isinstance((unified or {}).get("jobs"), list):
+            return selected, "full production proof and Unified marker agree; retain supervisor gates"
+        if selected == "private-lessoninfo-links":
+            return selected, "preserve existing cold-link dependency before Unified"
+        if selected in {"skip-unified-circuit-open", "skip-unified-backoff"}:
+            return selected, "full production publication pending; Unified circuit/backoff"
+        if full_at is not None:
+            allowed, reason = unified_retry_gate(unified_runs, full_at, now)
+            if allowed:
+                return "unified", "fresh full production proof awaits verified Unified publication"
+            return "skip-full-metro-publication-pending", reason
+        return "skip-full-metro-publication-pending", "full proof timestamp unavailable"
+    # The only exception to the hold is one proof-bound production Fast attempt
+    # from an already verified and published regional baseline. The hold and
+    # fallback remain in effect until a new full production proof exists.
+    if (full_trial and selected == "fast" and supervisor_current
+            and refresh_not_due and unified_has_snapshot(unified, snapshot)):
+        return "fast", "one approved post-merge full production trial; publication remains guarded"
     # Regional collection may have succeeded while Unified still serves the
     # old 44-source version. Drain this publication backlog before private jobs.
     # Existing Unified circuit and recent-failure backoff remain binding.
@@ -261,13 +291,28 @@ def main():
     except (OSError, ValueError):
         supervisor_state = None
     fallback = valid_private_fallback(supervisor_state, a.selected_action, now)
+    full_proof = None
+    trial = False
+    if verified_snapshot(report, snapshot) is not None:
+        try:
+            official = json.loads(Path("jobs.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            official = {}
+        full_proof = verified_full_metro_proof(official, snapshot, now=now)
+        if (full_proof is None and a.selected_action == "fast"
+                and current_supervisor(supervisor_state, a.selected_action, now)
+                and unified_has_snapshot(unified, snapshot)
+                and timedelta(0) <= now - verified_snapshot(report, snapshot) < REGIONAL_REFRESH_AFTER):
+            trial = trial_available(supervisor_state, a.selected_action, now)
     action, reason = decide(
         a.selected_action, report, runs["workflow_runs"], now,
         snapshot=snapshot, unified=unified, unified_runs=unified_run_data["workflow_runs"],
-        private_fallback=fallback,
+        private_fallback=fallback, full_trial=trial, full_proof=full_proof,
+        supervisor_state=supervisor_state,
     )
     with open(a.github_output, "a", encoding="utf-8") as handle:
         handle.write(f"action={action}\n")
+        handle.write(f"full_trial={str(trial and action == 'fast' and full_proof is None).lower()}\n")
     print(json.dumps({"selected": action, "prior": a.selected_action, "reason": reason}, ensure_ascii=False))
 
 
