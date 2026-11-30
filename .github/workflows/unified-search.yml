@@ -6,6 +6,8 @@ on:
     paths:
       - 'scripts/build_unified_search.py'
       - 'scripts/build_unified_search_multi.py'
+      - 'scripts/full_metro_promotion.py'
+      - 'tests/test_full_metro_promotion.py'
       - 'scripts/validate_unified_search.py'
       - 'scripts/validate_unified_search_multi.py'
       - 'scripts/validate_required_metro_publication.py'
@@ -116,6 +118,8 @@ jobs:
         run: python -m unittest tests.test_private_source_freshness
       - name: Verify foundation projection and degraded-section isolation
         run: python -m unittest tests.test_foundation_unified_projection tests.test_foundation_degradation
+      - name: Verify full-metro production promotion preserves regional fallback
+        run: python -m unittest tests.test_full_metro_promotion
       - name: Build disposable multi-source unified candidate
         id: build_candidate
         continue-on-error: true
