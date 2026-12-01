@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-01T09:32:06+09:00",
+  "generatedAt": "2026-12-01T10:56:19+09:00",
   "policy": "explicit-url-strong; semantic-review-only; no-title-based-delete; publication-effective-private-only",
-  "privateJobs": 4568,
+  "privateJobs": 4547,
   "officialJobs": 19187,
   "privateSources": {
     "lessoninfo": {
@@ -10,7 +10,7 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "canonicalCount": 156
+      "canonicalCount": 158
     },
     "cleaneye": {
       "name": "클린아이 잡플러스",
@@ -26,7 +26,7 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "canonicalCount": 4096
+      "canonicalCount": 4097
     },
     "artmore": {
       "name": "아트모아",
@@ -34,7 +34,7 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "canonicalCount": 207
+      "canonicalCount": 202
     },
     "gonggonggangsa": {
       "name": "공공강사",
@@ -42,7 +42,7 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "canonicalCount": 77
+      "canonicalCount": 58
     },
     "seekle": {
       "name": "시립광진청소년센터",
@@ -63,10 +63,10 @@
   },
   "perSource": {
     "lessoninfo": {
-      "jobs": 156,
+      "jobs": 158,
       "strongOfficialMatches": 0,
       "semanticReviewCandidates": 0,
-      "officialGapCandidates": 11
+      "officialGapCandidates": 10
     },
     "cleaneye": {
       "jobs": 18,
@@ -75,22 +75,22 @@
       "officialGapCandidates": 0
     },
     "jobteacher": {
-      "jobs": 4096,
+      "jobs": 4097,
       "strongOfficialMatches": 0,
       "semanticReviewCandidates": 0,
       "officialGapCandidates": 35
     },
     "artmore": {
-      "jobs": 207,
+      "jobs": 202,
       "strongOfficialMatches": 0,
       "semanticReviewCandidates": 0,
       "officialGapCandidates": 8
     },
     "gonggonggangsa": {
-      "jobs": 77,
+      "jobs": 58,
       "strongOfficialMatches": 0,
       "semanticReviewCandidates": 0,
-      "officialGapCandidates": 8
+      "officialGapCandidates": 9
     },
     "seekle": {
       "jobs": 7,
@@ -229,18 +229,6 @@
       ],
       "registered": "2026-11-01",
       "url": "https://www.lessoninfo.co.kr/board/board.php?bo_table=20170316171033_6494&board_code=20130529164321_7227&code=&wr_no=7672",
-      "reason": "school-or-afterschool-private-post-with-no-official-candidate"
-    },
-    {
-      "privateSource": "lessoninfo",
-      "privateSourceName": "레슨인포",
-      "privateId": "board:20170316171033_6494:7671",
-      "privateTitle": "남양주 다산 도농역 근처 아파트단지 내 피아노음악학원, 피아노강사님 모집합니다.",
-      "provinces": [
-        "경기"
-      ],
-      "registered": "2026-10-31",
-      "url": "https://www.lessoninfo.co.kr/board/board.php?bo_table=20170316171033_6494&board_code=20130529164321_7227&code=&wr_no=7671",
       "reason": "school-or-afterschool-private-post-with-no-official-candidate"
     },
     {
@@ -758,6 +746,18 @@
       ],
       "registered": "2026-08-14",
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=94583",
+      "reason": "school-or-afterschool-private-post-with-no-official-candidate"
+    },
+    {
+      "privateSource": "gonggonggangsa",
+      "privateSourceName": "공공강사",
+      "privateId": "gonggonggangsa:24986",
+      "privateTitle": "2027년 통진청소년방과후아카데미 주중프로그램 강사모집 공고 - 국어, 영어, 수학 외 5건",
+      "provinces": [
+        "경기"
+      ],
+      "registered": "2026-12-01",
+      "url": "https://00gangsa.com/recruitments/24986",
       "reason": "school-or-afterschool-private-post-with-no-official-candidate"
     },
     {
