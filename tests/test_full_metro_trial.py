@@ -15,28 +15,7 @@ STATE = {"generatedAt": NOW.isoformat(), "action": "fast",
          "requiredRegistryComplete": True, "circuit": None}
 
 
-def fixture():
-    run = {"id": trial.PROOF_RUN, "run_attempt": trial.PROOF_ATTEMPT, "head_sha": trial.PROOF_HEAD,
-           "event": "pull_request", "path": ".github/workflows/p0-incheon-regression.yml",
-           "status": "completed", "conclusion": "success", "updated_at": STAMP.isoformat()}
-    pr = {"number": 358, "merged": True, "head": {"sha": trial.PROOF_HEAD},
-          "merge_commit_sha": trial.PROOF_MERGE, "merged_at": (STAMP + timedelta(minutes=10)).isoformat()}
-    jobs = {"jobs": [{"name": n, "status": "completed", "conclusion": "success"}
-                     for n in ("verify-incheon", "reconcile-live-proof / live-proof")]}
-    return run, pr, jobs
-
-
 class TrialTests(unittest.TestCase):
-    def test_approved_proof_requires_both_successful_jobs_and_merged_exact_head(self):
-        run, pr, jobs = fixture()
-        self.assertEqual(trial.approved_proof_time(run, pr, jobs, NOW), STAMP)
-        for key, val in (("run_attempt", 1), ("conclusion", "failure"), ("head_sha", "different")):
-            bad = dict(run, **{key: val})
-            self.assertIsNone(trial.approved_proof_time(bad, pr, jobs, NOW))
-        self.assertIsNone(trial.approved_proof_time(run, dict(pr, merged=False), jobs, NOW))
-        jobs["jobs"][1]["conclusion"] = "failure"
-        self.assertIsNone(trial.approved_proof_time(run, pr, jobs, NOW))
-
     def test_one_attempt_even_if_failed_cancelled_or_retried(self):
         histories = {n: [] for n in trial.FULL_WRITERS}
         self.assertTrue(trial.no_attempt_since_proof(histories, STAMP, NOW))
@@ -54,17 +33,11 @@ class TrialTests(unittest.TestCase):
 
     def invoke(self, state=STATE, selected="fast", repo=trial.REPOSITORY, *,
                code=True, histories=None, active_pr=False):
-        run, pr, jobs = fixture()
         def api(_repo, path):
-            if path == f"actions/runs/{trial.PROOF_RUN}":
-                return run
-            if path == "pulls/358":
-                return pr
-            if "/attempts/" in path:
-                return jobs
             return {"total_count": int(active_pr), "workflow_runs": ([{"event": "pull_request",
                 "path": ".github/workflows/p0-incheon-regression.yml"}] if active_pr else [])}
-        with patch.object(trial, "matching_collector_code", return_value=code), \
+        with patch.object(trial, "renewed_proof", return_value=(STAMP, "a" * 40, "b" * 40)), \
+             patch.object(trial, "matching_collector_code", return_value=code), \
              patch.object(trial, "_api", side_effect=api), \
              patch.object(trial, "_runs", side_effect=lambda _repo, name: (histories or {}).get(name, [])):
             return trial.trial_available(state, selected, NOW, repo)
@@ -79,6 +52,12 @@ class TrialTests(unittest.TestCase):
         self.assertFalse(self.invoke(histories={"unified-search.yml": [{"status": "queued"}]}))
         self.assertFalse(self.invoke(histories={"update-jobs.yml": [{"event": "workflow_dispatch",
             "head_branch": "main", "status": "completed", "updated_at": NOW.isoformat()}]}))
+
+    def test_missing_new_proof_never_reuses_consumed_historical_proof(self):
+        with patch.object(trial, "renewed_proof", return_value=None), \
+             patch.object(trial, "matching_collector_code") as compare:
+            self.assertFalse(trial.trial_available(STATE, "fast", NOW, trial.REPOSITORY))
+            compare.assert_not_called()
 
     def test_unavailable_api_does_not_authorize_trial(self):
         with patch.object(trial, "matching_collector_code", return_value=True), \

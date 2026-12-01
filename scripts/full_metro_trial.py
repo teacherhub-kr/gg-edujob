@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """One controlled post-merge production trial, not a release of the ICE hold.
 
-The approved Nov 30 read-only 90-day proof authorizes at most one production
-Fast attempt on matching collector code. The ordinary supervisor still owns
+The approved stage-budget repair branch must supply a fresh merged-head
+read-only 90-day proof before at most one new production Fast attempt. The ordinary supervisor still owns
 circuit/backoff, and existing production guards still own publication.
 A failed/aborted attempt consumes this evidence; obtain a new reviewed proof
 instead of repeatedly probing official sites. No scheduling or writes here.
@@ -14,12 +14,9 @@ import os
 import subprocess
 from datetime import datetime, timedelta, timezone
 
-PROOF_RUN = 45936326796
-PROOF_ATTEMPT = 2
-PROOF_HEAD = "9976a8896401a0d36106f17a8998b52b4e576d55"
-PROOF_MERGE = "bea695ee995eea16e07a6cf4a58aba37855ac349"
+from metro_trial_evidence import renewed_proof
+
 REPOSITORY = "teacherhub-kr/gg-edujob"
-PROOF_MAX_AGE = timedelta(hours=24)
 ACTIVE = {"queued", "in_progress", "waiting", "requested", "pending"}
 FULL_WRITERS = ("update-jobs.yml", "recover-missing-jobs.yml", "official-completeness-audit.yml")
 OTHER_WRITERS = ("seoul-gyeonggi-official.yml", "unified-search.yml", "update-lessoninfo-jobs.yml",
@@ -28,13 +25,6 @@ OTHER_WRITERS = ("seoul-gyeonggi-official.yml", "unified-search.yml", "update-le
                  "update-gonggonggangsa-jobs.yml", "update-cleaneye-jobs.yml",
                  "update-seekle-instructor-jobs.yml", "update-boramyc-instructor-jobs.yml",
                  "cultural-foundation-coverage.yml")
-# Only the reviewed publication selector and this control-plane change may
-# differ in scripts from the proven SHA. Changes to any collector or registry
-# require a new proof; generated root-level datasets are not code.
-NON_COLLECTOR_CHANGES = {
-    "scripts/build_unified_search_multi.py", "scripts/full_metro_promotion.py",
-    "scripts/seoul_gyeonggi_watchdog.py", "scripts/full_metro_trial.py",
-}
 
 
 def timestamp(raw):
@@ -53,31 +43,6 @@ def current_supervisor(state, selected, now):
                 and state.get("action") == selected
                 and state.get("activeTargets") == []
                 and state.get("activePrivateTargets") == [])
-
-
-def approved_proof_time(proof, pr, jobs, now):
-    if not all(isinstance(x, dict) for x in (proof, pr, jobs)):
-        return None
-    stamp = timestamp(proof.get("updated_at"))
-    merged_at = timestamp(pr.get("merged_at"))
-    if (proof.get("id") != PROOF_RUN or proof.get("run_attempt") != PROOF_ATTEMPT
-            or proof.get("head_sha") != PROOF_HEAD or proof.get("event") != "pull_request"
-            or proof.get("path") != ".github/workflows/p0-incheon-regression.yml"
-            or proof.get("status") != "completed" or proof.get("conclusion") != "success"
-            or stamp is None or not timedelta(0) <= now - stamp <= PROOF_MAX_AGE
-            or pr.get("number") != 358 or pr.get("merged") is not True
-            or (pr.get("head") or {}).get("sha") != PROOF_HEAD
-            or pr.get("merge_commit_sha") != PROOF_MERGE
-            or merged_at is None or not stamp <= merged_at <= now):
-        return None
-    records = jobs.get("jobs")
-    if not isinstance(records, list) or any(not isinstance(j, dict) for j in records):
-        return None
-    if {j.get("name") for j in records} != {"verify-incheon", "reconcile-live-proof / live-proof"}:
-        return None
-    if any(j.get("status") != "completed" or j.get("conclusion") != "success" for j in records):
-        return None
-    return stamp
 
 
 def no_attempt_since_proof(histories, stamp, now):
@@ -114,15 +79,19 @@ def _runs(repo, filename):
     return runs
 
 
-def matching_collector_code():
-    _run("git", "merge-base", "--is-ancestor", PROOF_MERGE, "HEAD")
-    changed = set(_run("git", "diff", "--name-only", PROOF_HEAD, "HEAD", "--", "scripts",
-                       "sources.json", "requirements.txt", "pyproject.toml",
-                       ".github/workflows/update-jobs.yml", ".github/workflows/recover-missing-jobs.yml",
-                       ".github/workflows/official-completeness-audit.yml",
-                       ".github/workflows/p0-incheon-regression.yml",
-                       ".github/workflows/reconciliation-population-preflight.yml").splitlines())
-    return changed <= NON_COLLECTOR_CHANGES
+def matching_collector_code(proof_head, proof_merge):
+    _run("git", "merge-base", "--is-ancestor", proof_merge, "HEAD")
+    # Require the exact tested code and control-plane definitions; only
+    # generated data may change after merge.
+    changed = _run("git", "diff", "--name-only", proof_head, "HEAD", "--", "scripts", "tests",
+                   "sources.json", "requirements.txt", "pyproject.toml",
+                   ".github/workflows/update-jobs.yml", ".github/workflows/recover-missing-jobs.yml",
+                   ".github/workflows/official-completeness-audit.yml",
+                   ".github/workflows/p0-incheon-regression.yml",
+                   ".github/workflows/reconciliation-population-preflight.yml",
+                   ".github/workflows/production-operations-watchdog.yml",
+                   ".github/workflows/seoul-gyeonggi-official.yml").strip()
+    return not changed
 
 
 def trial_available(state, selected, now, repo=None):
@@ -135,13 +104,11 @@ def trial_available(state, selected, now, repo=None):
     if repo != REPOSITORY:
         return False
     try:
-        if not matching_collector_code():
+        evidence = renewed_proof(_api, repo, now, timestamp)
+        if evidence is None:
             return False
-        proof = _api(repo, f"actions/runs/{PROOF_RUN}")
-        pr = _api(repo, "pulls/358")
-        jobs = _api(repo, f"actions/runs/{PROOF_RUN}/attempts/{PROOF_ATTEMPT}/jobs?per_page=100")
-        stamp = approved_proof_time(proof, pr, jobs, now)
-        if stamp is None:
+        stamp, proof_head, proof_merge = evidence
+        if not matching_collector_code(proof_head, proof_merge):
             return False
         histories = {name: _runs(repo, name) for name in FULL_WRITERS}
         if not no_attempt_since_proof(histories, stamp, now):

@@ -1260,7 +1260,9 @@ def crawl_all_support_offices(lookback_days: int = 90, max_pages: int = 500):
     results = []
     all_rows = []
     for office in offices:
+        print(f"ICE_SUPPORT_START office={office.get('name')} lookback={lookback_days}", flush=True)
         rows, status = crawl_office(office, lookback_days, max_pages)
+        print(f"ICE_SUPPORT_END office={office.get('name')} rows={len(rows)} complete={status.get('coverageComplete')}", flush=True)
         results.append({"office": office, "rows": rows, "status": status})
         all_rows.extend(rows)
     return results, all_rows
