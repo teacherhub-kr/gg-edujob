@@ -1,9 +1,9 @@
 {
   "policy": "search-result-card-exact-detail-or-nonclickable-v2",
-  "totalRows": 9308,
-  "nonDirectBeforeRepair": 108,
+  "totalRows": 9169,
+  "nonDirectBeforeRepair": 109,
   "recoveredRows": 0,
-  "nonDirectAfterRepair": 108,
+  "nonDirectAfterRepair": 109,
   "cultureFoundationRows": 53,
   "cultureFoundationNonDirectRows": 11,
   "recoveredExamples": [],
@@ -301,6 +301,15 @@
       "source": "레슨인포",
       "title": "2027년도 제15회 무주산골영화제 사무국 스태프 2차 채용공고",
       "school": "레슨인포 구인",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95564",
+      "source": "레슨인포",
+      "title": "[서울 전지역] (주)종이나라에서 종이접기 선생님을 모십니다.",
+      "school": "서울 전지역",
       "url": "",
       "reason": "lessoninfo-generic-or-missing-id",
       "direct": false
@@ -898,15 +907,6 @@
       "url": "",
       "reason": "lessoninfo-generic-or-missing-id",
       "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95402",
-      "source": "레슨인포",
-      "title": "(재)중랑문화재단 2026년 직원(정규직) 신규채용 공고",
-      "school": "중랑문화재단",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
     }
   ],
   "cultureFoundationExamples": [
@@ -978,7 +978,7 @@
       "source": "레슨인포",
       "title": "2027년 제1회 남양주문화재단 직원 채용",
       "school": "남양주문화재단",
-      "url": "https://www.lessoninfo.co.kr/culture-jobs/detail.php?id=95841&ckattempt=1",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95841",
       "reason": "cold-browser-verified-url",
       "direct": true
     },
