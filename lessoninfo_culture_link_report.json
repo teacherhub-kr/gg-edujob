@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-02T15:24:01+09:00",
-  "startedAt": "2026-12-02T15:15:55+09:00",
+  "generatedAt": "2026-12-02T20:45:00+09:00",
+  "startedAt": "2026-12-02T20:36:37+09:00",
   "policy": "lessoninfo-culture-cold-link-v2",
   "healthy": true,
   "totalInputJobs": 157,
@@ -8,8 +8,8 @@
   "expiredCultureExamples": [],
   "eligibleCultureRows": 154,
   "verifiedCultureRows": 150,
-  "verifiedOfficialRows": 150,
-  "verifiedLessoninfoRows": 0,
+  "verifiedOfficialRows": 149,
+  "verifiedLessoninfoRows": 1,
   "unverifiedCultureRows": 4,
   "verificationMissingCount": 0,
   "verificationMissingExamples": [],
@@ -17,7 +17,8 @@
     "culture:id:94673"
   ],
   "reasonCounts": {
-    "cold-browser-official-title-match": 53,
+    "cold-browser-official-title-match": 52,
+    "cold-browser-id-title-match": 1,
     "cold-browser-artmore-id-title-match": 97,
     "cold-browser-route-mismatch": 4
   },
