@@ -40,7 +40,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 170,
+        "viewCnt": 177,
         "scrapCnt": 8
       },
       "fields": [
@@ -256,7 +256,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 16,
+        "viewCnt": 17,
         "scrapCnt": 0
       },
       "fields": [
@@ -293,6 +293,232 @@
       "preferred": null,
       "workDetailAddress": null,
       "workSchedules": [],
+      "scrapId": null,
+      "isScrap": false,
+      "hasCurriculum": null,
+      "isAd": false
+    }
+  },
+  {
+    "sourceIdentity": "gonggonggangsa:25105",
+    "source": "공공강사",
+    "sourceType": "민간 구인",
+    "sourceSurface": "public-instructor",
+    "sourceSurfaceLabel": "공공강사",
+    "province": "서울",
+    "provinces": [
+      "서울"
+    ],
+    "region": "동대문구",
+    "regions": [
+      "동대문구"
+    ],
+    "location": "서울 동대문구",
+    "school": "동대문50플러스센터",
+    "title": "동대문50플러스 센터 27년 상반기 프로그램 강사 모집",
+    "subject": "미술 · 공예 · 전분야 모집 · 창업/마케팅 · 시니어/웰다잉 · 창직/커리어코칭 · 자격증 취득과정 · 자산관리/재무설계",
+    "type": "시간강사/강사",
+    "applyStart": "2026-12-01",
+    "applyEnd": "2026-12-07",
+    "registered": "2026-12-01",
+    "url": "https://00gangsa.com/recruitments/25105",
+    "boardUrl": "https://00gangsa.com/recruitments",
+    "openUrl": "https://00gangsa.com/recruitments/25105",
+    "openMethod": "GET",
+    "stableSourceId": "25105",
+    "sourceState": "RECRUITING",
+    "raw": {
+      "id": 25105,
+      "type": "PROVIDER_SUBMIT",
+      "state": "RECRUITING",
+      "title": "동대문50플러스 센터 27년 상반기 프로그램 강사 모집",
+      "description": null,
+      "institution": {
+        "id": 147,
+        "name": "동대문50플러스센터",
+        "email": "js-ddm@50center.or.kr",
+        "phoneNumber": "01065100923"
+      },
+      "counts": {
+        "viewCnt": 49,
+        "scrapCnt": 2
+      },
+      "fields": [
+        {
+          "id": 1,
+          "name": "미술"
+        },
+        {
+          "id": 2,
+          "name": "공예"
+        },
+        {
+          "id": 20,
+          "name": "전분야 모집"
+        },
+        {
+          "id": 26,
+          "name": "창업/마케팅"
+        },
+        {
+          "id": 29,
+          "name": "시니어/웰다잉"
+        },
+        {
+          "id": 299,
+          "name": "창직/커리어코칭"
+        },
+        {
+          "id": 301,
+          "name": "자격증 취득과정"
+        },
+        {
+          "id": 315,
+          "name": "자산관리/재무설계"
+        }
+      ],
+      "regions": [
+        {
+          "province": {
+            "id": 1,
+            "isAll": false,
+            "name": "서울"
+          },
+          "city": {
+            "id": 12,
+            "isAll": false,
+            "name": "동대문구"
+          }
+        }
+      ],
+      "recruitmentAt": "2026-12-01 19:03:00",
+      "deadlineAt": "2026-12-07 23:59:59",
+      "deadlineDay": 5,
+      "recruitCount": 0,
+      "applicationGender": "A",
+      "applicationMinAge": 0,
+      "applicationMaxAge": 0,
+      "applicationEducation": "BACHELOR",
+      "managerName": "변지수",
+      "managerPhoneNumber": null,
+      "managerEmail": "ddm3@50center.or.kr",
+      "preferred": "https://www.50plus.or.kr/ddc/ 홈페이지에서 자사양식을 꼭 다운로드 받아주시기 바랍니다.\n\n○ [붙임1] 이력서 1부\n○ [붙임2] 강의계획서 1부\n○ [붙임3] 개인정보수집·이용 제공동의서 1부 ※서명 필수\n○ 자격증 및 경력증빙서류 각 1부\n○ 활동 관련 포트폴리오(선택제출)",
+      "workDetailAddress": "서울 동대문구 외대역동로5길 18, 동대문50플러스센터",
+      "workSchedules": [
+        {
+          "id": 442,
+          "startDate": "1899-11-30",
+          "endDate": "1899-11-30",
+          "day": "ANY",
+          "startTime": "00:00:00",
+          "endTime": "00:00:00",
+          "paymentType": "ANY",
+          "paymentAmount": 0
+        }
+      ],
+      "scrapId": 12083,
+      "isScrap": false,
+      "hasCurriculum": null,
+      "isAd": false
+    }
+  },
+  {
+    "sourceIdentity": "gonggonggangsa:25104",
+    "source": "공공강사",
+    "sourceType": "민간 구인",
+    "sourceSurface": "public-instructor",
+    "sourceSurfaceLabel": "공공강사",
+    "province": "경기",
+    "provinces": [
+      "경기"
+    ],
+    "region": "화성시",
+    "regions": [
+      "화성시"
+    ],
+    "location": "경기 화성시",
+    "school": "화성시여성가족청소년재단",
+    "title": "2027년 화성시여성비전센터 교육 강사 추가모집",
+    "subject": "기타/우쿨렐레 · 색소폰 · 양식",
+    "type": "시간강사/강사",
+    "applyStart": "2026-12-01",
+    "applyEnd": "2026-12-07",
+    "registered": "2026-12-01",
+    "url": "https://00gangsa.com/recruitments/25104",
+    "boardUrl": "https://00gangsa.com/recruitments",
+    "openUrl": "https://00gangsa.com/recruitments/25104",
+    "openMethod": "GET",
+    "stableSourceId": "25104",
+    "sourceState": "RECRUITING",
+    "raw": {
+      "id": 25104,
+      "type": "PROVIDER_SUBMIT",
+      "state": "RECRUITING",
+      "title": "2027년 화성시여성비전센터 교육 강사 추가모집",
+      "description": null,
+      "institution": {
+        "id": 107,
+        "name": "화성시여성가족청소년재단",
+        "email": "family@hswf.or.kr",
+        "phoneNumber": "01071932996"
+      },
+      "counts": {
+        "viewCnt": 14,
+        "scrapCnt": 0
+      },
+      "fields": [
+        {
+          "id": 95,
+          "name": "기타/우쿨렐레"
+        },
+        {
+          "id": 99,
+          "name": "색소폰"
+        },
+        {
+          "id": 262,
+          "name": "양식"
+        }
+      ],
+      "regions": [
+        {
+          "province": {
+            "id": 2,
+            "isAll": false,
+            "name": "경기"
+          },
+          "city": {
+            "id": 58,
+            "isAll": false,
+            "name": "화성시"
+          }
+        }
+      ],
+      "recruitmentAt": "2026-12-01 16:40:51",
+      "deadlineAt": "2026-12-07 23:59:59",
+      "deadlineDay": 5,
+      "recruitCount": 4,
+      "applicationGender": "A",
+      "applicationMinAge": 0,
+      "applicationMaxAge": 0,
+      "applicationEducation": "ANY",
+      "managerName": "김수연, 이소라",
+      "managerPhoneNumber": null,
+      "managerEmail": null,
+      "preferred": null,
+      "workDetailAddress": null,
+      "workSchedules": [
+        {
+          "id": 440,
+          "startDate": "2027-01-01",
+          "endDate": "2027-12-31",
+          "day": "ANY",
+          "startTime": "00:00:00",
+          "endTime": "00:00:00",
+          "paymentType": "HOURLY",
+          "paymentAmount": 40000
+        }
+      ],
       "scrapId": null,
       "isScrap": false,
       "hasCurriculum": null,
@@ -340,8 +566,8 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 59,
-        "scrapCnt": 2
+        "viewCnt": 65,
+        "scrapCnt": 3
       },
       "fields": [
         {
@@ -452,7 +678,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 41,
+        "viewCnt": 43,
         "scrapCnt": 0
       },
       "fields": [
@@ -536,7 +762,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 22,
+        "viewCnt": 24,
         "scrapCnt": 0
       },
       "fields": [
@@ -620,7 +846,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 17,
+        "viewCnt": 19,
         "scrapCnt": 1
       },
       "fields": [
@@ -708,7 +934,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 24,
+        "viewCnt": 25,
         "scrapCnt": 1
       },
       "fields": [
@@ -804,7 +1030,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 20,
+        "viewCnt": 22,
         "scrapCnt": 0
       },
       "fields": [
@@ -888,7 +1114,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 22,
+        "viewCnt": 23,
         "scrapCnt": 0
       },
       "fields": [
@@ -972,7 +1198,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 37,
+        "viewCnt": 38,
         "scrapCnt": 1
       },
       "fields": [
@@ -1056,7 +1282,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 164,
+        "viewCnt": 166,
         "scrapCnt": 12
       },
       "fields": [
@@ -1188,7 +1414,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 60,
+        "viewCnt": 61,
         "scrapCnt": 0
       },
       "fields": [
@@ -1272,7 +1498,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 91,
+        "viewCnt": 94,
         "scrapCnt": 1
       },
       "fields": [
@@ -1360,7 +1586,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 57,
+        "viewCnt": 60,
         "scrapCnt": 1
       },
       "fields": [
@@ -1444,7 +1670,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 32,
+        "viewCnt": 33,
         "scrapCnt": 0
       },
       "fields": [
@@ -1528,7 +1754,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 36,
+        "viewCnt": 37,
         "scrapCnt": 0
       },
       "fields": [
@@ -1616,7 +1842,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 32,
+        "viewCnt": 33,
         "scrapCnt": 0
       },
       "fields": [
@@ -1700,7 +1926,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 60,
+        "viewCnt": 61,
         "scrapCnt": 3
       },
       "fields": [
@@ -1808,7 +2034,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 33,
+        "viewCnt": 34,
         "scrapCnt": 0
       },
       "fields": [
@@ -1896,7 +2122,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 49,
+        "viewCnt": 50,
         "scrapCnt": 0
       },
       "fields": [
@@ -1980,7 +2206,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 46,
+        "viewCnt": 47,
         "scrapCnt": 0
       },
       "fields": [
@@ -2064,7 +2290,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 45,
+        "viewCnt": 46,
         "scrapCnt": 2
       },
       "fields": [
@@ -2148,7 +2374,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 60,
+        "viewCnt": 64,
         "scrapCnt": 2
       },
       "fields": [
@@ -2240,7 +2466,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 44,
+        "viewCnt": 45,
         "scrapCnt": 0
       },
       "fields": [
@@ -2324,7 +2550,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 40,
+        "viewCnt": 41,
         "scrapCnt": 0
       },
       "fields": [
@@ -2408,7 +2634,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 49,
+        "viewCnt": 51,
         "scrapCnt": 0
       },
       "fields": [
@@ -2492,7 +2718,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 89,
+        "viewCnt": 91,
         "scrapCnt": 4
       },
       "fields": [
@@ -2580,7 +2806,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 71,
+        "viewCnt": 72,
         "scrapCnt": 1
       },
       "fields": [
@@ -2664,7 +2890,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 37,
+        "viewCnt": 45,
         "scrapCnt": 0
       },
       "fields": [
@@ -2752,7 +2978,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 35,
+        "viewCnt": 39,
         "scrapCnt": 0
       },
       "fields": [
@@ -2836,7 +3062,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 32,
+        "viewCnt": 33,
         "scrapCnt": 0
       },
       "fields": [
@@ -2920,7 +3146,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 39,
+        "viewCnt": 40,
         "scrapCnt": 2
       },
       "fields": [
@@ -3008,7 +3234,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 34,
+        "viewCnt": 35,
         "scrapCnt": 0
       },
       "fields": [
@@ -3092,7 +3318,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 103,
+        "viewCnt": 105,
         "scrapCnt": 3
       },
       "fields": [
@@ -3232,7 +3458,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 33,
+        "viewCnt": 34,
         "scrapCnt": 0
       },
       "fields": [
@@ -3316,7 +3542,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 43,
+        "viewCnt": 46,
         "scrapCnt": 0
       },
       "fields": [
@@ -3400,7 +3626,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 69,
+        "viewCnt": 71,
         "scrapCnt": 0
       },
       "fields": [
@@ -3484,7 +3710,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 99,
+        "viewCnt": 101,
         "scrapCnt": 3
       },
       "fields": [
@@ -3576,7 +3802,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 63,
+        "viewCnt": 65,
         "scrapCnt": 1
       },
       "fields": [
@@ -3660,7 +3886,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 104,
+        "viewCnt": 106,
         "scrapCnt": 0
       },
       "fields": [
@@ -3744,7 +3970,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 147,
+        "viewCnt": 150,
         "scrapCnt": 2
       },
       "fields": [
@@ -3832,7 +4058,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 87,
+        "viewCnt": 88,
         "scrapCnt": 0
       },
       "fields": [
@@ -3916,7 +4142,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 50,
+        "viewCnt": 51,
         "scrapCnt": 0
       },
       "fields": [
@@ -4000,7 +4226,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 113,
+        "viewCnt": 114,
         "scrapCnt": 0
       },
       "fields": [
@@ -4104,7 +4330,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 158,
+        "viewCnt": 159,
         "scrapCnt": 6
       },
       "fields": [
@@ -4216,7 +4442,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 75,
+        "viewCnt": 77,
         "scrapCnt": 1
       },
       "fields": [
@@ -4312,7 +4538,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 70,
+        "viewCnt": 71,
         "scrapCnt": 0
       },
       "fields": [
@@ -4396,7 +4622,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 68,
+        "viewCnt": 69,
         "scrapCnt": 0
       },
       "fields": [
@@ -4480,7 +4706,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 255,
+        "viewCnt": 257,
         "scrapCnt": 3
       },
       "fields": [
@@ -4564,7 +4790,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 642,
+        "viewCnt": 643,
         "scrapCnt": 2
       },
       "fields": [
@@ -4648,7 +4874,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 810,
+        "viewCnt": 811,
         "scrapCnt": 10
       },
       "fields": [
@@ -4732,8 +4958,8 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 869,
-        "scrapCnt": 9
+        "viewCnt": 872,
+        "scrapCnt": 10
       },
       "fields": [
         {
