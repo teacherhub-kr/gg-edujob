@@ -48,21 +48,8 @@ jobs:
             tests.test_yjcf_board_transport \
             tests.test_yjcf_numbered_population \
             tests.test_yjcf_population_manifest
-      - name: Live-read configured official recruitment boards
-        run: python scripts/crawl_official_foundation_jobs_v2.py
       - name: Live-read full YJCF native population (read-only)
         run: python scripts/run_yjcf_board_proof.py --sample-size 3 > yjcf_board_proof.json
-      - name: Retain exact detail evidence on success or failure
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: foundation-exact-detail-${{ github.run_id }}-${{ github.run_attempt }}
-          path: |
-            official_foundation_jobs.json
-            official_foundation_report.json
-            yjcf_board_proof.json
-          if-no-files-found: warn
-          retention-days: 7
       - name: Require complete YJCF population while keeping publication disabled
         run: |
           python - <<'PY'
@@ -77,6 +64,19 @@ jobs:
           assert r.get('publicationEligible') is False, r
           print('YJCF read-only population proof ok',r.get('nativeIdCount'),r.get('populationSha256'))
           PY
+      - name: Live-read configured official recruitment boards
+        run: python scripts/crawl_official_foundation_jobs_v2.py
+      - name: Retain exact detail evidence on success or failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: foundation-exact-detail-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            official_foundation_jobs.json
+            official_foundation_report.json
+            yjcf_board_proof.json
+          if-no-files-found: warn
+          retention-days: 7
       - name: Require all configured boards supported and healthy
         run: |
           python - <<'PY'
