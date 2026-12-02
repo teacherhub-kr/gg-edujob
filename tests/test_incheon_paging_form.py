@@ -152,6 +152,66 @@ class IncheonPagingFormTests(unittest.TestCase):
     @patch.object(ice, "parse_table_rows")
     @patch.object(ice, "fetch_paging_form")
     @patch.object(ice, "fetch_with_one_explicit_retry")
+    def test_identity_mismatch_uses_one_bounded_get_and_requires_distinct_ids(
+        self, get_page, post_page, parse_rows, reset_session, sleep
+    ):
+        first = Response(paging_form())
+        distinct = Response("<html>distinct page two</html>", url=ice.with_page(ice.LIST_URL, 2))
+        get_page.side_effect = [first, distinct]
+        post_page.side_effect = ValueError("ICE official pagingForm board identity mismatch")
+        parse_rows.side_effect = [
+            ([{"id": "ice-central-1", "registered": "2026/11/08", "applyEnd": ""}],
+             {"rawRows": 1, "datedRows": 1, "pageDates": ["2026/11/08"],
+              "pageIds": ["1"], "pageText": ""}),
+            ([{"id": "ice-central-2", "registered": "2026/01/01", "applyEnd": ""}],
+             {"rawRows": 1, "datedRows": 1, "pageDates": ["2026/01/01"],
+              "pageIds": ["2"], "pageText": ""}),
+        ]
+
+        rows, meta = ice.scrape_board(
+            ice.REQUIRED_BOARDS[0], lookback_days=90, max_pages=2, check_only=False
+        )
+
+        self.assertEqual([row["id"] for row in rows], ["ice-central-1", "ice-central-2"])
+        self.assertTrue(meta["coverageComplete"])
+        self.assertEqual(meta["stopReason"], "lookback-exhausted")
+        reset_session.assert_called_once_with()
+        fallback = meta["pageResponseEvidence"][1]["pagingFormFallback"]
+        self.assertTrue(fallback["attempted"])
+        self.assertTrue(fallback["distinct"])
+        self.assertTrue(fallback["success"])
+
+    @patch.object(ice.time, "sleep")
+    @patch.object(ice, "reset_session")
+    @patch.object(ice, "parse_table_rows")
+    @patch.object(ice, "fetch_paging_form")
+    @patch.object(ice, "fetch_with_one_explicit_retry")
+    def test_identity_mismatch_get_replay_stays_fail_closed(
+        self, get_page, post_page, parse_rows, reset_session, sleep
+    ):
+        first = Response(paging_form())
+        replay = Response("<html>replayed page one</html>", url=ice.with_page(ice.LIST_URL, 2))
+        get_page.side_effect = [first, replay]
+        post_page.side_effect = ValueError("ICE official pagingForm board identity mismatch")
+        parsed = ([{"id": "ice-central-1", "registered": "2026/11/08", "applyEnd": ""}],
+                  {"rawRows": 1, "datedRows": 1, "pageDates": ["2026/11/08"],
+                   "pageIds": ["1"], "pageText": ""})
+        parse_rows.side_effect = [parsed, parsed]
+
+        rows, meta = ice.scrape_board(
+            ice.REQUIRED_BOARDS[0], lookback_days=90, max_pages=2, check_only=False
+        )
+
+        self.assertEqual([row["id"] for row in rows], ["ice-central-1"])
+        self.assertFalse(meta["coverageComplete"])
+        self.assertIn("did not prove distinct official IDs", meta["accessError"])
+        reset_session.assert_called_once_with()
+
+    @patch.object(ice.time, "sleep")
+    @patch.object(ice, "reset_session")
+    @patch.object(ice, "parse_table_rows")
+    @patch.object(ice, "fetch_paging_form")
+    @patch.object(ice, "fetch_with_one_explicit_retry")
     def test_post_replay_uses_one_bounded_get_and_requires_distinct_ids(
         self, get_page, post_page, parse_rows, reset_session, sleep
     ):
