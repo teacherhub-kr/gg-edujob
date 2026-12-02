@@ -1,10 +1,10 @@
 {
   "policy": "search-result-card-exact-detail-or-nonclickable-v2",
-  "totalRows": 9169,
-  "nonDirectBeforeRepair": 109,
+  "totalRows": 9330,
+  "nonDirectBeforeRepair": 112,
   "recoveredRows": 0,
-  "nonDirectAfterRepair": 109,
-  "cultureFoundationRows": 53,
+  "nonDirectAfterRepair": 112,
+  "cultureFoundationRows": 52,
   "cultureFoundationNonDirectRows": 11,
   "recoveredExamples": [],
   "nonDirectExamples": [
@@ -346,6 +346,33 @@
       "source": "레슨인포",
       "title": "[프란츠클래식] 음악공간 리셉션·운영 담당자 모집(신입·경력)",
       "school": "프란츠클래식",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95543",
+      "source": "레슨인포",
+      "title": "[스테이지엠] 서울·수도권 투어 공연 현장(하우스) 스태프 모집",
+      "school": "스테이지엠",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95542",
+      "source": "레슨인포",
+      "title": "공연제작사 (주)더블케이엔터테인먼트 공연 제작팀 채용 공고",
+      "school": "레슨인포 구인",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95541",
+      "source": "레슨인포",
+      "title": "롯데콘서트홀 하우스어텐던트(공연장 안내원) 모집 공고",
+      "school": "레슨인포 구인",
       "url": "",
       "reason": "lessoninfo-generic-or-missing-id",
       "direct": false
@@ -880,33 +907,6 @@
       "url": "",
       "reason": "lessoninfo-generic-or-missing-id",
       "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95434",
-      "source": "레슨인포",
-      "title": "UNAW GALLERY 유나갤러리 신입 채용 공고",
-      "school": "유나갤러리",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95420",
-      "source": "레슨인포",
-      "title": "[쇼온컴퍼니] 공연 언론 홍보 담당 직원 채용 공고 ㅣ 채용 시 마감",
-      "school": "쇼온컴퍼니",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95408",
-      "source": "레슨인포",
-      "title": "2027 장애인식개선교육 - (마감) 연극 출연자, 인형극 주강사(보조강사) 모집 (연중 평일 오전시간대)",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
     }
   ],
   "cultureFoundationExamples": [
@@ -1376,15 +1376,6 @@
       "school": "수원문화재단",
       "url": "https://www.swcf.or.kr/?p=116&page=1&viewMode=view&idx=113884",
       "reason": "unclassified-nongeneric-url",
-      "direct": true
-    },
-    {
-      "sourceIdentity": "artmore:94583",
-      "source": "아트모아",
-      "title": "진행중 [고양문화재단] 어울림문화학교 강사 상시 모집",
-      "school": "고양문화재단",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=94583",
-      "reason": "artmore-rec-idx",
       "direct": true
     }
   ]
