@@ -114,6 +114,10 @@ def scan_board(fetch, max_pages=40):
             identities.add(native)
     if len(numbered) != total or set(rows) != identities:
         raise ValueError("declared count or pinned identity mismatch")
+    # Cardinality alone allows an omitted ordinal and an out-of-range row
+    # to cancel each other. Require the exact numbered board population.
+    if set(numbered) != {str(n) for n in range(1, total + 1)}:
+        raise ValueError("numbered board population has gaps or out-of-range rows")
     if parse_page(*fetch(list_url(1)), 1) != first:
         raise ValueError("board head changed during scan")
     return rows
