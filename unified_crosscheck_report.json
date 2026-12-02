@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-03T00:08:05+09:00",
+  "generatedAt": "2026-12-03T01:08:48+09:00",
   "policy": "explicit-url-strong; semantic-review-only; no-title-based-delete; publication-effective-private-only",
-  "privateJobs": 4523,
+  "privateJobs": 4588,
   "officialJobs": 19187,
   "privateSources": {
     "lessoninfo": {
@@ -10,7 +10,7 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "canonicalCount": 157
+      "canonicalCount": 150
     },
     "cleaneye": {
       "name": "클린아이 잡플러스",
@@ -26,7 +26,7 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "canonicalCount": 4101
+      "canonicalCount": 4102
     },
     "artmore": {
       "name": "아트모아",
@@ -34,7 +34,7 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "canonicalCount": 179
+      "canonicalCount": 177
     },
     "gonggonggangsa": {
       "name": "공공강사",
@@ -42,7 +42,7 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "canonicalCount": 54
+      "canonicalCount": 127
     },
     "seekle": {
       "name": "시립광진청소년센터",
@@ -63,7 +63,7 @@
   },
   "perSource": {
     "lessoninfo": {
-      "jobs": 157,
+      "jobs": 150,
       "strongOfficialMatches": 0,
       "semanticReviewCandidates": 0,
       "officialGapCandidates": 9
@@ -75,22 +75,22 @@
       "officialGapCandidates": 0
     },
     "jobteacher": {
-      "jobs": 4101,
+      "jobs": 4102,
       "strongOfficialMatches": 0,
       "semanticReviewCandidates": 0,
       "officialGapCandidates": 35
     },
     "artmore": {
-      "jobs": 179,
+      "jobs": 177,
       "strongOfficialMatches": 0,
       "semanticReviewCandidates": 0,
-      "officialGapCandidates": 7
+      "officialGapCandidates": 6
     },
     "gonggonggangsa": {
-      "jobs": 54,
+      "jobs": 127,
       "strongOfficialMatches": 0,
       "semanticReviewCandidates": 0,
-      "officialGapCandidates": 7
+      "officialGapCandidates": 22
     },
     "seekle": {
       "jobs": 7,
@@ -107,10 +107,22 @@
   },
   "strongOfficialMatches": 0,
   "semanticReviewCandidates": 0,
-  "officialGapCandidates": 58,
+  "officialGapCandidates": 72,
   "strongMatches": [],
   "reviewCandidates": [],
   "gapCandidates": [
+    {
+      "privateSource": "lessoninfo",
+      "privateSourceName": "레슨인포",
+      "privateId": "board:20170316171033_6494:7681",
+      "privateTitle": "안산 성인발달장애인 음악그룹 (강사) 모집 (월요일 / 수요일) N",
+      "provinces": [
+        "경기"
+      ],
+      "registered": "2026-12-02",
+      "url": "https://www.lessoninfo.co.kr/board/board.php?bo_table=20170316171033_6494&board_code=20130529164321_7227&code=&wr_no=7681",
+      "reason": "school-or-afterschool-private-post-with-no-official-candidate"
+    },
     {
       "privateSource": "lessoninfo",
       "privateSourceName": "레슨인포",
@@ -205,18 +217,6 @@
       ],
       "registered": "2026-11-05",
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95615",
-      "reason": "school-or-afterschool-private-post-with-no-official-candidate"
-    },
-    {
-      "privateSource": "lessoninfo",
-      "privateSourceName": "레슨인포",
-      "privateId": "board:20170316171033_6494:7673",
-      "privateTitle": "고양시 사리현동 소재(벽제) 초등학교 돌봄교실 음악놀이 1일 대체 강사 구인",
-      "provinces": [
-        "경기"
-      ],
-      "registered": "2026-11-02",
-      "url": "https://www.lessoninfo.co.kr/board/board.php?bo_table=20170316171033_6494&board_code=20130529164321_7227&code=&wr_no=7673",
       "reason": "school-or-afterschool-private-post-with-no-official-candidate"
     },
     {
@@ -655,18 +655,6 @@
     {
       "privateSource": "artmore",
       "privateSourceName": "아트모아",
-      "privateId": "artmore:95794",
-      "privateTitle": "진행중 [국민대학교] 학생지원팀 계약직원 모집",
-      "provinces": [
-        "서울"
-      ],
-      "registered": "2026-11-23",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95794",
-      "reason": "school-or-afterschool-private-post-with-no-official-candidate"
-    },
-    {
-      "privateSource": "artmore",
-      "privateSourceName": "아트모아",
       "privateId": "artmore:95405",
       "privateTitle": "진행중 (재) 국제학교 학생 대상 미술 파트타임 강사 모집",
       "provinces": [
@@ -727,6 +715,66 @@
     {
       "privateSource": "gonggonggangsa",
       "privateSourceName": "공공강사",
+      "privateId": "gonggonggangsa:25459",
+      "privateTitle": "2027학년도 방과후과정 특성화 프로그램 강사채용 공고 - 영어, 체육, 노래/음악 외 3건",
+      "provinces": [
+        "경기"
+      ],
+      "registered": "2026-12-03",
+      "url": "https://00gangsa.com/recruitments/25459",
+      "reason": "school-or-afterschool-private-post-with-no-official-candidate"
+    },
+    {
+      "privateSource": "gonggonggangsa",
+      "privateSourceName": "공공강사",
+      "privateId": "gonggonggangsa:25428",
+      "privateTitle": "2026학년도 학교법인 대연학원 효성고등학교 2학기 수학 시간강사 초빙 공고 - 수학",
+      "provinces": [
+        "경기"
+      ],
+      "registered": "2026-12-02",
+      "url": "https://00gangsa.com/recruitments/25428",
+      "reason": "school-or-afterschool-private-post-with-no-official-candidate"
+    },
+    {
+      "privateSource": "gonggonggangsa",
+      "privateSourceName": "공공강사",
+      "privateId": "gonggonggangsa:25345",
+      "privateTitle": "2026학년도 안화고등학교 계약제교원(시간강사-영어, 윤리) 채용 공고 - 영어, 교과목/학업",
+      "provinces": [
+        "경기"
+      ],
+      "registered": "2026-12-02",
+      "url": "https://00gangsa.com/recruitments/25345",
+      "reason": "school-or-afterschool-private-post-with-no-official-candidate"
+    },
+    {
+      "privateSource": "gonggonggangsa",
+      "privateSourceName": "공공강사",
+      "privateId": "gonggonggangsa:25299",
+      "privateTitle": "2027학년도 세륜중학교 영어회화전문강사 채용 - 영어, 영어회화",
+      "provinces": [
+        "서울"
+      ],
+      "registered": "2026-12-02",
+      "url": "https://00gangsa.com/recruitments/25299",
+      "reason": "school-or-afterschool-private-post-with-no-official-candidate"
+    },
+    {
+      "privateSource": "gonggonggangsa",
+      "privateSourceName": "공공강사",
+      "privateId": "gonggonggangsa:25127",
+      "privateTitle": "2027학년도 서울강동초등학교 돌봄교실 프로그램 강사 모집 공고 - 체육, 동요/유아음악, 악기 외 1건",
+      "provinces": [
+        "서울"
+      ],
+      "registered": "2026-12-02",
+      "url": "https://00gangsa.com/recruitments/25127",
+      "reason": "school-or-afterschool-private-post-with-no-official-candidate"
+    },
+    {
+      "privateSource": "gonggonggangsa",
+      "privateSourceName": "공공강사",
       "privateId": "gonggonggangsa:24577",
       "privateTitle": "정왕초등학교 2027학년도 영어회화 전문강사 채용 - 영어회화",
       "provinces": [
@@ -739,6 +787,102 @@
     {
       "privateSource": "gonggonggangsa",
       "privateSourceName": "공공강사",
+      "privateId": "gonggonggangsa:25451",
+      "privateTitle": "2026학년도 숭신중학교 시간강사(역사)채용 재공고 - 한국사/역사, 사회",
+      "provinces": [
+        "경기"
+      ],
+      "registered": "2026-12-01",
+      "url": "https://00gangsa.com/recruitments/25451",
+      "reason": "school-or-afterschool-private-post-with-no-official-candidate"
+    },
+    {
+      "privateSource": "gonggonggangsa",
+      "privateSourceName": "공공강사",
+      "privateId": "gonggonggangsa:25412",
+      "privateTitle": "마감임박 (부천복사초병설유)2027학년도 방과후 특성화 강사 채용 공고-유아음악/코딩/체육/영어(회화)/영어(파닉스) - 동요/유아음악, 코딩/프로그래밍, 유아체육 외 2건",
+      "provinces": [
+        "경기"
+      ],
+      "registered": "2026-12-01",
+      "url": "https://00gangsa.com/recruitments/25412",
+      "reason": "school-or-afterschool-private-post-with-no-official-candidate"
+    },
+    {
+      "privateSource": "gonggonggangsa",
+      "privateSourceName": "공공강사",
+      "privateId": "gonggonggangsa:25324",
+      "privateTitle": "2026년 12월 성북강북교육지원청 관내 학교 교원결원 대체 시간강사 인력풀 모집공고 - 교과목/학업",
+      "provinces": [
+        "서울"
+      ],
+      "registered": "2026-12-01",
+      "url": "https://00gangsa.com/recruitments/25324",
+      "reason": "school-or-afterschool-private-post-with-no-official-candidate"
+    },
+    {
+      "privateSource": "gonggonggangsa",
+      "privateSourceName": "공공강사",
+      "privateId": "gonggonggangsa:25312",
+      "privateTitle": "2026 YDP창의예술교육센터 <예술놀이터> 예술교육가(강사) 공개모집(~12/14) - 문화예술교양",
+      "provinces": [
+        "서울"
+      ],
+      "registered": "2026-12-01",
+      "url": "https://00gangsa.com/recruitments/25312",
+      "reason": "school-or-afterschool-private-post-with-no-official-candidate"
+    },
+    {
+      "privateSource": "gonggonggangsa",
+      "privateSourceName": "공공강사",
+      "privateId": "gonggonggangsa:25257",
+      "privateTitle": "마감임박 수리고등학교 강사(국어) 채용 공고 - 국어",
+      "provinces": [
+        "경기"
+      ],
+      "registered": "2026-12-01",
+      "url": "https://00gangsa.com/recruitments/25257",
+      "reason": "school-or-afterschool-private-post-with-no-official-candidate"
+    },
+    {
+      "privateSource": "gonggonggangsa",
+      "privateSourceName": "공공강사",
+      "privateId": "gonggonggangsa:25175",
+      "privateTitle": "마감임박 2027학년도 성사초등학교 영어회화전문강사 채용공고 - 영어",
+      "provinces": [
+        "경기"
+      ],
+      "registered": "2026-12-01",
+      "url": "https://00gangsa.com/recruitments/25175",
+      "reason": "school-or-afterschool-private-post-with-no-official-candidate"
+    },
+    {
+      "privateSource": "gonggonggangsa",
+      "privateSourceName": "공공강사",
+      "privateId": "gonggonggangsa:25172",
+      "privateTitle": "[채용공고]2027 청소년 발달장애인 방과후활동서비스 프로그램 강사 채용공고 첨부파일 다운 - 도예/도자기, 체육, 요리/커피 외 3건",
+      "provinces": [
+        "경기"
+      ],
+      "registered": "2026-12-01",
+      "url": "https://00gangsa.com/recruitments/25172",
+      "reason": "school-or-afterschool-private-post-with-no-official-candidate"
+    },
+    {
+      "privateSource": "gonggonggangsa",
+      "privateSourceName": "공공강사",
+      "privateId": "gonggonggangsa:25132",
+      "privateTitle": "2026학년도 서울혜화초등학교 초등돌봄교실 프로그램 강사 채용 공고 - 토론/디베이트",
+      "provinces": [
+        "서울"
+      ],
+      "registered": "2026-12-01",
+      "url": "https://00gangsa.com/recruitments/25132",
+      "reason": "school-or-afterschool-private-post-with-no-official-candidate"
+    },
+    {
+      "privateSource": "gonggonggangsa",
+      "privateSourceName": "공공강사",
       "privateId": "gonggonggangsa:24986",
       "privateTitle": "2027년 통진청소년방과후아카데미 주중프로그램 강사모집 공고 - 국어, 영어, 수학 외 5건",
       "provinces": [
@@ -746,6 +890,42 @@
       ],
       "registered": "2026-12-01",
       "url": "https://00gangsa.com/recruitments/24986",
+      "reason": "school-or-afterschool-private-post-with-no-official-candidate"
+    },
+    {
+      "privateSource": "gonggonggangsa",
+      "privateSourceName": "공공강사",
+      "privateId": "gonggonggangsa:25433",
+      "privateTitle": "2026학년도 삼괴중학교 강사(음악) 채용 공고 - 노래/음악",
+      "provinces": [
+        "경기"
+      ],
+      "registered": "2026-11-30",
+      "url": "https://00gangsa.com/recruitments/25433",
+      "reason": "school-or-afterschool-private-post-with-no-official-candidate"
+    },
+    {
+      "privateSource": "gonggonggangsa",
+      "privateSourceName": "공공강사",
+      "privateId": "gonggonggangsa:25356",
+      "privateTitle": "[모집] 모집] 2027년 평택시청소년문화센터 청소년방과후아카데미 프로그램 전임강사 모집 공고 - 영어, 체육, 수어(수화) 외 3건",
+      "provinces": [
+        "경기"
+      ],
+      "registered": "2026-11-30",
+      "url": "https://00gangsa.com/recruitments/25356",
+      "reason": "school-or-afterschool-private-post-with-no-official-candidate"
+    },
+    {
+      "privateSource": "gonggonggangsa",
+      "privateSourceName": "공공강사",
+      "privateId": "gonggonggangsa:25191",
+      "privateTitle": "(교동초)2026학년도 겨울방학 명문학교 캠프(3D 펜아트/창의보드게임/독서 논술) 강사 모집 공고 - 미술, 보드게임, 독서논술",
+      "provinces": [
+        "서울"
+      ],
+      "registered": "2026-11-30",
+      "url": "https://00gangsa.com/recruitments/25191",
       "reason": "school-or-afterschool-private-post-with-no-official-candidate"
     },
     {
@@ -782,18 +962,6 @@
       ],
       "registered": "2026-11-23",
       "url": "https://00gangsa.com/recruitments/25027",
-      "reason": "school-or-afterschool-private-post-with-no-official-candidate"
-    },
-    {
-      "privateSource": "gonggonggangsa",
-      "privateSourceName": "공공강사",
-      "privateId": "gonggonggangsa:24464",
-      "privateTitle": "2026학년도 성심학교 특수(중등) 시간강사 채용 공고 - 교과목/학업",
-      "provinces": [
-        "경기"
-      ],
-      "registered": "2026-11-16",
-      "url": "https://00gangsa.com/recruitments/24464",
       "reason": "school-or-afterschool-private-post-with-no-official-candidate"
     },
     {
