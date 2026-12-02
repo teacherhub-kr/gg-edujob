@@ -32,7 +32,10 @@ class BoardTransport:
         if self.requests:
             self.sleep(2)
         self.requests += 1
-        with self.session.get(url, timeout=(10, 20), allow_redirects=False,
+        # The official board exceeded the former 20-second read ceiling on the
+        # GitHub runner. Keep one attempt only, inside the unchanged 300-second
+        # total budget; this is not a retry or an access workaround.
+        with self.session.get(url, timeout=(10, 30), allow_redirects=False,
                               stream=True, headers={"User-Agent": "MetroEdujob-YJCF-readonly-proof/1.0"}) as response:
             if response.status_code != 200:
                 raise ValueError(f"official HTTP status {response.status_code}; no retry")
