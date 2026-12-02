@@ -48,6 +48,12 @@ class EvidenceTests(unittest.TestCase):
     def test_exact_merged_head_and_required_proof(self):
         self.assertEqual(self.invoke(), (STAMP, SHA, MERGE))
 
+    def test_retired_stage_budget_branch_is_not_renewal(self):
+        self.assertEqual(REPAIR_BRANCH, "fix/metro-proof-renewal-20261202")
+        self.pr["head"]["ref"] = "fix/metro-fast-stage-budget-20261130"
+        self.run["head_branch"] = self.pr["head"]["ref"]
+        self.assertIsNone(self.invoke())
+
     def test_unmerged(self):
         self.pr["merged"] = False
         self.assertIsNone(self.invoke())

@@ -109,6 +109,20 @@ jobs:
               echo "Private writer already active: $WORKFLOW; no duplicate."
               exit 0
             fi
+            # A fresh, merged, unconsumed official proof gets the next idle
+            # slot. This check is read-only; only the watchdog can authorize Fast.
+            # API failures stop this drain rather than race an unknown writer.
+            reservation="$(PYTHONPATH=scripts python - <<'PY'
+          import os
+          from datetime import datetime, timezone
+          from full_metro_trial import unconsumed_reviewed_proof
+          print("reserved" if unconsumed_reviewed_proof(os.environ["GITHUB_REPOSITORY"], datetime.now(timezone.utc)) else "clear")
+          PY
+            )"
+            if [ "$reservation" != "clear" ]; then
+              echo "Fresh reviewed full-metro proof has priority; yield this private slot."
+              break
+            fi
             # workflow_dispatch returns no run ID. Bind only a UNIQUE new run
             # after the previously observed run ID; ambiguous matches fail closed.
             before_id="$(gh api "/repos/${GITHUB_REPOSITORY}/actions/workflows/${WORKFLOW}/runs?per_page=100&event=workflow_dispatch&branch=main" --jq '[.workflow_runs[].id] | max // 0')"

@@ -1,9 +1,14 @@
-"""Read-only evidence selection for the approved stage-budget repair branch."""
+"""Read-only evidence selection for one explicitly reviewed renewal branch.
+
+Rotation requires a new reviewed PR and a fresh exact-head live proof before
+merge. Retired branches and post-merge reruns cannot renew the evidence.
+"""
 import re
 from datetime import timedelta
 from urllib.parse import urlencode
 
-REPAIR_BRANCH = "fix/metro-fast-stage-budget-20261130"
+REPAIR_BRANCH = "fix/metro-proof-renewal-20261202"
+# PR #409 proof expired 2026-12-02 16:55:24 KST; never fall back to it.
 PROOF_PATH = ".github/workflows/p0-incheon-regression.yml"
 REQUIRED_STEPS = {
     "verify-incheon": {
