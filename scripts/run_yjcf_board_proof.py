@@ -9,8 +9,10 @@ from bs4 import BeautifulSoup
 
 try:
     from .verify_yjcf_board import exact_route, detail_id, scan_board, verify_detail
+    from .yjcf_population_manifest import population_manifest
 except ImportError:
     from verify_yjcf_board import exact_route, detail_id, scan_board, verify_detail
+    from yjcf_population_manifest import population_manifest
 
 
 class BoardTransport:
@@ -60,6 +62,7 @@ def diagnostic(fetch, sample_size=3):
     if type(sample_size) is not int or not 1 <= sample_size <= 5:
         raise ValueError("invalid detail sample size")
     rows = scan_board(fetch)
+    manifest = population_manifest(rows, fetch.links, detail_id)
     samples = []
     for native, (title, registered) in sorted(rows.items(), key=lambda item: (item[1][1], int(item[0])), reverse=True)[:sample_size]:
         link = fetch.links.get(native)
@@ -67,7 +70,7 @@ def diagnostic(fetch, sample_size=3):
             raise ValueError("original detail link missing")
         evidence = verify_detail(*fetch(link), native, title, registered)
         samples.append({**evidence, "url": link, "title": title})
-    return {"populationComplete": True, "nativeIdCount": len(rows),
+    return {"populationComplete": True, **manifest,
             "detailSamples": samples, "detailSampleCount": len(samples),
             "deadlineCoverageComplete": False, "publicationEligible": False,
             "requests": fetch.requests}
