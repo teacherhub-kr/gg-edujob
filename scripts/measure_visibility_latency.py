@@ -15,19 +15,25 @@ The report is read-only and never mutates production data.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import os
+import subprocess
 import urllib.request
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import urlsplit
 from typing import Any
 
 KST = timezone(timedelta(hours=9))
 FAST_NAME = "Update 수도권 education jobs"
 UNIFIED_NAME = "Unified recruitment search"
 PAGES_NAME = "pages build and deployment"
+PAGES_DATA_URL = "https://teacherhub-kr.github.io/gg-edujob/unified_jobs.json"
+MAX_PUBLIC_BYTES = 32 * 1024 * 1024
+REGIONAL_STALE_AFTER = timedelta(hours=6)
 WORKFLOW_NAMES = {
     FAST_NAME,
     UNIFIED_NAME,
@@ -556,6 +562,63 @@ def build_report(
     }
 
 
+def inspect_public_dataset(expected: bytes, served: bytes, now: datetime) -> dict:
+    """Verify the exact dataset served by Pages, not the workflow conclusion."""
+    def manifest(raw):
+        value = json.loads(raw)
+        if not isinstance(value, dict) or not isinstance(value.get("jobs"), list):
+            raise ValueError("invalid unified manifest")
+        counts = value.get("counts")
+        rows = len(value["jobs"])
+        if not isinstance(counts, dict) or type(counts.get("total")) is not int or counts["total"] != rows or rows < 1:
+            raise ValueError("invalid search result total")
+        return value, rows
+
+    manifest(expected)
+    live, rows = manifest(served)
+    expected_hash = hashlib.sha256(expected).hexdigest()
+    live_hash = hashlib.sha256(served).hexdigest()
+    regional = live.get("regionalPublication")
+    stamp = parse_time(regional.get("generatedAt")) if isinstance(regional, dict) and regional.get("state") == "verified" else None
+    age = now - stamp if stamp else None
+    freshness = (
+        "unknown" if age is None or age < timedelta(minutes=-5)
+        else "stale" if age > REGIONAL_STALE_AFTER else "fresh"
+    )
+    return {
+        "state": "match" if expected_hash == live_hash else "mismatch",
+        "expectedSha256": expected_hash,
+        "servedSha256": live_hash,
+        "servedRows": rows,
+        "servedUpdatedAt": live.get("updatedAt"),
+        "regionalVerifiedAt": stamp.isoformat() if stamp else None,
+        "regionalFreshness": freshness,
+    }
+
+
+def probe_public_dataset(now: datetime) -> dict:
+    # Read the immutable checkout's main ref, not the PR worktree. The published
+    # endpoint gets no credentials. This probe cannot dispatch or publish.
+    try:
+        expected = subprocess.run(
+            ["git", "show", "origin/main:unified_jobs.json"],
+            check=True, capture_output=True, timeout=12,
+        ).stdout
+        req = urllib.request.Request(PAGES_DATA_URL, headers={
+            "User-Agent": "gg-edujob-public-search-audit",
+            "Cache-Control": "no-cache",
+        })
+        with urllib.request.urlopen(req, timeout=12) as response:
+            if urlsplit(response.geturl()) != urlsplit(PAGES_DATA_URL):
+                raise ValueError("unexpected public dataset URL")
+            served = response.read(MAX_PUBLIC_BYTES + 1)
+        if len(served) > MAX_PUBLIC_BYTES:
+            raise ValueError("public dataset exceeds audit size limit")
+        return inspect_public_dataset(expected, served, now)
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        return {"state": "unverified", "errorType": type(exc).__name__}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY", "teacherhub-kr/gg-edujob"))
@@ -583,6 +646,8 @@ def main() -> int:
         window_hours=args.window_hours,
         slo_hours=args.slo_hours,
     )
+    if args.repo == "teacherhub-kr/gg-edujob" and not args.runs_json:
+        report["publicSearchDataset"] = probe_public_dataset(now)
     Path(args.output).write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     summary = {
         "generatedAt": report["generatedAt"],
@@ -600,6 +665,13 @@ def main() -> int:
         "sloProxy": report["fourHourVisibilitySloProxy"],
     }
     print(json.dumps(summary, ensure_ascii=False, indent=2))
+    public = report.get("publicSearchDataset")
+    if public:
+        print(json.dumps({"publicSearchDataset": public}, ensure_ascii=False))
+        if public["state"] != "match":
+            print("::warning title=Public search parity unconfirmed::" + public["state"])
+        elif public.get("regionalFreshness") == "stale":
+            print("::warning title=Public search official snapshot stale::The served Seoul/Gyeonggi proof is older than six hours.")
     slo = report["fourHourVisibilitySloProxy"]
     if slo["status"] == "fail":
         print(
