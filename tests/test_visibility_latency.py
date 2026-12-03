@@ -1,7 +1,8 @@
+import json
 import unittest
 from datetime import datetime, timedelta, timezone
 
-from scripts.measure_visibility_latency import build_report, parse_time, percentile
+from scripts.measure_visibility_latency import build_report, inspect_public_dataset, parse_time, percentile
 
 
 class VisibilityLatencyTests(unittest.TestCase):
@@ -242,6 +243,39 @@ class VisibilityLatencyTests(unittest.TestCase):
         )
         self.assertEqual(report["fourHourVisibilitySloProxy"]["status"], "insufficient-data")
         self.assertIn("date-only", report["measurementLimits"]["officialRegistrationTimestamp"])
+
+
+
+class PublicSearchDatasetTests(unittest.TestCase):
+    now = datetime(2026, 12, 3, 0, 0, tzinfo=timezone.utc)
+
+    def sample(self, age_hours, row_id="one"):
+        return json.dumps({
+            "jobs": [{"id": row_id}], "counts": {"total": 1},
+            "regionalPublication": {"state": "verified", "generatedAt": (
+                self.now - timedelta(hours=age_hours)).isoformat()},
+        }).encode()
+
+    def test_exact_deployed_bytes_can_still_be_stale(self):
+        raw = self.sample(8)
+        result = inspect_public_dataset(raw, raw, self.now)
+        self.assertEqual(result["state"], "match")
+        self.assertEqual(result["regionalFreshness"], "stale")
+        self.assertEqual(result["servedRows"], 1)
+
+    def test_same_count_and_time_do_not_prove_same_payload(self):
+        result = inspect_public_dataset(self.sample(1), self.sample(1, "other"), self.now)
+        self.assertEqual(result["state"], "mismatch")
+        self.assertEqual(result["regionalFreshness"], "fresh")
+
+    def test_pages_error_document_or_empty_payload_is_not_valid(self):
+        for raw in (b"<html>404</html>", b'{"jobs":[],"counts":{"total":0}}'):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                inspect_public_dataset(self.sample(1), raw, self.now)
+
+    def test_future_source_proof_is_unknown(self):
+        raw = self.sample(-1)
+        self.assertEqual(inspect_public_dataset(raw, raw, self.now)["regionalFreshness"], "unknown")
 
 
 if __name__ == "__main__":
