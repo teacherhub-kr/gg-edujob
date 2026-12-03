@@ -293,31 +293,66 @@ async def goto_page(page, number: int):
 
 
 def raw_page_progress(raw_ids, accepted_ids, seen_raw_ids):
-    """A filtered-empty page is not an exhausted source population."""
+    """Filtered-empty is not exhaustion; repeated raw IDs are not coverage."""
     raw = set(raw_ids)
-    accepted = set(accepted_ids)
-    if not accepted <= raw:
+    if not set(accepted_ids) <= raw:
         raise RuntimeError("accepted IDs not present on raw page")
     if not raw:
         return "empty-raw-page"
-    if not raw - seen_raw_ids:
-        raise RuntimeError("raw source population repeated before exhaustion")
+    if raw & seen_raw_ids:
+        raise RuntimeError("raw source population repeated or overlapped before exhaustion")
     return "continue"
+
+
+async def read_pager(page):
+    """Read the source's actual navigation controls, never infer a last page from accepted rows."""
+    return await page.evaluate(r"""()=>({
+      page: document.querySelector('#page')?.value || '',
+      size: document.querySelector('#listSize')?.value || '',
+      targets: [...document.querySelectorAll('a[onclick*="goPageNavigation"],button[onclick*="goPageNavigation"],a[href*="goPageNavigation"]')]
+        .map(e=>(e.getAttribute('onclick')||e.getAttribute('href')||'').match(/goPageNavigation\((\d+)\)/)?.[1])
+        .filter(Boolean).map(Number)
+    })""")
+
+
+def validate_pager(pager, requested, expected_last=None, expected_size=None):
+    try:
+        actual = int(pager["page"])
+        size = int(pager["size"])
+        targets = [int(n) for n in pager["targets"]]
+    except (KeyError, TypeError, ValueError) as exc:
+        raise RuntimeError("source pager identity missing") from exc
+    if actual != requested or size < 1 or any(n < 1 for n in targets):
+        raise RuntimeError("source pager identity mismatch")
+    if expected_size is not None and size != expected_size:
+        raise RuntimeError("source page size drift")
+    advertised = max([actual, *targets])
+    if expected_last is not None and advertised != expected_last:
+        raise RuntimeError(f"source page range drift: {advertised} != {expected_last}")
+    if actual < advertised and actual + 1 not in targets:
+        raise RuntimeError("source next-page control missing")
+    return advertised, size
 
 
 async def collect_surface(browser, region: str, code: str):
     page = await browser.new_page(locale="ko-KR")
     try:
         expected = await establish_filter(page, region, code)
+        first_pager = await read_pager(page)
+        last, size = validate_pager(first_pager, 1)
+        # Bound by the source's verified range, plus an independent hard resource ceiling.
+        # 696 pages were observed in Gyeonggi in CI 47028218524. Never request
+        # an invented page size or page beyond the advertised range.
+        ceiling = int(__import__("os").environ.get("ARTMORE_MAX_PAGES", "1000"))
+        if last > ceiling or ceiling < 1:
+            raise RuntimeError(f"advertised page range exceeds safety ceiling for {region}: {last}/{ceiling}")
         out = []
         page_reports = []
         seen_ids = set()
         seen_raw_ids = set()
-        max_pages = int(__import__("os").environ.get("ARTMORE_MAX_PAGES", "250"))
-        for n in range(1, max_pages + 1):
+        for n in range(1, last + 1):
             if n > 1:
-                changed = await goto_page(page, n)
-                if not changed:
+                if not await goto_page(page, n):
                     raise RuntimeError(f"pagination did not advance at page={n}; exhaustion unproved")
             body = await page.locator("body").inner_text()
             if BLOCK_RE.search(body):
@@ -326,31 +361,51 @@ async def collect_surface(browser, region: str, code: str):
             current = await page.locator("#exclude_end_yn").input_value() if await page.locator("#exclude_end_yn").count() else ""
             if expected not in area_vals or current != "Y":
                 raise RuntimeError(f"filter drift page={n}: area={area_vals} current={current}")
+            pager = await read_pager(page)
+            validate_pager(pager, n, last, size)
             hrefs = await page.locator('a[href*="rec_idx="]').evaluate_all(
                 "els=>els.map(a=>a.getAttribute('href')||'')"
             )
             raw_ids = list(dict.fromkeys(m.group(1) for href in hrefs
                                          if (m := REC_RE.search(href))))
+            # A short/empty middle page or empty advertised last page is not proof.
+            if not raw_ids or len(raw_ids) > size or (n < last and len(raw_ids) != size):
+                raise RuntimeError(f"raw page population mismatch at {n}/{last}: {len(raw_ids)}/{size}")
+            if n == 1:
+                first_raw_ids = raw_ids[:]
             rows = await page_rows(page, region)
             ids = [r["stableId"] for r in rows]
-            new_ids = [x for x in ids if x not in seen_ids]
-            progress = raw_page_progress(raw_ids, ids, seen_raw_ids)
-            raw_new = set(raw_ids) - seen_raw_ids
-            page_reports.append({"page": n, "rowCount": len(rows), "newIdCount": len(new_ids),
+            raw_page_progress(raw_ids, ids, seen_raw_ids)
+            progress = "advertised-last-page" if n == last else "continue"
+            page_reports.append({"page": n, "rowCount": len(rows), "newIdCount": len(set(ids)-seen_ids),
                                  "firstId": ids[0] if ids else None, "lastId": ids[-1] if ids else None,
-                                 "rawIdCount": len(raw_ids), "rawNewIdCount": len(raw_new),
-                                 "rawFirstId": raw_ids[0] if raw_ids else None,
-                                 "rawLastId": raw_ids[-1] if raw_ids else None,
-                                 "filteredEmpty": bool(raw_ids and not rows), "progress": progress})
-            if progress == "empty-raw-page":
-                break
+                                 "rawIdCount": len(raw_ids), "rawNewIdCount": len(raw_ids),
+                                 "rawFirstId": raw_ids[0], "rawLastId": raw_ids[-1],
+                                 "advertisedLast": last, "pageSize": size,
+                                 "forwardTargets": [x for x in pager["targets"] if x > n],
+                                 "filteredEmpty": bool(not rows), "progress": progress})
             seen_raw_ids.update(raw_ids)
             for r in rows:
                 if r["stableId"] not in seen_ids:
                     seen_ids.add(r["stableId"])
                     out.append(r)
-        if len(page_reports) >= max_pages and page_reports[-1].get("progress") != "empty-raw-page":
-            raise RuntimeError(f"max page safety cap reached for {region}: {max_pages}")
+        if len(page_reports) != last or page_reports[-1]["progress"] != "advertised-last-page" or page_reports[-1]["forwardTargets"]:
+            raise RuntimeError(f"terminal proof missing for {region}")
+        # Recheck page 1 once to detect source head movement during long scans.
+        head_ids = await page.locator('a[href*="rec_idx="]').evaluate_all("els=>els.map(a=>a.getAttribute('href')||'')")
+        if last > 1:
+            if not await goto_page(page, 1):
+                raise RuntimeError("source head recheck did not navigate")
+            validate_pager(await read_pager(page), 1, last, size)
+            area_vals = await page.locator('input[name="array_area_type"]').evaluate_all("els=>els.map(e=>e.value)")
+            if expected not in area_vals or await page.locator("#exclude_end_yn").input_value() != "Y":
+                raise RuntimeError("source head recheck filter drift")
+            if BLOCK_RE.search(await page.locator("body").inner_text()):
+                raise RuntimeError("source head recheck blocked")
+            head_ids = await page.locator('a[href*="rec_idx="]').evaluate_all("els=>els.map(a=>a.getAttribute('href')||'')")
+        head = list(dict.fromkeys(m.group(1) for href in head_ids if (m := REC_RE.search(href))))
+        if head != first_raw_ids:
+            raise RuntimeError("source head population changed during scan")
         if not out:
             raise RuntimeError(f"zero rows for {region}")
         return out, page_reports
@@ -390,7 +445,10 @@ async def main():
     discovered = set(by_id)
     prev = previous_ids()
     missing_after = []
-    healthy = len(surfaces) == 2 and not errors and bool(all_jobs) and not missing_after
+    healthy = (len(surfaces) == 2 and not errors and bool(all_jobs) and not missing_after
+               and all(x["pages"] and x["pages"][-1]["progress"] == "advertised-last-page"
+                       and x["pagesVisited"] == x["pages"][-1]["advertisedLast"]
+                       and not x["pages"][-1]["forwardTargets"] for x in surfaces))
     if prev and len(discovered) < max(10, int(len(prev) * 0.35)):
         healthy = False
         errors.append({"region": "all", "error": f"suspicious drop: previous={len(prev)} current={len(discovered)}"})
