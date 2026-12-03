@@ -31,6 +31,8 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Syntax check
         run: python -m py_compile scripts/promote_artmore_candidate.py
+      - name: Verify both source-advertised terminal proofs
+        run: python scripts/artmore_candidate_contract.py
       - name: Validate every ArtMore detail and promote only if complete
         id: promote
         continue-on-error: true

@@ -2,17 +2,42 @@ name: Update ArtMore candidate jobs
 
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/update-artmore-candidate.yml'
+      - '.github/workflows/promote-artmore.yml'
+      - 'scripts/artmore_candidate_contract.py'
+      - 'tests/test_artmore_candidate_contract.py'
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: metro-edujob-artmore-candidate
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  collect:
+  contract:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 55
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Verify candidate terminal coverage contract
+        run: |
+          python -m py_compile scripts/artmore_candidate_contract.py
+          python -m unittest tests.test_artmore_candidate_contract
+  collect:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    # Observed 696-page Gyeonggi proof: 30m17s. Two serial source ranges
+    # of at most 1000 pages each need more than the former 55m job budget.
+    # Hard bound remains finite; no parallel collection or new schedule.
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v7
         with:
@@ -35,44 +60,57 @@ jobs:
         continue-on-error: true
         env:
           ARTMORE_MAX_PAGES: '1000'
-        run: python scripts/crawl_artmore_browser_v2.py
+        timeout-minutes: 110
+        run: |
+          PYTHONPATH=scripts python -u - <<'PY'
+          import asyncio
+          import crawl_artmore_browser_v2 as v2
+          original = v2.base.page_rows
+          counts = {}
+          async def observe(page, region):
+              rows = await original(page, region)
+              counts[region] = counts.get(region, 0) + 1
+              n = counts[region]
+              if n == 1 or n % 50 == 0:
+                  pager = await v2.base.read_pager(page)
+                  print(f"ArtMore {region}: observed page {pager['page']}, source targets={pager['targets']}, calls={n}", flush=True)
+              return rows
+          v2.base.page_rows = observe
+          raise SystemExit(asyncio.run(v2.base.main()))
+          PY
       - name: Validate candidate safety gate
         id: validate
         continue-on-error: true
         run: |
-          python - <<'PY'
-          import json, pathlib
-          p=pathlib.Path('artmore_reconciliation_report.candidate.json')
-          if not p.exists(): raise SystemExit('missing ArtMore reconciliation report')
-          r=json.loads(p.read_text(encoding='utf-8'))
-          print(json.dumps(r,ensure_ascii=False,indent=2))
-          if r.get('publicationEnabled') is not False: raise SystemExit('candidate must not publish')
-          if not r.get('healthy') or not r.get('traversalComplete'): raise SystemExit('ArtMore candidate unhealthy')
-          if r.get('missingAfterCount') != 0: raise SystemExit('ArtMore missingAfter != 0')
-          reports=r.get('sourceReports') or []
-          if {x.get('region') for x in reports} != {'서울','경기'}: raise SystemExit('both metro regions not verified')
-          if any((x.get('ids') or 0) <= 0 for x in reports): raise SystemExit('zero region IDs')
-          d=json.loads(pathlib.Path('artmore_jobs.candidate.json').read_text(encoding='utf-8'))
-          jobs=d.get('jobs') or []
-          if not jobs: raise SystemExit('zero candidate jobs')
-          bad=[j for j in jobs if j.get('province') not in {'서울','경기'}]
-          if bad: raise SystemExit(f'non-metro rows: {len(bad)}')
-          missing=[j for j in jobs if not j.get('sourceIdentity') or not j.get('originalUrl')]
-          if missing: raise SystemExit(f'missing identity/link: {len(missing)}')
-          PY
+          python scripts/artmore_candidate_contract.py
       - name: Commit candidate evidence
-        if: always()
+        if: ${{ !cancelled() && steps.collect.outcome == 'success' && steps.validate.outcome == 'success' }}
         run: |
+          set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add artmore_jobs.candidate.json artmore_source_id_ledger.candidate.json artmore_reconciliation_report.candidate.json artmore_collection_state.candidate.json 2>/dev/null || true
+          git add artmore_jobs.candidate.json artmore_source_id_ledger.candidate.json artmore_reconciliation_report.candidate.json artmore_collection_state.candidate.json
           if ! git diff --cached --quiet; then
             git commit -m 'Record isolated ArtMore candidate collection'
+            pushed=false
             for i in 1 2 3; do
-              git pull --rebase origin main && git push origin HEAD:main && break
+              if git pull --rebase origin main && git push origin HEAD:main; then pushed=true; break; fi
               sleep $((i*5))
             done
+            test "$pushed" = true
           fi
+      - name: Retain isolated collection evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artmore-candidate-evidence
+          path: |
+            artmore_jobs.candidate.json
+            artmore_source_id_ledger.candidate.json
+            artmore_reconciliation_report.candidate.json
+            artmore_collection_state.candidate.json
+          if-no-files-found: warn
+          retention-days: 7
       - name: Fail visibly after preserving diagnostics
-        if: steps.collect.outcome != 'success' || steps.validate.outcome != 'success'
+        if: ${{ always() && !cancelled() && (steps.collect.outcome != 'success' || steps.validate.outcome != 'success') }}
         run: exit 1
