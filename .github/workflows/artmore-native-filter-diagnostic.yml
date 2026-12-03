@@ -1,0 +1,122 @@
+name: ArtMore native filter contract (diagnostic only)
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/artmore-native-filter-diagnostic.yml'
+permissions:
+  contents: read
+concurrency:
+  group: artmore-native-filter-diagnostic
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install browser
+        run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install chromium
+      - name: Observe native region and current-only controls without traversal
+        run: |
+          PYTHONPATH=scripts python - <<'PY'
+          import asyncio, json
+          from pathlib import Path
+          from urllib.parse import urlsplit, parse_qs
+          import crawl_artmore_browser_v2 as v2
+          from playwright.async_api import async_playwright
+
+          base = v2.base
+          evidence = {"diagnosticOnly": True, "publicationEligible": False,
+                      "coverageComplete": False, "snapshots": [], "requests": []}
+          keys = {"page", "array_area_type", "exclude_end_yn", "jobs_ving_chk", "area_selector_val"}
+
+          def observe_request(req):
+              u = urlsplit(req.url)
+              if u.hostname not in {"www.artmore.kr", "artmore.kr"} or "/sub/recruit/" not in u.path:
+                  return
+              fields = parse_qs(u.query, keep_blank_values=True)
+              if req.method == "POST":
+                  fields.update(parse_qs(req.post_data or "", keep_blank_values=True))
+              if len(evidence["requests"]) < 20:
+                  evidence["requests"].append({"method": req.method, "path": u.path,
+                     "fields": {k: [v[:80] for v in vals[:8]] for k, vals in fields.items() if k in keys}})
+
+          async def snapshot(page, label):
+              body = await page.locator("body").inner_text()
+              if base.BLOCK_RE.search(body):
+                  raise RuntimeError("source access restriction; stop")
+              row = await page.evaluate(r"""()=>({
+                page: document.querySelector('#page')?.value || '',
+                current: document.querySelector('#exclude_end_yn')?.value || '',
+                checked: document.querySelector('#jobs_ving_chk')?.checked ?? null,
+                region: [...document.querySelectorAll('input[name="array_area_type"]')].map(e=>e.value),
+                forms: [...document.forms].filter(f=>f.querySelector('#page,#jobs_ving_chk,#exclude_end_yn'))
+                  .map(f=>({method:f.method, path:new URL(f.action,location.href).pathname,
+                   fieldNames:[...new Set([...f.elements].map(e=>e.name).filter(Boolean))].slice(0,80)})),
+                pager:[...document.querySelectorAll('a[onclick*="goPageNavigation"],button[onclick*="goPageNavigation"],a[href*="goPageNavigation"]')]
+                  .slice(0,30).map(e=>({text:(e.innerText||'').trim().slice(0,80),
+                  action:(e.getAttribute('onclick')||e.getAttribute('href')||'').slice(0,160)})),
+                rawIds:[...new Set([...document.querySelectorAll('a[href*="rec_idx="]')]
+                  .map(a=>(a.getAttribute('href')||'').match(/rec_idx=(\d+)/)?.[1]).filter(Boolean))].slice(0,30)
+              })""")
+              row["label"] = label
+              evidence["snapshots"].append(row)
+              try:
+                  rows = await v2.base.page_rows(page, "경기")
+                  row["selectedIds"] = [r["stableId"] for r in rows]
+              except Exception as exc:
+                  row["selectionError"] = f"{type(exc).__name__}: {exc}"
+
+          async def probe():
+              async with async_playwright() as pw:
+                  browser = await pw.chromium.launch(headless=True)
+                  try:
+                      page = await browser.new_page(locale="ko-KR")
+                      page.on("request", observe_request)
+                      await page.goto(base.URL, wait_until="domcontentloaded", timeout=45000)
+                      await page.wait_for_timeout(500)
+                      await snapshot(page, "initial")
+                      expected = await base.restore_region_filter(page, "경기", "2083")
+                      await snapshot(page, "native-region")
+                      checkbox = page.locator("#jobs_ving_chk")
+                      if not await checkbox.count():
+                          raise RuntimeError("native current control missing")
+                      if await checkbox.is_checked():
+                          await checkbox.click(timeout=8000)
+                          await page.wait_for_load_state("domcontentloaded", timeout=30000)
+                          await page.wait_for_timeout(600)
+                          await snapshot(page, "native-current-off")
+                      await page.locator("#jobs_ving_chk").click(timeout=8000)
+                      await page.wait_for_load_state("domcontentloaded", timeout=30000)
+                      await page.wait_for_timeout(600)
+                      await snapshot(page, "native-current-on")
+                      last = evidence["snapshots"][-1]
+                      if expected not in last["region"] or last["current"] != "Y" or last["checked"] is not True:
+                          raise RuntimeError("native current/region control contract not preserved")
+                      evidence["nativeControlsObserved"] = True
+                  finally:
+                      await browser.close()
+
+          try:
+              asyncio.run(asyncio.wait_for(probe(), timeout=150))
+          except Exception as exc:
+              evidence["error"] = f"{type(exc).__name__}: {exc}"
+              raise
+          finally:
+              Path("artmore_native_filter_evidence.json").write_text(
+                  json.dumps(evidence, ensure_ascii=False, indent=2), encoding="utf-8")
+              print(json.dumps(evidence, ensure_ascii=False, indent=2))
+          PY
+      - name: Retain native filter evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artmore-native-filter-evidence
+          path: artmore_native_filter_evidence.json
+          if-no-files-found: error
+          retention-days: 7
