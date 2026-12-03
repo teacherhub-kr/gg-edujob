@@ -51,9 +51,11 @@ class RegionLocationTests(unittest.TestCase):
                 "경기도 의정부시 용현로105번길 27")
         self.assertTrue(base.verified_region_location(text, "경기").startswith("경기도 의정부시"))
 
-    def test_other_metro_address_fails_closed(self):
-        with self.assertRaisesRegex(RuntimeError, "cross-metro"):
-            base.verified_region_location("강사모집 서울특별시 강남구 테헤란로", "경기")
+    def test_other_metro_address_is_excluded_without_hiding_later_rows(self):
+        self.assertEqual(
+            base.verified_region_location("강사모집 서울특별시 강남구 테헤란로", "경기"),
+            "",
+        )
 
     def test_two_address_shaped_metros_are_ambiguous(self):
         with self.assertRaisesRegex(RuntimeError, "ambiguous"):

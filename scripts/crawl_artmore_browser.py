@@ -41,8 +41,10 @@ def verified_region_location(text: str, region: str) -> str:
     other_match = REGION_LOCATION_PATTERNS[other].search(text)
     if desired_match and other_match:
         raise RuntimeError(f"ambiguous metro locations in {region}")
+    # A source-side filter can leak a row from the other metro. Exclude that
+    # row without treating it as evidence for this region or hiding later rows.
     if other_match:
-        raise RuntimeError(f"cross-metro contamination in {region}")
+        return ""
     return desired_match.group(0).strip() if desired_match else ""
 
 
