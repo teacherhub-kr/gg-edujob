@@ -34,7 +34,7 @@ jobs:
         id: collect
         continue-on-error: true
         env:
-          ARTMORE_MAX_PAGES: '250'
+          ARTMORE_MAX_PAGES: '1000'
         run: python scripts/crawl_artmore_browser_v2.py
       - name: Validate candidate safety gate
         id: validate

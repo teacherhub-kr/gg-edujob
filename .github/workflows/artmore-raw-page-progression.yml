@@ -1,0 +1,105 @@
+name: ArtMore raw page progression (read-only)
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/crawl_artmore_browser.py'
+      - 'tests/test_artmore_raw_page_progress.py'
+      - '.github/workflows/artmore-raw-page-progression.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: artmore-raw-page-progression
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install browser dependencies
+        run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install chromium
+      - name: Verify traversal regression
+        run: python -m unittest tests.test_artmore_raw_page_progress
+      - name: Verify actual Gyeonggi list progression without publishing
+        env:
+          ARTMORE_MAX_PAGES: '1000'
+        run: |
+          PYTHONPATH=scripts python - <<'PY'
+          import asyncio, json
+          from pathlib import Path
+          import crawl_artmore_browser_v2 as v2
+          from playwright.async_api import async_playwright
+
+          evidence = {"diagnosticOnly": True, "coverageComplete": False,
+                      "target94583Selected": False, "observedPages": []}
+          original_page_rows = v2.base.page_rows
+
+          async def observe_page(page, region):
+              hrefs = await page.locator('a[href*="rec_idx="]').evaluate_all(
+                  "els=>els.map(a=>a.getAttribute('href')||'')")
+              raw = list(dict.fromkeys(m.group(1) for href in hrefs
+                                       if (m := v2.base.REC_RE.search(href))))
+              row = {"sequence": len(evidence["observedPages"]) + 1,
+                     "rawIdCount": len(raw), "rawFirstId": raw[0] if raw else None,
+                     "rawLastId": raw[-1] if raw else None,
+                     "target94583Raw": "94583" in raw}
+              evidence["observedPages"].append(row)
+              if row["sequence"] == 1 or row["sequence"] == 20:
+                  row["pager"] = await page.evaluate("""()=>({
+                    page: document.querySelector('#page')?.value || '',
+                    controls: [...document.querySelectorAll('a[onclick*="goPageNavigation"],button[onclick*="goPageNavigation"],a[href*="goPageNavigation"]')]
+                      .slice(0,30).map(e=>({text:(e.innerText||'').trim().slice(0,80),
+                      action:(e.getAttribute('onclick')||e.getAttribute('href')||'').slice(0,160)}))
+                  })""")
+              rows = await original_page_rows(page, region)
+              row["selectedCount"] = len(rows)
+              row["target94583Selected"] = any(r["stableId"] == "94583" for r in rows)
+              return rows
+
+          async def main():
+              v2.base.page_rows = observe_page
+              try:
+                  async with async_playwright() as pw:
+                      browser = await pw.chromium.launch(headless=True)
+                      try:
+                          rows, pages = await v2.base.collect_surface(browser, "경기", "2083")
+                      finally:
+                          await browser.close()
+                  evidence["pages"] = pages
+                  evidence["selectedIds"] = [row["stableId"] for row in rows]
+                  evidence["coverageComplete"] = bool(pages and pages[-1].get("progress") == "advertised-last-page"
+                      and len(pages) == pages[-1].get("advertisedLast")
+                      and not pages[-1].get("forwardTargets")
+                      and [p["page"] for p in pages] == list(range(1, len(pages)+1)))
+                  evidence["target94583Selected"] = "94583" in evidence["selectedIds"]
+                  if not evidence["coverageComplete"]:
+                      raise RuntimeError("ArtMore terminal page not proved")
+                  if not evidence["target94583Selected"]:
+                      raise RuntimeError("ArtMore target 94583 not selected")
+              except Exception as exc:
+                  evidence["error"] = f"{type(exc).__name__}: {exc}"
+                  raise
+              finally:
+                  Path("artmore_raw_progress_evidence.json").write_text(
+                      json.dumps(evidence, ensure_ascii=False, indent=2), encoding="utf-8")
+                  print(json.dumps(evidence, ensure_ascii=False, indent=2))
+
+          asyncio.run(main())
+          PY
+      - name: Retain diagnostic evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artmore-raw-progress
+          path: artmore_raw_progress_evidence.json
+          if-no-files-found: warn
+          retention-days: 7
