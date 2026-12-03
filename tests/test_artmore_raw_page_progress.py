@@ -1,39 +1,62 @@
-"""Regression for list traversal distinct from eligibility filtering."""
+"""Regression for native raw population, terminal proof, and fail-closed coverage."""
 import unittest
 from unittest.mock import AsyncMock, patch
 from scripts import crawl_artmore_browser as base
 
 
 class RawPageProgressTests(unittest.TestCase):
-    def test_nonempty_raw_filtered_empty_continues(self):
-        self.assertEqual(base.raw_page_progress(["a", "b"], [], {"a"}), "continue")
+    def test_filtered_empty_continues(self):
+        self.assertEqual(base.raw_page_progress(["b"], [], {"a"}), "continue")
 
-    def test_raw_empty_is_exhaustion_candidate(self):
+    def test_empty_is_not_a_successful_collection_terminal(self):
         self.assertEqual(base.raw_page_progress([], [], {"a"}), "empty-raw-page")
 
-    def test_repeat_is_not_proof_of_exhaustion(self):
+    def test_repeat_fails(self):
         with self.assertRaisesRegex(RuntimeError, "repeated"):
             base.raw_page_progress(["a"], [], {"a"})
+
+    def test_partial_overlap_fails(self):
+        with self.assertRaisesRegex(RuntimeError, "overlapped"):
+            base.raw_page_progress(["a", "b"], ["b"], {"a"})
 
     def test_accepted_identity_must_exist_on_page(self):
         with self.assertRaisesRegex(RuntimeError, "not present"):
             base.raw_page_progress(["a"], ["b"], set())
 
-    def test_overlap_with_new_native_identity_can_advance(self):
-        self.assertEqual(base.raw_page_progress(["a", "b"], ["a"], {"a"}), "continue")
+
+class PagerTests(unittest.TestCase):
+    def test_observed_696_first_and_last_contract(self):
+        self.assertEqual(base.validate_pager({"page":"1","size":"10","targets":[2,3,696]}, 1), (696,10))
+        self.assertEqual(base.validate_pager({"page":"696","size":"10","targets":[1,691,695]}, 696,696,10), (696,10))
+
+    def test_pager_range_shrink_and_growth_fail(self):
+        for targets in ([1,3],[1,3,5]):
+            with self.assertRaisesRegex(RuntimeError, "range drift"):
+                base.validate_pager({"page":"2","size":"10","targets":targets},2,4,10)
+
+    def test_wrong_page_and_size_fail(self):
+        with self.assertRaisesRegex(RuntimeError, "identity mismatch"):
+            base.validate_pager({"page":"1","size":"10","targets":[2,4]},2,4,10)
+        with self.assertRaisesRegex(RuntimeError, "size drift"):
+            base.validate_pager({"page":"2","size":"20","targets":[1,3,4]},2,4,10)
+
+    def test_missing_next_control_fails(self):
+        with self.assertRaisesRegex(RuntimeError, "next-page control"):
+            base.validate_pager({"page":"2","size":"10","targets":[1,4]},2,4,10)
 
 
 class CollectionTests(unittest.IsolatedAsyncioTestCase):
-    async def test_filtered_middle_page_does_not_hide_later_eligible_row(self):
+    async def scan(self, raw, *, blocked=None, drift=None, head=None, stuck=None, filter_drift=None, ceiling="1000"):
         class Locator:
             def __init__(self, page, selector):
                 self.page, self.selector = page, selector
             async def inner_text(self):
-                return "정상 목록"
+                return "접근이 제한" if self.page.index == blocked else "정상 목록"
             async def evaluate_all(self, script):
                 if self.selector == 'input[name="array_area_type"]':
-                    return ["2083"]
-                return [f"/sub/recruit/search_view.do?rec_idx={i}" for i in self.page.raw[self.page.index]]
+                    return ["wrong" if self.page.index == filter_drift else "2083"]
+                ids = head if self.page.returned and head is not None else raw[self.page.index]
+                return [f"/sub/recruit/search_view.do?rec_idx={i}" for i in ids]
             async def count(self):
                 return 1
             async def input_value(self):
@@ -41,7 +64,7 @@ class CollectionTests(unittest.IsolatedAsyncioTestCase):
 
         class Page:
             index = 0
-            raw = [["10"], ["9"], ["8"], []]
+            returned = False
             def locator(self, selector):
                 return Locator(self, selector)
             async def close(self):
@@ -52,16 +75,69 @@ class CollectionTests(unittest.IsolatedAsyncioTestCase):
         browser.new_page = AsyncMock(return_value=page)
 
         async def advance(p, n):
+            if n == stuck:
+                return False
+            p.returned = n == 1
             p.index = n - 1
             return True
 
-        async def selected(p, region):
-            return [{"stableId": i} for i in p.raw[p.index] if i != "9"]
+        async def pager(p):
+            n = p.index + 1
+            last = len(raw)
+            targets = [i for i in range(1, last+1) if i != n]
+            if p.index == drift:
+                targets.append(last+1)
+            return {"page":str(n),"size":"2","targets":targets}
 
-        with patch.object(base, "establish_filter", AsyncMock(return_value="2083")), \
-             patch.object(base, "goto_page", side_effect=advance), \
-             patch.object(base, "page_rows", side_effect=selected):
-            rows, pages = await base.collect_surface(browser, "경기", "2083")
-        self.assertEqual([r["stableId"] for r in rows], ["10", "8"])
+        async def selected(p, region):
+            return [{"stableId": i} for i in raw[p.index] if i not in {"7","8","1"}]
+
+        with patch.dict("os.environ", {"ARTMORE_MAX_PAGES":ceiling}), \
+             patch.object(base,"establish_filter",AsyncMock(return_value="2083")), \
+             patch.object(base,"goto_page",side_effect=advance), \
+             patch.object(base,"read_pager",side_effect=pager), \
+             patch.object(base,"page_rows",side_effect=selected):
+            return await base.collect_surface(browser,"경기","2083")
+
+    async def test_filtered_middle_and_nonempty_filtered_terminal(self):
+        rows, pages = await self.scan([["10","9"],["8","7"],["6","5"],["1"]])
+        self.assertEqual([r["stableId"] for r in rows],["10","9","6","5"])
         self.assertTrue(pages[1]["filteredEmpty"])
-        self.assertEqual(pages[-1]["progress"], "empty-raw-page")
+        self.assertEqual(pages[-1]["progress"],"advertised-last-page")
+        self.assertEqual(pages[-1]["rawIdCount"],1)
+        self.assertEqual(pages[-1]["forwardTargets"],[])
+
+    async def test_empty_or_short_middle_fails(self):
+        for middle in ([],["8"]):
+            with self.assertRaisesRegex(RuntimeError,"raw page population mismatch"):
+                await self.scan([["10","9"],middle,["6"]])
+
+    async def test_empty_advertised_terminal_fails(self):
+        with self.assertRaisesRegex(RuntimeError,"raw page population mismatch"):
+            await self.scan([["10","9"],[]])
+
+    async def test_repeated_raw_id_fails(self):
+        with self.assertRaisesRegex(RuntimeError,"overlapped"):
+            await self.scan([["10","9"],["9","8"],["6"]])
+
+    async def test_changed_range_fails(self):
+        with self.assertRaisesRegex(RuntimeError,"range drift"):
+            await self.scan([["10","9"],["8","7"],["6"]],drift=1)
+
+    async def test_block_and_filter_drift_fail(self):
+        with self.assertRaisesRegex(RuntimeError,"block"):
+            await self.scan([["10","9"],["8","7"],["6"]],blocked=1)
+        with self.assertRaisesRegex(RuntimeError,"filter drift"):
+            await self.scan([["10","9"],["8","7"],["6"]],filter_drift=1)
+
+    async def test_unchanged_page_fails(self):
+        with self.assertRaisesRegex(RuntimeError,"did not advance"):
+            await self.scan([["10","9"],["8","7"],["6"]],stuck=2)
+
+    async def test_head_movement_fails(self):
+        with self.assertRaisesRegex(RuntimeError,"head population changed"):
+            await self.scan([["10","9"],["8","7"],["6"]],head=["11","10"])
+
+    async def test_safety_ceiling_is_not_terminal(self):
+        with self.assertRaisesRegex(RuntimeError,"exceeds safety ceiling"):
+            await self.scan([["10","9"],["8","7"],["6"]],ceiling="2")
