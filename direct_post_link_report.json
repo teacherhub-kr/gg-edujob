@@ -1,10 +1,10 @@
 {
   "policy": "search-result-card-exact-detail-or-nonclickable-v2",
   "totalRows": 9380,
-  "nonDirectBeforeRepair": 113,
+  "nonDirectBeforeRepair": 107,
   "recoveredRows": 0,
-  "nonDirectAfterRepair": 113,
-  "cultureFoundationRows": 54,
+  "nonDirectAfterRepair": 107,
+  "cultureFoundationRows": 55,
   "cultureFoundationNonDirectRows": 12,
   "recoveredExamples": [],
   "nonDirectExamples": [
@@ -388,6 +388,15 @@
     },
     {
       "sourceIdentity": "culture:id:95550",
+      "source": "레슨인포",
+      "title": "[오차드뮤지컬컴퍼니] 기획PD 구인 공고",
+      "school": "오차드뮤지컬컴퍼니",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95549",
       "source": "레슨인포",
       "title": "[오차드뮤지컬컴퍼니] 기획PD / 컴퍼니매니저 구인 공고",
       "school": "오차드뮤지컬컴퍼니",
@@ -898,18 +907,18 @@
       "url": "",
       "reason": "lessoninfo-generic-or-missing-id",
       "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95447",
-      "source": "레슨인포",
-      "title": "[놀유니버스] 예술의전당 CS 운영 담당자",
-      "school": "놀유니버스",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
     }
   ],
   "cultureFoundationExamples": [
+    {
+      "sourceIdentity": "culture:id:95934",
+      "source": "레슨인포",
+      "title": "노원문화재단 2026년 제10차 공개채용 공고",
+      "school": "노원문화재단",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95934",
+      "reason": "cold-browser-verified-url",
+      "direct": true
+    },
     {
       "sourceIdentity": "artmore:95934",
       "source": "아트모아",
