@@ -155,6 +155,45 @@ class LessoninfoFullViewTests(unittest.TestCase):
         self.assertEqual(report["sourceLabeledCurrentSelected"], 1)
         self.assertEqual(original, snapshot, "An audit must not mutate the canonical candidate rows")
 
+    def test_unverified_culture_projection_disables_clickable_for_all_statuses(self):
+        for status in ("current", "out-of-scope", "unverified-link"):
+            with self.subTest(status=status):
+                job = {
+                    "sourceIdentity": "culture:id:123",
+                    "sourceSurface": "culture-arts",
+                    "title": "문화예술 채용",
+                    "province": "인천",
+                    "statusGroup": status,
+                    "clickable": True,
+                    "detailLinkVerified": False,
+                    "url": "https://www.lessoninfo.co.kr/culture-jobs/detail.php?id=123",
+                    "originalUrl": "https://www.lessoninfo.co.kr/culture-jobs/detail.php?id=123",
+                    "verifiedUrl": "https://example.org/stale",
+                }
+                row = multi.project_private_generic(job, "레슨인포")
+                self.assertFalse(row["clickable"])
+                self.assertFalse(row["detailLinkVerified"])
+                self.assertEqual(row["url"], "")
+                self.assertEqual(row["originalUrl"], "")
+                self.assertEqual(row["verifiedUrl"], "")
+                self.assertEqual(row["statusGroup"], status)
+                self.assertTrue(job["clickable"], "projection must not mutate source")
+
+    def test_verified_culture_projection_preserves_verified_link(self):
+        url = "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=123"
+        row = multi.project_private_generic({
+            "sourceIdentity": "culture:id:123",
+            "sourceSurface": "culture-arts",
+            "title": "문화예술 채용",
+            "statusGroup": "current",
+            "clickable": True,
+            "detailLinkVerified": True,
+            "verifiedUrl": url,
+        }, "레슨인포")
+        self.assertTrue(row["clickable"])
+        self.assertTrue(row["detailLinkVerified"])
+        self.assertEqual(row["url"], url)
+
     def test_evidence_reporting_never_claims_disabled_source_is_published(self):
         rows = [{"statusGroup": "current", "sourceIdentity": "board:1"}]
         projected = [{"url": "", "detailLinkVerified": False}]
