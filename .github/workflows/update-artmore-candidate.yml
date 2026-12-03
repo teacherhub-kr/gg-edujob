@@ -8,6 +8,7 @@ on:
       - '.github/workflows/promote-artmore.yml'
       - 'scripts/artmore_candidate_contract.py'
       - 'tests/test_artmore_candidate_contract.py'
+      - 'tests/test_artmore_promotion_runtime_budget.py'
 permissions:
   contents: read
 
@@ -28,7 +29,7 @@ jobs:
       - name: Verify candidate terminal coverage contract
         run: |
           python -m py_compile scripts/artmore_candidate_contract.py
-          python -m unittest tests.test_artmore_candidate_contract
+          python -m unittest tests.test_artmore_candidate_contract tests.test_artmore_promotion_runtime_budget
   collect:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     permissions:
