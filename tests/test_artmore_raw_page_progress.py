@@ -136,7 +136,7 @@ class CollectionTests(unittest.IsolatedAsyncioTestCase):
         with patch.dict("os.environ", {"ARTMORE_MAX_PAGES":ceiling}), \
              patch.object(base,"establish_filter",AsyncMock(return_value="2083")), \
              patch.object(base,"goto_page",side_effect=advance), \
-             patch.object(base,"restore_region_filter",AsyncMock(return_value="2083")), \
+             patch.object(base,"establish_filter",AsyncMock(return_value="2083")), \
              patch.object(base,"read_pager",side_effect=pager), \
              patch.object(base,"page_rows",side_effect=selected):
             return await base.collect_surface(browser,"경기","2083")

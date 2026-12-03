@@ -397,7 +397,7 @@ async def collect_surface(browser, region: str, code: str):
                         f"filter drift repeated after one restore page={n}: area={area_vals} current={current}"
                     )
                 filter_restore_used = True
-                restored_expected = await restore_region_filter(page, region, code)
+                restored_expected = await establish_filter(page, region, code)
                 if restored_expected != expected:
                     raise RuntimeError(
                         f"filter restore changed expected contract page={n}: {restored_expected} != {expected}"
