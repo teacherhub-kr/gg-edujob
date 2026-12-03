@@ -180,6 +180,7 @@ def project_private_generic(job,source_name):
             # Fail-closed output must not retain the full-candidate click flag.
             row["clickable"]=False
             row["verifiedUrl"]=""
+            row["openUrl"]=""
         else:
             verified_url=str(job.get("verifiedUrl") or ""); row["url"]=verified_url; row["originalUrl"]=verified_url; row["detailLinkVerified"]=True
 

@@ -16,6 +16,7 @@ except ModuleNotFoundError:
 sys.path.insert(0, "scripts")
 import crawl_lessoninfo_browser as lesson
 import build_unified_search_multi as multi
+from validate_unified_search_multi import failclosed_culture_card_errors
 from private_source_registry import lessoninfo_full_candidate_publishable, merge_lessoninfo_full_candidates
 
 
@@ -178,6 +179,21 @@ class LessoninfoFullViewTests(unittest.TestCase):
                 self.assertEqual(row["verifiedUrl"], "")
                 self.assertEqual(row["statusGroup"], status)
                 self.assertTrue(job["clickable"], "projection must not mutate source")
+
+    def test_validator_rejects_public_metadata_even_with_specific_diagnostic_route(self):
+        row = {
+            "source": "레슨인포", "sourceSurface": "culture-arts",
+            "sourceIdentity": "culture:id:123", "detailLinkVerified": False,
+            "clickable": False,
+            "detailUrl": "https://www.lessoninfo.co.kr/culture-jobs/detail.php?id=123",
+        }
+        self.assertEqual(failclosed_culture_card_errors(row), [])
+        for key in ("url", "originalUrl", "openUrl", "verifiedUrl"):
+            with self.subTest(key=key):
+                self.assertTrue(failclosed_culture_card_errors(dict(row, **{key: row["detailUrl"]})))
+        self.assertTrue(failclosed_culture_card_errors(dict(row, clickable=True)))
+        self.assertTrue(failclosed_culture_card_errors(dict(row, clickable=None)))
+        self.assertTrue(failclosed_culture_card_errors(dict(row, detailLinkVerified=None)))
 
     def test_verified_culture_projection_preserves_verified_link(self):
         url = "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=123"
