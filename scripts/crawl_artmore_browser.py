@@ -48,6 +48,17 @@ def verified_region_location(text: str, region: str) -> str:
     return desired_match.group(0).strip() if desired_match else ""
 
 
+def eligible_region_location(text: str, region: str) -> str:
+    """Exclude already-ended rows before applying current-row location checks.
+
+    Raw identity coverage is independent of eligibility. Preserve the existing
+    ended/current predicate; ambiguous current rows still fail closed.
+    """
+    if END_RE.search(text) and "진행중" not in text:
+        return ""
+    return verified_region_location(text, region)
+
+
 def iso_date(raw: str) -> str:
     try:
         y, m, d = [int(x) for x in re.split(r"[.-]", raw)]

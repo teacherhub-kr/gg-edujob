@@ -63,6 +63,23 @@ class RegionLocationTests(unittest.TestCase):
                 "서울특별시 강남구 공고 경기도 의정부시 근무", "경기")
 
 
+class EligibilityOrderTests(unittest.TestCase):
+    def test_exact_closed_42696_does_not_abort_raw_scan(self):
+        row = ("꽃그리는아이 마감 (구리시,남양주시,서울 중랑구 지역) "
+               "꽃그리는아이 경력무관 대학교(2~3년) 경기도 구리시 갈매중앙로 132 "
+               "시급 17,500원 ~ 35,000원 시간선택제 주5일 채용시까지 2022-05-12 등록")
+        self.assertEqual(base.eligible_region_location(row, "경기"), "")
+        self.assertEqual(base.raw_page_progress(["42696", "next"], ["next"], set()), "continue")
+
+    def test_active_ambiguous_still_fails_closed(self):
+        row = "진행중 서울 중랑구 지역 경기도 구리시 갈매중앙로 132"
+        with self.assertRaisesRegex(RuntimeError, "ambiguous"):
+            base.eligible_region_location(row, "경기")
+
+    def test_active_valid_address_still_selected(self):
+        self.assertTrue(base.eligible_region_location("진행중 강사 모집 경기도 구리시 갈매중앙로", "경기").startswith("경기도 구리시"))
+
+
 class CollectionTests(unittest.IsolatedAsyncioTestCase):
     async def scan(self, raw, *, blocked=None, drift=None, head=None, stuck=None, filter_drift=None, ceiling="1000"):
         class Locator:

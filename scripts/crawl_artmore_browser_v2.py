@@ -45,15 +45,10 @@ async def page_rows(page, region: str):
         registered = base.iso_date(dates[0]) if dates else ""
         apply_end = base.iso_date(dates[-1]) if len(dates) >= 2 else ""
         try:
-            location = base.verified_region_location(text, region)
+            location = base.eligible_region_location(text, region)
         except RuntimeError as exc:
             raise RuntimeError(f"{exc}: {rid} {text[:180]}") from exc
         if not location:
-            continue
-        # ArtMore's current-only filter can still return individually ended rows.
-        # Exclude those rows without aborting the entire regional surface, so one
-        # stale/contradictory row cannot hide other current postings on the page.
-        if base.END_RE.search(text) and "진행중" not in text:
             continue
         rows.append({
             "sourceIdentity": f"artmore:{rid}",
