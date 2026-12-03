@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-03T19:35:33+09:00",
+  "generatedAt": "2026-12-04T02:49:48+09:00",
   "policy": "explicit-url-strong; semantic-review-only; no-title-based-delete; publication-effective-private-only",
-  "privateJobs": 4594,
+  "privateJobs": 4668,
   "officialJobs": 19187,
   "privateSources": {
     "lessoninfo": {
@@ -10,7 +10,7 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "canonicalCount": 156
+      "canonicalCount": 144
     },
     "cleaneye": {
       "name": "클린아이 잡플러스",
@@ -26,7 +26,7 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "canonicalCount": 4102
+      "canonicalCount": 4106
     },
     "artmore": {
       "name": "아트모아",
@@ -34,7 +34,7 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "canonicalCount": 176
+      "canonicalCount": 263
     },
     "gonggonggangsa": {
       "name": "공공강사",
@@ -42,7 +42,7 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "canonicalCount": 128
+      "canonicalCount": 123
     },
     "seekle": {
       "name": "시립광진청소년센터",
@@ -63,7 +63,7 @@
   },
   "perSource": {
     "lessoninfo": {
-      "jobs": 156,
+      "jobs": 144,
       "strongOfficialMatches": 0,
       "semanticReviewCandidates": 0,
       "officialGapCandidates": 9
@@ -75,22 +75,22 @@
       "officialGapCandidates": 0
     },
     "jobteacher": {
-      "jobs": 4102,
+      "jobs": 4106,
       "strongOfficialMatches": 0,
       "semanticReviewCandidates": 0,
       "officialGapCandidates": 35
     },
     "artmore": {
-      "jobs": 176,
+      "jobs": 263,
       "strongOfficialMatches": 0,
       "semanticReviewCandidates": 0,
-      "officialGapCandidates": 6
+      "officialGapCandidates": 8
     },
     "gonggonggangsa": {
-      "jobs": 128,
+      "jobs": 123,
       "strongOfficialMatches": 0,
       "semanticReviewCandidates": 0,
-      "officialGapCandidates": 23
+      "officialGapCandidates": 22
     },
     "seekle": {
       "jobs": 7,
@@ -107,7 +107,7 @@
   },
   "strongOfficialMatches": 0,
   "semanticReviewCandidates": 0,
-  "officialGapCandidates": 73,
+  "officialGapCandidates": 74,
   "strongMatches": [],
   "reviewCandidates": [],
   "gapCandidates": [
@@ -691,6 +691,18 @@
     {
       "privateSource": "artmore",
       "privateSourceName": "아트모아",
+      "privateId": "artmore:91141",
+      "privateTitle": "진행중 2026 거주시설네트워크 문화예술교육(미술) 강사 채용 공고",
+      "provinces": [
+        "서울"
+      ],
+      "registered": "2026-02-12",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=91141",
+      "reason": "school-or-afterschool-private-post-with-no-official-candidate"
+    },
+    {
+      "privateSource": "artmore",
+      "privateSourceName": "아트모아",
       "privateId": "artmore:95753",
       "privateTitle": "진행중 다지기 에듀짐 장애인 주간&방과후 센터 사...",
       "provinces": [
@@ -710,6 +722,18 @@
       ],
       "registered": "2026-11-09",
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95646",
+      "reason": "school-or-afterschool-private-post-with-no-official-candidate"
+    },
+    {
+      "privateSource": "artmore",
+      "privateSourceName": "아트모아",
+      "privateId": "artmore:94583",
+      "privateTitle": "진행중 [고양문화재단] 어울림문화학교 강사 상시 모집",
+      "provinces": [
+        "경기"
+      ],
+      "registered": "2026-08-14",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=94583",
       "reason": "school-or-afterschool-private-post-with-no-official-candidate"
     },
     {
@@ -938,18 +962,6 @@
       ],
       "registered": "2026-11-30",
       "url": "https://00gangsa.com/recruitments/25191",
-      "reason": "school-or-afterschool-private-post-with-no-official-candidate"
-    },
-    {
-      "privateSource": "gonggonggangsa",
-      "privateSourceName": "공공강사",
-      "privateId": "gonggonggangsa:25048",
-      "privateTitle": "2026학년도 숭신고등학교 시간강사 채용 공고(일반사회) - 사회",
-      "provinces": [
-        "경기"
-      ],
-      "registered": "2026-11-25",
-      "url": "https://00gangsa.com/recruitments/25048",
       "reason": "school-or-afterschool-private-post-with-no-official-candidate"
     },
     {

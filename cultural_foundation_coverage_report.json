@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-03T19:35:35+09:00",
+  "generatedAt": "2026-12-04T02:49:51+09:00",
   "policy": "official-primary+multi-sensor-gap-detection-v3",
-  "healthy": false,
+  "healthy": true,
   "registryInstitutions": 55,
   "officialBoardsConfigured": 21,
   "officialCoverageComplete": false,
@@ -27,20 +27,8 @@
     "ancf": 0,
     "lessoninfo-discovery": 17
   },
-  "coverageGapCount": 1,
-  "coverageGaps": [
-    {
-      "foundationRegistryId": "gyeonggi:goyang",
-      "foundationName": "고양문화재단",
-      "source": "artmore",
-      "strength": "strong-cross-check",
-      "sourceIdentity": "artmore:94583",
-      "title": "진행중 [고양문화재단] 어울림문화학교 강사 상시 모집",
-      "registered": "2026-08-14",
-      "applyEnd": "",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=94583"
-    }
-  ],
+  "coverageGapCount": 0,
+  "coverageGaps": [],
   "discoveryOnlyGapCount": 0,
   "discoveryOnlyGaps": [],
   "unmappedStrongSourceRows": {},
