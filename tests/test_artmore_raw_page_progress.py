@@ -81,7 +81,8 @@ class EligibilityOrderTests(unittest.TestCase):
 
 
 class CollectionTests(unittest.IsolatedAsyncioTestCase):
-    async def scan(self, raw, *, blocked=None, drift=None, head=None, stuck=None, filter_drift=None, ceiling="1000"):
+    async def scan(self, raw, *, blocked=None, drift=None, head=None, stuck=None,
+                   filter_drift=None, persistent_filter_drift=False, ceiling="1000"):
         class Locator:
             def __init__(self, page, selector):
                 self.page, self.selector = page, selector
@@ -89,7 +90,11 @@ class CollectionTests(unittest.IsolatedAsyncioTestCase):
                 return "접근이 제한" if self.page.index == blocked else "정상 목록"
             async def evaluate_all(self, script):
                 if self.selector == 'input[name="array_area_type"]':
-                    return ["wrong" if self.page.index == filter_drift else "2083"]
+                    if self.page.index == filter_drift:
+                        if persistent_filter_drift or not self.page.filter_drift_seen:
+                            self.page.filter_drift_seen = True
+                            return ["wrong"]
+                    return ["2083"]
                 ids = head if self.page.returned and head is not None else raw[self.page.index]
                 return [f"/sub/recruit/search_view.do?rec_idx={i}" for i in ids]
             async def count(self):
@@ -100,6 +105,7 @@ class CollectionTests(unittest.IsolatedAsyncioTestCase):
         class Page:
             index = 0
             returned = False
+            filter_drift_seen = False
             def locator(self, selector):
                 return Locator(self, selector)
             async def close(self):
@@ -130,6 +136,7 @@ class CollectionTests(unittest.IsolatedAsyncioTestCase):
         with patch.dict("os.environ", {"ARTMORE_MAX_PAGES":ceiling}), \
              patch.object(base,"establish_filter",AsyncMock(return_value="2083")), \
              patch.object(base,"goto_page",side_effect=advance), \
+             patch.object(base,"restore_region_filter",AsyncMock(return_value="2083")), \
              patch.object(base,"read_pager",side_effect=pager), \
              patch.object(base,"page_rows",side_effect=selected):
             return await base.collect_surface(browser,"경기","2083")
@@ -159,11 +166,24 @@ class CollectionTests(unittest.IsolatedAsyncioTestCase):
         with self.assertRaisesRegex(RuntimeError,"range drift"):
             await self.scan([["10","9"],["8","7"],["6"]],drift=1)
 
-    async def test_block_and_filter_drift_fail(self):
+    async def test_block_and_persistent_filter_drift_fail(self):
         with self.assertRaisesRegex(RuntimeError,"block"):
             await self.scan([["10","9"],["8","7"],["6"]],blocked=1)
-        with self.assertRaisesRegex(RuntimeError,"filter drift"):
-            await self.scan([["10","9"],["8","7"],["6"]],filter_drift=1)
+        with self.assertRaisesRegex(RuntimeError,"filter drift after one restore"):
+            await self.scan(
+                [["10","9"],["8","7"],["6"]],
+                filter_drift=1,
+                persistent_filter_drift=True,
+            )
+
+    async def test_one_filter_drift_is_restored_without_losing_progress(self):
+        rows, pages = await self.scan(
+            [["10","9"],["8","7"],["6"]],
+            filter_drift=1,
+        )
+        self.assertEqual([r["stableId"] for r in rows], ["10","9","6"])
+        self.assertEqual([p["page"] for p in pages], [1,2,3])
+        self.assertEqual(pages[-1]["progress"], "advertised-last-page")
 
     async def test_unchanged_page_fails(self):
         with self.assertRaisesRegex(RuntimeError,"did not advance"):

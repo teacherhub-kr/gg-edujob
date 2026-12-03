@@ -381,6 +381,7 @@ async def collect_surface(browser, region: str, code: str):
         page_reports = []
         seen_ids = set()
         seen_raw_ids = set()
+        filter_restore_used = False
         for n in range(1, last + 1):
             if n > 1:
                 if not await goto_page(page, n):
@@ -391,7 +392,33 @@ async def collect_surface(browser, region: str, code: str):
             area_vals = await page.locator('input[name="array_area_type"]').evaluate_all("els=>els.map(e=>e.value)")
             current = await page.locator("#exclude_end_yn").input_value() if await page.locator("#exclude_end_yn").count() else ""
             if expected not in area_vals or current != "Y":
-                raise RuntimeError(f"filter drift page={n}: area={area_vals} current={current}")
+                if filter_restore_used:
+                    raise RuntimeError(
+                        f"filter drift repeated after one restore page={n}: area={area_vals} current={current}"
+                    )
+                filter_restore_used = True
+                restored_expected = await restore_region_filter(page, region, code)
+                if restored_expected != expected:
+                    raise RuntimeError(
+                        f"filter restore changed expected contract page={n}: {restored_expected} != {expected}"
+                    )
+                if n > 1 and not await goto_page(page, n):
+                    raise RuntimeError(f"filter restore did not return to page={n}")
+                body = await page.locator("body").inner_text()
+                if BLOCK_RE.search(body):
+                    raise RuntimeError(f"human-check/block after filter restore on page {n}")
+                area_vals = await page.locator('input[name="array_area_type"]').evaluate_all(
+                    "els=>els.map(e=>e.value)"
+                )
+                current = (
+                    await page.locator("#exclude_end_yn").input_value()
+                    if await page.locator("#exclude_end_yn").count()
+                    else ""
+                )
+                if expected not in area_vals or current != "Y":
+                    raise RuntimeError(
+                        f"filter drift after one restore page={n}: area={area_vals} current={current}"
+                    )
             pager = await read_pager(page)
             validate_pager(pager, n, last, size)
             hrefs = await page.locator('a[href*="rec_idx="]').evaluate_all(
