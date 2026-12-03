@@ -191,11 +191,14 @@ class ProductionSupervisorTests(unittest.TestCase):
         self.assertNotIn('get_by_role("button", name="지역 선택")', block)
 
     def test_artmore_pagination_does_not_stop_on_postfilter_row_count(self):
-        from pathlib import Path
+        from scripts.crawl_artmore_browser import raw_page_progress, validate_pager
 
-        source = Path("scripts/crawl_artmore_browser.py").read_text(encoding="utf-8")
-        self.assertNotIn("if len(rows) < 10:", source)
-        self.assertIn("if not rows or not new_ids:", source)
+        self.assertEqual(raw_page_progress(["2"], [], {"1"}), "continue")
+        with self.assertRaisesRegex(RuntimeError, "overlapped"):
+            raw_page_progress(["1"], [], {"1"})
+        self.assertEqual(validate_pager({"page": "2", "size": "10", "targets": [1, 3]}, 2, 3, 10), (3, 10))
+        with self.assertRaisesRegex(RuntimeError, "next-page control"):
+            validate_pager({"page": "2", "size": "10", "targets": [1, 4]}, 2, 4, 10)
 
     def test_repeated_private_failures_back_off_and_yield_to_another_source(self):
         from unittest.mock import patch
