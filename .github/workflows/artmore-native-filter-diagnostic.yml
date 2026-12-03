@@ -86,18 +86,27 @@ jobs:
                       checkbox = page.locator("#jobs_ving_chk")
                       if not await checkbox.count():
                           raise RuntimeError("native current control missing")
-                      if await checkbox.is_checked():
-                          await checkbox.click(timeout=8000)
-                          await page.wait_for_load_state("domcontentloaded", timeout=30000)
-                          await page.wait_for_timeout(600)
-                          await snapshot(page, "native-current-off")
-                      await page.locator("#jobs_ving_chk").click(timeout=8000)
-                      await page.wait_for_load_state("domcontentloaded", timeout=30000)
-                      await page.wait_for_timeout(600)
-                      await snapshot(page, "native-current-on")
+                      evidence["controlMarkup"] = await checkbox.evaluate(r"""e=>{
+                        const p=e.closest('li.bo_ving2.i-checks');
+                        return {input:{id:e.id,checked:e.checked,name:e.name},
+                          wrapper:p?{tag:p.tagName,classes:p.className,
+                            controls:[...p.querySelectorAll('label,button,ins,a')].map(n=>({
+                              tag:n.tagName,for:n.getAttribute('for'),classes:n.className,
+                              text:(n.innerText||'').trim().slice(0,100)}))}:null};
+                      }""")
+                      # Prior real browser evidence: styled li intercepts pointer on input.
+                      # Use the site's existing jQuery click handler, not a forced click,
+                      # altered request, or bypass of access restrictions.
+                      if await page.locator("#exclude_end_yn").input_value() != "Y":
+                          await base.enable_current_only(page)
+                      await snapshot(page, "native-current-handler-on")
                       last = evidence["snapshots"][-1]
-                      if expected not in last["region"] or last["current"] != "Y" or last["checked"] is not True:
-                          raise RuntimeError("native current/region control contract not preserved")
+                      if expected not in last["region"] or last["current"] != "Y":
+                          raise RuntimeError("native handler current/region contract not preserved")
+                      if not any(r["method"]=="POST" and
+                                 "Y" in r["fields"].get("exclude_end_yn", [])
+                                 for r in evidence["requests"]):
+                          raise RuntimeError("native handler POST with current=Y not observed")
                       evidence["nativeControlsObserved"] = True
                   finally:
                       await browser.close()
