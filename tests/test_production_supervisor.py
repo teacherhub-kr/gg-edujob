@@ -191,7 +191,19 @@ class ProductionSupervisorTests(unittest.TestCase):
         self.assertNotIn('get_by_role("button", name="지역 선택")', block)
 
     def test_artmore_pagination_does_not_stop_on_postfilter_row_count(self):
-        from scripts.crawl_artmore_browser import raw_page_progress, validate_pager
+        import ast
+        from pathlib import Path
+
+        # The supervisor audit intentionally has no browser dependency.
+        # Execute the actual pure policy functions, not a duplicate implementation.
+        tree = ast.parse(Path("scripts/crawl_artmore_browser.py").read_text(encoding="utf-8"))
+        names = {"raw_page_progress", "validate_pager"}
+        nodes = [node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name in names]
+        self.assertEqual({node.name for node in nodes}, names)
+        namespace = {}
+        exec(compile(ast.Module(body=nodes, type_ignores=[]), "<artmore-policy>", "exec"), namespace)
+        raw_page_progress = namespace["raw_page_progress"]
+        validate_pager = namespace["validate_pager"]
 
         self.assertEqual(raw_page_progress(["2"], [], {"1"}), "continue")
         with self.assertRaisesRegex(RuntimeError, "overlapped"):
