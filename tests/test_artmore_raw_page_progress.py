@@ -45,6 +45,22 @@ class PagerTests(unittest.TestCase):
             base.validate_pager({"page":"2","size":"10","targets":[1,4]},2,4,10)
 
 
+class RegionLocationTests(unittest.TestCase):
+    def test_title_keyword_does_not_override_gyeonggi_address(self):
+        text = ("마감 서울 경기북부 유아체육 강사모집 "
+                "경기도 의정부시 용현로105번길 27")
+        self.assertTrue(base.verified_region_location(text, "경기").startswith("경기도 의정부시"))
+
+    def test_other_metro_address_fails_closed(self):
+        with self.assertRaisesRegex(RuntimeError, "cross-metro"):
+            base.verified_region_location("강사모집 서울특별시 강남구 테헤란로", "경기")
+
+    def test_two_address_shaped_metros_are_ambiguous(self):
+        with self.assertRaisesRegex(RuntimeError, "ambiguous"):
+            base.verified_region_location(
+                "서울특별시 강남구 공고 경기도 의정부시 근무", "경기")
+
+
 class CollectionTests(unittest.IsolatedAsyncioTestCase):
     async def scan(self, raw, *, blocked=None, drift=None, head=None, stuck=None, filter_drift=None, ceiling="1000"):
         class Locator:

@@ -28,6 +28,24 @@ REGION_PATTERNS = {
 }
 
 
+REGION_LOCATION_PATTERNS = {
+    "서울": re.compile(r"서울(?:특별시)?\s+[^\s]+(?:구|군)(?:\s+[^\s]+){0,4}"),
+    "경기": re.compile(r"경기(?:도)?\s+[^\s]+(?:시|군)(?:\s+[^\s]+){0,4}"),
+}
+
+
+def verified_region_location(text: str, region: str) -> str:
+    """Prefer address-shaped evidence; title keywords cannot create contamination."""
+    other = "경기" if region == "서울" else "서울"
+    desired_match = REGION_LOCATION_PATTERNS[region].search(text)
+    other_match = REGION_LOCATION_PATTERNS[other].search(text)
+    if desired_match and other_match:
+        raise RuntimeError(f"ambiguous metro locations in {region}")
+    if other_match:
+        raise RuntimeError(f"cross-metro contamination in {region}")
+    return desired_match.group(0).strip() if desired_match else ""
+
+
 def iso_date(raw: str) -> str:
     try:
         y, m, d = [int(x) for x in re.split(r"[.-]", raw)]

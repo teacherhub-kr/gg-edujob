@@ -44,18 +44,12 @@ async def page_rows(page, region: str):
         dates = base.DATE_RE.findall(text)
         registered = base.iso_date(dates[0]) if dates else ""
         apply_end = base.iso_date(dates[-1]) if len(dates) >= 2 else ""
-        location = ""
-        if region == "서울":
-            lm = re.search(r"서울(?:특별시)?\s+[^\s]+(?:구|군)(?:\s+[^\s]+){0,4}", text)
-        else:
-            lm = re.search(r"경기(?:도)?\s+[^\s]+(?:시|군)(?:\s+[^\s]+){0,4}", text)
-        if lm:
-            location = lm.group(0).strip()
-        other = "경기" if region == "서울" else "서울"
-        if not base.REGION_PATTERNS[region].search(text):
+        try:
+            location = base.verified_region_location(text, region)
+        except RuntimeError as exc:
+            raise RuntimeError(f"{exc}: {rid} {text[:180]}") from exc
+        if not location:
             continue
-        if base.REGION_PATTERNS[other].search(text):
-            raise RuntimeError(f"cross-metro contamination in {region}: {rid} {text[:180]}")
         # ArtMore's current-only filter can still return individually ended rows.
         # Exclude those rows without aborting the entire regional surface, so one
         # stale/contradictory row cannot hide other current postings on the page.
