@@ -84,7 +84,7 @@ jobs:
         run: |
           python scripts/artmore_candidate_contract.py
       - name: Commit candidate evidence
-        if: ${{ !cancelled() && steps.collect.outcome == 'success' && steps.validate.outcome == 'success' }}
+        if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && !cancelled() && steps.collect.outcome == 'success' && steps.validate.outcome == 'success' }}
         run: |
           set -euo pipefail
           git config user.name 'github-actions[bot]'
