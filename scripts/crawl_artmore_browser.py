@@ -292,6 +292,19 @@ async def goto_page(page, number: int):
     return before != after
 
 
+def raw_page_progress(raw_ids, accepted_ids, seen_raw_ids):
+    """A filtered-empty page is not an exhausted source population."""
+    raw = set(raw_ids)
+    accepted = set(accepted_ids)
+    if not accepted <= raw:
+        raise RuntimeError("accepted IDs not present on raw page")
+    if not raw:
+        return "empty-raw-page"
+    if not raw - seen_raw_ids:
+        raise RuntimeError("raw source population repeated before exhaustion")
+    return "continue"
+
+
 async def collect_surface(browser, region: str, code: str):
     page = await browser.new_page(locale="ko-KR")
     try:
@@ -299,12 +312,13 @@ async def collect_surface(browser, region: str, code: str):
         out = []
         page_reports = []
         seen_ids = set()
+        seen_raw_ids = set()
         max_pages = int(__import__("os").environ.get("ARTMORE_MAX_PAGES", "250"))
         for n in range(1, max_pages + 1):
             if n > 1:
                 changed = await goto_page(page, n)
                 if not changed:
-                    break
+                    raise RuntimeError(f"pagination did not advance at page={n}; exhaustion unproved")
             body = await page.locator("body").inner_text()
             if BLOCK_RE.search(body):
                 raise RuntimeError(f"human-check/block on page {n}")
@@ -312,17 +326,30 @@ async def collect_surface(browser, region: str, code: str):
             current = await page.locator("#exclude_end_yn").input_value() if await page.locator("#exclude_end_yn").count() else ""
             if expected not in area_vals or current != "Y":
                 raise RuntimeError(f"filter drift page={n}: area={area_vals} current={current}")
+            hrefs = await page.locator('a[href*="rec_idx="]').evaluate_all(
+                "els=>els.map(a=>a.getAttribute('href')||'')"
+            )
+            raw_ids = list(dict.fromkeys(m.group(1) for href in hrefs
+                                         if (m := REC_RE.search(href))))
             rows = await page_rows(page, region)
             ids = [r["stableId"] for r in rows]
             new_ids = [x for x in ids if x not in seen_ids]
-            page_reports.append({"page": n, "rowCount": len(rows), "newIdCount": len(new_ids), "firstId": ids[0] if ids else None, "lastId": ids[-1] if ids else None})
-            if not rows or not new_ids:
+            progress = raw_page_progress(raw_ids, ids, seen_raw_ids)
+            raw_new = set(raw_ids) - seen_raw_ids
+            page_reports.append({"page": n, "rowCount": len(rows), "newIdCount": len(new_ids),
+                                 "firstId": ids[0] if ids else None, "lastId": ids[-1] if ids else None,
+                                 "rawIdCount": len(raw_ids), "rawNewIdCount": len(raw_new),
+                                 "rawFirstId": raw_ids[0] if raw_ids else None,
+                                 "rawLastId": raw_ids[-1] if raw_ids else None,
+                                 "filteredEmpty": bool(raw_ids and not rows), "progress": progress})
+            if progress == "empty-raw-page":
                 break
+            seen_raw_ids.update(raw_ids)
             for r in rows:
                 if r["stableId"] not in seen_ids:
                     seen_ids.add(r["stableId"])
                     out.append(r)
-        if len(page_reports) >= max_pages and page_reports[-1].get("newIdCount"):
+        if len(page_reports) >= max_pages and page_reports[-1].get("progress") != "empty-raw-page":
             raise RuntimeError(f"max page safety cap reached for {region}: {max_pages}")
         if not out:
             raise RuntimeError(f"zero rows for {region}")

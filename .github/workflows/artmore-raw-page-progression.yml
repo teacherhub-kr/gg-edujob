@@ -1,0 +1,62 @@
+name: ArtMore raw page progression (read-only)
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/crawl_artmore_browser.py'
+      - 'tests/test_artmore_raw_page_progress.py'
+      - '.github/workflows/artmore-raw-page-progression.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: artmore-raw-page-progression
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install browser dependencies
+        run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install chromium
+      - name: Verify traversal regression
+        run: python -m unittest tests.test_artmore_raw_page_progress
+      - name: Verify actual Gyeonggi list progression without publishing
+        env:
+          ARTMORE_MAX_PAGES: '20'
+        run: |
+          PYTHONPATH=scripts python - <<'PY' | tee artmore_raw_progress_evidence.json
+          import asyncio, json
+          import crawl_artmore_browser_v2 as v2
+          from playwright.async_api import async_playwright
+
+          async def main():
+              async with async_playwright() as pw:
+                  browser = await pw.chromium.launch(headless=True)
+                  try:
+                      rows, pages = await v2.base.collect_surface(browser, "경기", "2083")
+                      print(json.dumps({"diagnosticOnly": True, "pages": pages,
+                                        "selectedIds": [row["stableId"] for row in rows],
+                                        "target94583Selected": any(row["stableId"] == "94583" for row in rows)},
+                                       ensure_ascii=False, indent=2))
+                  finally:
+                      await browser.close()
+
+          asyncio.run(main())
+          PY
+      - name: Retain diagnostic evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artmore-raw-progress
+          path: artmore_raw_progress_evidence.json
+          if-no-files-found: warn
+          retention-days: 7
