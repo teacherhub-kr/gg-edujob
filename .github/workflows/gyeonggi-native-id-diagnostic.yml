@@ -1,4 +1,4 @@
-name: Gyeonggi independent bounded native ID evidence (diagnostic only)
+name: Gyeonggi independent 90-day population evidence (diagnostic only)
 on:
   pull_request:
     paths:
@@ -11,131 +11,139 @@ concurrency:
 jobs:
   prove:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: 4356616f70b3d71e1ac29c5be3e7f2d23def411a
+          ref: 70bd2f48a920c3e26af531b415ca3cda96f53f82
           persist-credentials: false
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - run: python -m pip install --disable-pip-version-check requests beautifulsoup4
-      - name: Run the exact-head central recovery regression tests
-        run: python -m unittest tests.test_gyeonggi_central_posting_id
-      - name: Compare official DOM IDs to exact PR 419 collector without publication
+      - run: python -m pip install --disable-pip-version-check -r requirements.txt
+      - name: Independent all-category 90-day population comparison
+        timeout-minutes: 55
         run: |
           PYTHONPATH=scripts python - <<'PY'
           import hashlib, json, re, time
+          from collections import defaultdict
+          from datetime import datetime
           from pathlib import Path
           from urllib.parse import urlsplit
-          import requests
           from bs4 import BeautifulSoup
-          from requests.adapters import HTTPAdapter
           import scrape_jobs as primary
-          import verify_central_pagination as audit
-          import verify_gyeonggi_central_90d as independent90
+          import crawl_gyeonggi_central_recent as recent
+          import verify_gyeonggi_central_90d as audit
 
           evidence = {"diagnosticOnly": True, "coverageComplete": False,
-                      "publicationEligible": False, "testedHead": "4356616f70b3d71e1ac29c5be3e7f2d23def411a", "pages": []}
-          expected = {"A": "기간제/사립교원", "D": "사립학교 교원정규채용"}
+                      "publicationEligible": False, "testedHead": "70bd2f48a920c3e26af531b415ca3cda96f53f82",
+                      "passes": {}}
+          maps = {}
           url = primary.GYEONGGI["central"]["url"]
           endpoint = urlsplit(url)
           assert endpoint.scheme == "https" and endpoint.hostname == "www.goe.go.kr"
-          session = requests.Session()
-          session.headers.update({"User-Agent": primary.UA, "Accept-Language": "ko-KR,ko;q=0.9"})
-          session.mount("https://", HTTPAdapter(max_retries=0))
+          assert set(primary.GYEONGGI_CATEGORIES) == set("ABCDEF")
+          # Keep both cutoff clocks identical without changing the 90-day policy.
+          audit.NOW = primary.NOW
+          def digest(items):
+              return hashlib.sha256(json.dumps(sorted(items), ensure_ascii=False).encode()).hexdigest()
 
-          def native_id(li):
-              # Independent from both shared parser entrypoints. Require the
-              # DOM attribute to be bound to the actual detail handler.
-              ids = set()
-              semantic = False
-              for anchor in li.find_all("a"):
-                  handler = anchor.get("onclick", "")
-                  href = anchor.get("href", "")
-                  attribute = anchor.get("data-pbanclist-pbancsn", "")
-                  if "goView" in handler or "goView" in href or attribute:
-                      semantic = True
-                  if attribute and "goView" in handler and "data-pbanclist-pbancsn" in handler:
-                      if re.fullmatch(r"[0-9]+", attribute.strip()):
-                          ids.add(attribute.strip())
-                  for source in (handler, href):
-                      direct = re.search(r"goView\s*\(\s*['\"]?([0-9]+)\b", source)
-                      if direct:
-                          ids.add(direct.group(1))
-                      # Native href query, not arbitrary digits in the row.
-                      link = re.search(r"(?:[?&])pbancSn=([0-9]+)(?:&|$)", source)
-                      if link:
-                          semantic = True
-                          ids.add(link.group(1))
-                  if re.search(r"pbancSn|hnfpPbanc|PbancView|select\w*Pbanc", handler+" "+href, re.I):
-                      semantic = True
-              if len(ids) > 1:
-                  raise RuntimeError("ambiguous native IDs in one recruitment card")
-              return (next(iter(ids)) if ids else "", semantic)
-
-          def digest(ids):
-              return hashlib.sha256("\n".join(sorted(ids)).encode()).hexdigest()
+          def observe(label, post, extractor, old):
+              recent_ids = defaultdict(dict)
+              seen = defaultdict(set)
+              maps[label] = recent_ids
+              entries = []
+              evidence["passes"][label] = {"pages": entries}
+              def wrapped(target, data):
+                  assert target == url and data.get("srchEcptDl") == ""
+                  assert data.get("orderbyType") == "reg" and data.get("pageIndex") == "50"
+                  code = data["srchOcptCd"]
+                  page = int(data["currPage"])
+                  assert code in primary.GYEONGGI_CATEGORIES and 1 <= page <= 500
+                  time.sleep(1.5)
+                  response = post(target, data)
+                  if response is None or not response.ok:
+                      raise RuntimeError(f"{label}/{code}/{page}: request failed")
+                  final = urlsplit(response.url)
+                  if final.scheme != "https" or final.hostname != endpoint.hostname or final.path != endpoint.path:
+                      raise RuntimeError(f"{label}/{code}/{page}: unexpected response destination")
+                  soup = BeautifulSoup(response.text, "html.parser")
+                  rows = soup.select("div.recruit_list > ul > li")
+                  explicit_empty = bool(re.search(r"검색\s*결과가\s*없|등록된\s*(?:자료|공고|게시글)이?\s*없|공고(?:가|이)?\s*없", soup.get_text(" ",strip=True)))
+                  entry = {"category":code,"page":page,"rawRows":len(rows),
+                           "explicitEmpty":explicit_empty,"status":response.status_code}
+                  entries.append(entry)
+                  if not rows and not explicit_empty:
+                      raise RuntimeError(f"{label}/{code}/{page}: unproven empty page")
+                  page_ids = {}
+                  for li in rows:
+                      sid = extractor(li)
+                      reg = audit.parse_registered(li)
+                      if not sid or not reg:
+                          raise RuntimeError(f"{label}/{code}/{page}: unbound or undated row")
+                      # Independently validate the visible labelled calendar date.
+                      dates = set()
+                      for span in li.select(".cont_top span"):
+                          value = span.get_text(" ",strip=True)
+                          if "등록일" in value:
+                              for y,m,d in re.findall(r"(\d{4})\s*[./-]\s*(\d{1,2})\s*[./-]\s*(\d{1,2})",value):
+                                  dates.add(datetime(int(y),int(m),int(d)).strftime("%Y/%m/%d"))
+                      if dates != {reg}:
+                          raise RuntimeError(f"{label}/{code}/{page}: registration date mismatch")
+                      if sid in page_ids or sid in seen[code]:
+                          raise RuntimeError(f"{label}/{code}/{page}: duplicate/replayed native ID")
+                      page_ids[sid] = reg
+                      if not old(reg):
+                          recent_ids[code][sid] = reg
+                  seen[code].update(page_ids)
+                  entry.update({"idCount":len(page_ids),"idDateDigest":digest(page_ids.items()),
+                                "recentCount":sum(not old(reg) for reg in page_ids.values()),
+                                "minRegistered":min(page_ids.values(),default=""),
+                                "maxRegistered":max(page_ids.values(),default="")})
+                  print(label,code,page,entry["idCount"],entry["recentCount"],flush=True)
+                  return response
+              return wrapped
 
           try:
-              for mode, current in (("collector-all", ""), ("audit-current", "Y")):
-                  for code, name in expected.items():
-                      seen = set()
-                      assert primary.GYEONGGI_CATEGORIES[code][0] == name
-                      for page in range(1, (2 if code == "A" else 1)+1):
-                          data = {"mi":"10502","pbancSn":"","currPage":str(page),"srchEcptDl":current,
-                                  "srchTodayPb":"","srchLgnNm":"","srchOcptNm":name,"srchOcptCd":code,
-                                  "pageIndex":"50","orderbyType":"reg","searchType":"","searchValue":"",
-                                  "btchDlYn":"","cndNo":"","srchSchlSe":""}
-                          response = session.post(url, data=data, timeout=(8,22), allow_redirects=False)
-                          if response.status_code != 200:
-                              raise RuntimeError(f"source response {response.status_code}; stop")
-                          soup = BeautifulSoup(response.content, "html.parser")
-                          rows = soup.select("div.recruit_list > ul > li")
-                          native, collected, audited, audit90 = [], [], [], []
-                          unbound, mismatches = 0, 0
-                          for li in rows:
-                              sid, semantic = native_id(li)
-                              collector = primary.extract_gyeonggi_posting_id(li)
-                              auditor = audit.extract_gyeonggi_id(li)
-                              old_audit_id = independent90.extract_id(li)
-                              if old_audit_id: audit90.append(old_audit_id)
-                              if semantic and not sid:
-                                  unbound += 1
-                              if sid != collector or sid != auditor:
-                                  mismatches += 1
-                              if sid: native.append(sid)
-                              if collector: collected.append(collector)
-                              if auditor: audited.append(auditor)
-                          overlap = seen.intersection(native)
-                          explicit_empty = bool(re.search(r"검색\s*결과가\s*없|등록된\s*(?:자료|공고|게시글)이?\s*없|공고(?:가|이)?\s*없", soup.get_text(" ",strip=True)))
-                          entry = {"mode":mode,"category":code,"page":page,"rawRows":len(rows),
-                                   "nativeIds":native,"collectorIds":collected,"auditIds":audited,
-                                   "independent90Ids":audit90,"independent90Missing":len(set(native)-set(audit90)),
-                                   "nativeDigest":digest(native),"collectorDigest":digest(collected),
-                                   "auditDigest":digest(audited),"unbound":unbound,"rowMismatch":mismatches,
-                                   "overlap":len(overlap),"explicitEmpty":explicit_empty}
-                          evidence["pages"].append(entry)
-                          if not native and not explicit_empty:
-                              raise RuntimeError(f"{mode}/{code}/{page}: no native population or explicit empty")
-                          if unbound or mismatches or overlap or len(set(native)) != len(native):
-                              raise RuntimeError(f"{mode}/{code}/{page}: independent native ID mismatch")
-                          seen.update(native)
-                          if len(native) < 50:
-                              break
-                          time.sleep(2)
-                      time.sleep(2)
-              evidence["boundedProofPassed"] = True
+              recent.post_complete_central_page = observe("collector", recent.post_complete_central_page, primary.extract_gyeonggi_posting_id, recent._old)
+              jobs = recent.scrape_gyeonggi_central_recent()
+              coverage = recent.scrape_gyeonggi_central_recent.last_coverage
+              evidence["collectorCoverage"] = coverage
+              assert len(coverage) == 6 and all(x["coverageComplete"] for x in coverage)
+              actual = {str(j["id"]).removeprefix("goe-"):j["registered"] for j in jobs}
+              assert len(actual) == len(jobs)
+              audit.post = observe("independent", audit.post, audit.extract_id, audit.is_old)
+              audit.main()
+              report = json.loads(audit.OUT.read_text(encoding="utf-8"))
+              evidence["independentCoverage"] = report
+              assert report["complete"] and len(report["categories"]) == 6
+              expected = {}
+              comparison = []
+              for code in sorted(primary.GYEONGGI_CATEGORIES):
+                  a, b = maps["collector"][code], maps["independent"][code]
+                  missing = sorted(set(b)-set(a))
+                  extra = sorted(set(a)-set(b))
+                  wrong_date = sorted(k for k in set(a)&set(b) if a[k]!=b[k])
+                  comparison.append({"category":code,"collector":len(a),"independent":len(b),
+                                     "missing":missing,"extra":extra,"dateMismatch":wrong_date,
+                                     "collectorDigest":digest(a.items()),"independentDigest":digest(b.items())})
+                  for k,v in b.items():
+                      assert k not in expected or expected[k] == v
+                      expected[k] = v
+              evidence["comparison"] = comparison
+              assert all(not x["missing"] and not x["extra"] and not x["dateMismatch"] for x in comparison)
+              assert actual == expected and report["stableIdCount"] == len(expected)
+              evidence["stableIdCount"] = len(expected)
+              evidence["coverageComplete"] = True
+              evidence["populationMatch"] = True
           except Exception as exc:
-              evidence["error"] = type(exc).__name__ + ": " + str(exc)[:200]
+              evidence["error"] = type(exc).__name__ + ": " + str(exc)[:300]
               raise
           finally:
-              session.close()
               Path("gyeonggi_native_id_evidence.json").write_text(json.dumps(evidence,ensure_ascii=False,indent=2),encoding="utf-8")
-              print(json.dumps(evidence,ensure_ascii=False,indent=2))
+              print(json.dumps({k:v for k,v in evidence.items() if k!="passes"},ensure_ascii=False),flush=True)
           PY
-      - name: Retain bounded evidence
+      - name: Retain read-only full population evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
