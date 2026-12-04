@@ -64,6 +64,18 @@ def is_failclosed_lessoninfo_culture(row, spec=None):
     return is_lessoninfo_culture(row, spec) and lessoninfo_culture_failclosed(row)
 
 
+def failclosed_culture_card_errors(row, spec=None):
+    """Check public metadata even when the diagnostic detail URL has a valid shape."""
+    if not is_failclosed_lessoninfo_culture(row, spec):
+        return []
+    errors = []
+    if any(str(row.get(key) or "").strip() for key in ("url", "originalUrl", "openUrl", "verifiedUrl")):
+        errors.append("Fail-closed Lessoninfo culture row exposes a public URL")
+    if row.get("detailLinkVerified") is not False or row.get("clickable") is not False:
+        errors.append("Fail-closed Lessoninfo culture row is not explicitly non-clickable")
+    return [f"{message}: {row.get('sourceIdentity')}" for message in errors]
+
+
 def verified_lessoninfo_culture_card_ok(row, spec, card_url: str) -> bool:
     """Validate the user-facing destination for an individually cold-verified culture row.
 
@@ -226,6 +238,14 @@ def main():
                 "title": row.get("title"),
             })
             continue
+        if is_failclosed_lessoninfo_culture(row, spec):
+            errors.extend(failclosed_culture_card_errors(row, spec))
+            projected_failclosed_links.append({
+                "source": spec["key"],
+                "sourceIdentity": row.get("sourceIdentity"),
+                "title": row.get("title"),
+            })
+            continue
         card_url = projected_private_url(row)
         if verified_lessoninfo_culture_card_ok(row, spec, card_url):
             projected_verified_culture_links.append({
@@ -236,23 +256,12 @@ def main():
             })
             continue
         if not detail_url_is_specific(spec, card_url):
-            if is_failclosed_lessoninfo_culture(row, spec):
-                if card_url:
-                    errors.append(f"Fail-closed Lessoninfo culture row exposes a URL: {row.get('sourceIdentity')}")
-                if row.get("detailLinkVerified") is not False:
-                    errors.append(f"Fail-closed Lessoninfo culture row is not marked non-clickable: {row.get('sourceIdentity')}")
-                projected_failclosed_links.append({
-                    "source": spec["key"],
-                    "sourceIdentity": row.get("sourceIdentity"),
-                    "title": row.get("title"),
-                })
-            else:
-                projected_private_non_detail.append({
-                    "source": spec["key"],
-                    "sourceIdentity": row.get("sourceIdentity"),
-                    "title": row.get("title"),
-                    "url": card_url,
-                })
+            projected_private_non_detail.append({
+                "source": spec["key"],
+                "sourceIdentity": row.get("sourceIdentity"),
+                "title": row.get("title"),
+                "url": card_url,
+            })
     if projected_private_unknown_source:
         errors.append(f"Unified private projection contains {len(projected_private_unknown_source)} rows from unknown/unpublished sources")
     if projected_private_non_detail:
