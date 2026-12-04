@@ -1,6 +1,7 @@
 """Gyeonggi central cards may bind the source-native ID through a data attribute."""
 import sys
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from bs4 import BeautifulSoup
@@ -9,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import scrape_jobs as primary  # noqa: E402
 import verify_central_pagination as audit  # noqa: E402
+import crawl_gyeonggi_central_recent as recent  # noqa: E402
 
 
 def card(anchor):
@@ -33,6 +35,33 @@ class GyeonggiCentralPostingIdTests(unittest.TestCase):
         li = card('<a href="#" onclick="goView(this.dataset.unknown)">상세보기</a>')
         self.assertEqual(primary.extract_gyeonggi_posting_id(li), "")
         self.assertEqual(audit.extract_gyeonggi_id(li), "")
+
+
+    def test_recent_recovery_accepts_current_and_legacy_cards(self):
+        date = primary.NOW.strftime("%Y/%m/%d")
+        html = '<div class="recruit_list"><ul>' + ''.join(
+            f'<li><div class="cont_top"><span>학교</span><span>등록일 {date}</span></div>'
+            f'<p class="cont_tit">채용 공고</p>{anchor}</li>'
+            for anchor in (
+                '<a href="#" data-pbanclist-pbancsn="67875">상세보기</a>',
+                '<a href="javascript:goView(12345)">상세보기</a>',
+            )
+        ) + '</ul></div>'
+        from types import SimpleNamespace
+        with patch.object(primary, "GYEONGGI_CATEGORIES", {"A": ("기간제/사립교원", "기간제교사")}), \
+             patch.object(recent, "post_complete_central_page", return_value=SimpleNamespace(text=html)):
+            rows = recent.scrape_gyeonggi_central_recent()
+        self.assertEqual({r["id"] for r in rows}, {"goe-67875", "goe-12345"})
+        self.assertTrue(recent.scrape_gyeonggi_central_recent.last_coverage[0]["coverageComplete"])
+
+    def test_recent_recovery_rejects_unbound_card_immediately(self):
+        from types import SimpleNamespace
+        html = '<div class="recruit_list"><ul><li><p class="cont_tit">채용 공고</p><a href="#">상세보기</a></li></ul></div>'
+        with patch.object(primary, "GYEONGGI_CATEGORIES", {"A": ("기간제/사립교원", "기간제교사")}), \
+             patch.object(recent, "post_complete_central_page", return_value=SimpleNamespace(text=html)) as post:
+            with self.assertRaisesRegex(RuntimeError, "native-ID parse failure"):
+                recent.scrape_gyeonggi_central_recent()
+        self.assertEqual(post.call_count, 1)
 
 
 if __name__ == "__main__":
