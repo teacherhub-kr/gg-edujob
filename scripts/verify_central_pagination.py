@@ -79,6 +79,9 @@ def explicit_empty(soup):
 def extract_gyeonggi_id(li):
     """Extract only a semantically bound recruitment posting ID from one list item."""
     for a in li.find_all("a"):
+        data_id = primary.clean(a.get("data-pbanclist-pbancsn", ""))
+        if re.fullmatch(r"\\d+", data_id):
+            return data_id
         raw = " ".join((a.get("href") or "", a.get("onclick") or ""))
         patterns = (
             r"goView\s*\(\s*['\"]?(\d+)",
