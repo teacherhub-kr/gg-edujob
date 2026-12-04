@@ -220,11 +220,14 @@ def scrape_gyeonggi_central():
             page_dates = []
             page_ids = []
             for li in rows:
-                a = li.find("a", href=re.compile(r"goView\(['\"]?\d+"))
-                if not a: continue
-                m = re.search(r"goView\(['\"]?(\d+)", a.get("href", ""))
-                if not m: continue
-                pid = m.group(1)
+                a = li.find("a", attrs={"data-pbanclist-pbancsn": re.compile(r"^\d+$")})
+                pid = clean(a.get("data-pbanclist-pbancsn", "")) if a else ""
+                if not pid:
+                    a = li.find("a", href=re.compile(r"goView\(['\"]?\d+"))
+                    if not a: continue
+                    m = re.search(r"goView\(['\"]?(\d+)", a.get("href", ""))
+                    if not m: continue
+                    pid = m.group(1)
                 page_ids.append(pid)
                 if pid in seen_ids: continue
                 seen_ids.add(pid); added += 1
