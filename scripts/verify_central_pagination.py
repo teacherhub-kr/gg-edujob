@@ -77,22 +77,8 @@ def explicit_empty(soup):
 
 
 def extract_gyeonggi_id(li):
-    """Extract only a semantically bound recruitment posting ID from one list item."""
-    for a in li.find_all("a"):
-        data_id = primary.clean(a.get("data-pbanclist-pbancsn", ""))
-        if re.fullmatch(r"\\d+", data_id):
-            return data_id
-        raw = " ".join((a.get("href") or "", a.get("onclick") or ""))
-        patterns = (
-            r"goView\s*\(\s*['\"]?(\d+)",
-            r"pbancSn\s*[=:,'\"() ]+\s*(\d+)",
-            r"(?:hnfpPbanc|PbancView|select\w*Pbanc)[^0-9]{0,80}(\d{4,})",
-        )
-        for pat in patterns:
-            m = re.search(pat, raw, re.I)
-            if m:
-                return m.group(1)
-    return ""
+    """Use the same source-native binding parser as the primary collector."""
+    return primary.extract_gyeonggi_posting_id(li)
 
 
 def gyeonggi_row_has_detail_semantics(li):
