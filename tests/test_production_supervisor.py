@@ -223,7 +223,11 @@ class ProductionSupervisorTests(unittest.TestCase):
         refreshed["private-boramyc"] = now - timedelta(hours=1000)
         refreshed["private-jobteacher"] = now - timedelta(hours=8)
         freshness = {k: {"ageHours": 8, "maxAgeHours": 6} for k in PRIVATE_REFRESH_TARGETS}
-        with patch("scripts.production_supervisor.git_commit_time", return_value=None):
+        with patch("scripts.production_supervisor.git_commit_time", return_value=None), \
+             patch("scripts.production_supervisor.load_json", return_value={
+                 "generatedAt": now.isoformat(), "healthy": True,
+                 "traversalComplete": True, "missingAfterCount": 0,
+             }):
             action, reason = choose_private_refresh_action(
                 now=now, all_runs=all_runs, private_refresh_times=refreshed,
                 private_freshness=freshness, active_private=[],
@@ -240,7 +244,11 @@ class ProductionSupervisorTests(unittest.TestCase):
         refreshed["private-boramyc"] = now - timedelta(hours=1000)
         freshness = {k: {"ageHours": 1000, "maxAgeHours": 12} for k in PRIVATE_REFRESH_TARGETS}
         all_runs = {k: [] for k in (*PRIVATE_REFRESH_TARGETS, ARTMORE_PROMOTE_KEY)}
-        with patch("scripts.production_supervisor.git_commit_time", return_value=None):
+        with patch("scripts.production_supervisor.git_commit_time", return_value=None), \
+             patch("scripts.production_supervisor.load_json", return_value={
+                 "generatedAt": now.isoformat(), "healthy": True,
+                 "traversalComplete": True, "missingAfterCount": 0,
+             }):
             all_runs["private-boramyc"] = [run("failure", 2)]
             action, _ = choose_private_refresh_action(
                 now=now, all_runs=all_runs, private_refresh_times=refreshed,
