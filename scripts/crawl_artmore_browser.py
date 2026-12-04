@@ -346,6 +346,18 @@ async def read_pager(page):
     })""")
 
 
+def consume_filter_restore(count: int, limit: int, page: int) -> int:
+    """Permit a small bounded number of exact-contract restores in long scans."""
+    if limit < 1 or limit > 10:
+        raise RuntimeError(f"invalid filter restore limit: {limit}")
+    next_count = count + 1
+    if next_count > limit:
+        raise RuntimeError(
+            f"filter drift exceeded bounded restores page={page}: restores={count}/{limit}"
+        )
+    return next_count
+
+
 def validate_pager(pager, requested, expected_last=None, expected_size=None):
     try:
         actual = int(pager["page"])
@@ -381,7 +393,12 @@ async def collect_surface(browser, region: str, code: str):
         page_reports = []
         seen_ids = set()
         seen_raw_ids = set()
-        filter_restore_used = False
+        filter_restore_count = 0
+        max_filter_restores = int(
+            __import__("os").environ.get("ARTMORE_MAX_FILTER_RESTORES", "3")
+        )
+        if not 1 <= max_filter_restores <= 10:
+            raise RuntimeError(f"invalid filter restore limit: {max_filter_restores}")
         for n in range(1, last + 1):
             if n > 1:
                 if not await goto_page(page, n):
@@ -391,12 +408,12 @@ async def collect_surface(browser, region: str, code: str):
                 raise RuntimeError(f"human-check/block on page {n}")
             area_vals = await page.locator('input[name="array_area_type"]').evaluate_all("els=>els.map(e=>e.value)")
             current = await page.locator("#exclude_end_yn").input_value() if await page.locator("#exclude_end_yn").count() else ""
+            restored_here = False
             if expected not in area_vals or current != "Y":
-                if filter_restore_used:
-                    raise RuntimeError(
-                        f"filter drift repeated after one restore page={n}: area={area_vals} current={current}"
-                    )
-                filter_restore_used = True
+                filter_restore_count = consume_filter_restore(
+                    filter_restore_count, max_filter_restores, n
+                )
+                restored_here = True
                 restored_expected = await establish_filter(page, region, code)
                 if restored_expected != expected:
                     raise RuntimeError(
@@ -441,7 +458,9 @@ async def collect_surface(browser, region: str, code: str):
                                  "rawFirstId": raw_ids[0], "rawLastId": raw_ids[-1],
                                  "advertisedLast": last, "pageSize": size,
                                  "forwardTargets": [x for x in pager["targets"] if x > n],
-                                 "filteredEmpty": bool(not rows), "progress": progress})
+                                 "filteredEmpty": bool(not rows), "progress": progress,
+                                 "filterRestored": restored_here,
+                                 "filterRestoreCount": filter_restore_count})
             seen_raw_ids.update(raw_ids)
             for r in rows:
                 if r["stableId"] not in seen_ids:
