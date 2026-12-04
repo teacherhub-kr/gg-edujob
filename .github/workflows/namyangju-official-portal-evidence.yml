@@ -1,0 +1,91 @@
+name: Namyangju official portal evidence (diagnostic only)
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/namyangju-official-portal-evidence.yml'
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check requests beautifulsoup4
+      - name: Bounded public first-party and private-detail evidence
+        run: |
+          python - <<'PY'
+          import hashlib, json, re, time
+          from urllib.parse import urlsplit, urljoin, parse_qs
+          import requests
+          from bs4 import BeautifulSoup
+          targets = {
+              "foundation_board": "https://www.nyjcf.or.kr/www/25",
+              "city_regular": "https://www.nyj.go.kr/www/selectBbsNttView.do?bbsNo=67&key=2497&nttNo=551975",
+              "city_fixed": "https://www.nyj.go.kr/www/selectBbsNttView.do?bbsNo=67&key=2497&nttNo=551977",
+              "portal_list": "https://nyjcf.careerlink.kr/",
+              "portal_regular": "https://nyjcf.careerlink.kr/jobs/RC20261124039737",
+              "portal_fixed": "https://nyjcf.careerlink.kr/jobs/RC20261124039729",
+              "artmore_95844": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95844",
+          }
+          markers = ["남양주문화재단","기간제","정규직","채용","접수기간","접수마감","2026-12-07","2026.12.07","12월 7일","12. 7.","12/07","12/7","18:00","2026-12-24","2026.12.24","12월 24일","12. 24.","12/24","RC20261124039737","RC20261124039729","551975","551977","95844"]
+          allowed = {urlsplit(u).hostname for u in targets.values()} | {"nyj.go.kr","nyjcf.or.kr","artmore.kr"}
+          out = {"publicationEligible":False,"coverageComplete":False,"scope":"seven public GET targets; no publication, no complete population claim","rows":{}}
+          for name, url in targets.items():
+              rec = {"requested":url}
+              try:
+                  # No authentication, cookies, secret inputs, or printed response headers.
+                  with requests.Session() as s:
+                      s.max_redirects = 2
+                      r = s.get(url, timeout=(8,20), allow_redirects=False, headers={"User-Agent":"Mozilla/5.0 (compatible; EduJob public recruitment verification)"})
+                      for _ in range(2):
+                          if not r.is_redirect: break
+                          dest = urljoin(r.url, r.headers.get("Location",""))
+                          p = urlsplit(dest)
+                          if p.scheme != "https" or p.hostname not in allowed or p.username or p.password:
+                              raise ValueError("unexpected redirect destination")
+                          r = s.get(dest,timeout=(8,20),allow_redirects=False)
+                      p = urlsplit(r.url)
+                      q = parse_qs(p.query)
+                      # Only known public native IDs retained from final URLs.
+                      rec.update(status=r.status_code,host=p.hostname,path=p.path,publicIds={k:v for k,v in q.items() if k in {"nttNo","rec_idx"} and all(x.isdigit() for x in v)},sha256=hashlib.sha256(r.content).hexdigest())
+                      r.raise_for_status()
+                      if r.is_redirect: raise ValueError("redirect bound exceeded")
+                      soup = BeautifulSoup(r.content,"html.parser")
+                      rec["title"] = soup.title.get_text(" ",strip=True)[:180] if soup.title else ""
+                      links = []
+                      for a in soup.find_all("a",href=True):
+                          h=urlsplit(urljoin(r.url,a["href"]))
+                          if h.hostname == "nyjcf.careerlink.kr":
+                              links.append({"host":h.hostname,"path":h.path if re.fullmatch(r"/(?:jobs/RC[0-9]+)?",h.path) else "(other portal route)"})
+                      for tag in soup(["script","style","noscript","input","textarea"]): tag.decompose()
+                      visible=re.sub(r"\s+"," ",soup.get_text(" ",strip=True))
+                      rec["markers"]={m:bool(m in visible) for m in markers}
+                      rec["portalLinks"]=list({json.dumps(x,ensure_ascii=False) for x in links})[:15]
+                      # Store only short public date/period contexts, never raw HTML/forms/headers.
+                      rec["dateContexts"]=[visible[max(0,m.start()-45):m.end()+45] for m in list(re.finditer(r"접수기간|접수마감|2026[-./ ]+12[-./ ]+(?:0?7|24)|12월\s*(?:7|24)일|18:00",visible))[:12]]
+                      rec["visibleLength"]=len(visible)
+                      rec["identityObserved"]="남양주문화재단" in visible
+              except Exception as e:
+                  rec["errorType"]=type(e).__name__
+              out["rows"][name]=rec
+              print(name, json.dumps(rec,ensure_ascii=False))
+              time.sleep(1.5)
+          with open("/tmp/namyangju-evidence.json","w",encoding="utf-8") as f: json.dump(out,f,ensure_ascii=False,indent=2)
+          def good(k):
+              a=out["rows"][k]
+              return a.get("status")==200 and a.get("identityObserved") and not a.get("errorType")
+          # This diagnostic only checks direct evidence availability. Even green is not a merge/publication gate.
+          assert all(good(k) for k in ["city_regular","city_fixed","portal_regular","portal_fixed"]), "first-party identity proof incomplete"
+          PY
+      - name: Retain public evidence even on incomplete proof
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: namyangju-public-evidence
+          path: /tmp/namyangju-evidence.json
+          if-no-files-found: error
+          retention-days: 7
