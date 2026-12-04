@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-04T02:49:44+09:00",
+  "generatedAt": "2026-12-04T14:58:59+09:00",
   "policy": "unified-search-v3-private-source-labelled-user-judgment",
   "canonicalOfficialJobs": 14993,
   "canonicalFoundationOfficialJobs": 9,
-  "canonicalPrivateJobs": 5088,
+  "canonicalPrivateJobs": 5090,
   "selectedCanonicalOfficialJobs": 4576,
   "selectedFoundationOfficialJobs": 1,
   "selectedOfficialJobs": 4577,
-  "selectedPrivateJobs": 4752,
-  "publishedJobs": 9329,
+  "selectedPrivateJobs": 4753,
+  "publishedJobs": 9330,
   "perFeed": {
     "official": 4577,
-    "private": 4752
+    "private": 4753
   },
   "privateSources": {
     "lessoninfo": {
@@ -20,22 +20,22 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "candidateCount": 259,
-      "count": 259,
-      "rawCandidateCount": 564,
-      "excludedFromUnifiedCount": 305,
-      "lastVerifiedAt": "2026-12-04T00:53:00+09:00",
+      "candidateCount": 260,
+      "count": 260,
+      "rawCandidateCount": 566,
+      "excludedFromUnifiedCount": 306,
+      "lastVerifiedAt": "2026-12-04T12:54:05+09:00",
       "verificationFreshness": {
         "state": "fresh",
-        "ageHours": 1.95,
+        "ageHours": 2.08,
         "maxAgeHours": 6,
-        "evidenceAt": "2026-12-04T00:53:00+09:00"
+        "evidenceAt": "2026-12-04T12:54:05+09:00"
       },
       "missingAfterCount": 0,
       "detailErrorCount": 0,
       "publicationPolicy": "live-only-closed-excluded-14d-unknown-window",
-      "unverifiedLinkCount": 119,
-      "displayedAsPrivate": 259
+      "unverifiedLinkCount": 114,
+      "displayedAsPrivate": 260
     },
     "cleaneye": {
       "name": "클린아이 잡플러스",
@@ -50,7 +50,7 @@
       "lastVerifiedAt": "2026-10-13T18:36:07+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1232.23,
+        "ageHours": 1244.38,
         "maxAgeHours": 24,
         "evidenceAt": "2026-10-13T18:36:07+09:00"
       },
@@ -70,12 +70,12 @@
       "count": 4106,
       "rawCandidateCount": 4106,
       "excludedFromUnifiedCount": 0,
-      "lastVerifiedAt": "2026-12-04T00:45:46+09:00",
+      "lastVerifiedAt": "2026-12-04T12:47:07+09:00",
       "verificationFreshness": {
         "state": "fresh",
-        "ageHours": 2.07,
+        "ageHours": 2.2,
         "maxAgeHours": 6,
-        "evidenceAt": "2026-12-04T00:45:33+09:00"
+        "evidenceAt": "2026-12-04T12:46:56+09:00"
       },
       "missingAfterCount": 0,
       "detailErrorCount": 0,
@@ -95,8 +95,8 @@
       "excludedFromUnifiedCount": 0,
       "lastVerifiedAt": "2026-12-04T00:28:53+09:00",
       "verificationFreshness": {
-        "state": "fresh",
-        "ageHours": 2.35,
+        "state": "stale",
+        "ageHours": 14.5,
         "maxAgeHours": 6,
         "evidenceAt": "2026-12-04T00:28:53+09:00"
       },
@@ -116,12 +116,12 @@
       "count": 123,
       "rawCandidateCount": 123,
       "excludedFromUnifiedCount": 0,
-      "lastVerifiedAt": "2026-12-04T01:04:33+09:00",
+      "lastVerifiedAt": "2026-12-04T13:07:49+09:00",
       "verificationFreshness": {
         "state": "fresh",
-        "ageHours": 1.75,
+        "ageHours": 1.85,
         "maxAgeHours": 6,
-        "evidenceAt": "2026-12-04T01:04:33+09:00"
+        "evidenceAt": "2026-12-04T13:07:49+09:00"
       },
       "missingAfterCount": 0,
       "detailErrorCount": 0,
@@ -142,7 +142,7 @@
       "lastVerifiedAt": "2026-10-12T18:48:38+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1256.02,
+        "ageHours": 1268.17,
         "maxAgeHours": 12,
         "evidenceAt": "2026-10-12T18:48:38+09:00"
       },
@@ -165,7 +165,7 @@
       "lastVerifiedAt": "2026-10-12T02:45:15+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1272.07,
+        "ageHours": 1284.23,
         "maxAgeHours": 12,
         "evidenceAt": "2026-10-12T02:45:15+09:00"
       },
@@ -186,6 +186,7 @@
   "allPublicationEnabledSourcesFresh": false,
   "stalePrivateSources": [
     "cleaneye",
+    "artmore",
     "seekle",
     "boramyc"
   ],
@@ -193,35 +194,35 @@
   "lessoninfoPublicationEvidence": {
     "scope": "lessoninfo-candidate-selection-pre-dedup",
     "policy": "keep-14d-unknown-deadline-safety; no-automatic-relisting",
-    "rawCandidates": 564,
-    "selectedCandidates": 259,
-    "excludedCandidates": 305,
+    "rawCandidates": 566,
+    "selectedCandidates": 260,
+    "excludedCandidates": 306,
     "publicationEnabled": true,
-    "publishedSourceOccurrencesBeforeDedup": 259,
+    "publishedSourceOccurrencesBeforeDedup": 260,
     "sourceStatusCounts": {
       "closed": 1,
-      "current": 144,
+      "current": 150,
       "deadline-unknown": 285,
-      "excluded": 4,
-      "out-of-scope": 15,
-      "unverified-link": 115
+      "excluded": 3,
+      "out-of-scope": 17,
+      "unverified-link": 110
     },
     "selectedStatusCounts": {
-      "current": 144,
-      "unverified-link": 115
+      "current": 150,
+      "unverified-link": 110
     },
     "excludedStatusCounts": {
       "closed": 1,
       "deadline-unknown": 285,
-      "excluded": 4,
-      "out-of-scope": 15
+      "excluded": 3,
+      "out-of-scope": 17
     },
-    "selectedWithVerifiedDirectUrl": 137,
-    "selectedWithoutVerifiedDirectUrl": 122,
-    "sourceLabeledCurrentSelected": 144,
+    "selectedWithVerifiedDirectUrl": 143,
+    "selectedWithoutVerifiedDirectUrl": 117,
+    "sourceLabeledCurrentSelected": 150,
     "unknownDeadlineExcluded": 285,
-    "unverifiedLinkSelected": 115,
+    "unverifiedLinkSelected": 110,
     "notice": "Source status/current and selected counts do not prove an open vacancy or clickable application destination.",
-    "displayedAsPrivateAfterDedup": 259
+    "displayedAsPrivateAfterDedup": 260
   }
 }

@@ -1,13 +1,40 @@
 {
   "policy": "search-result-card-exact-detail-or-nonclickable-v2",
-  "totalRows": 9329,
-  "nonDirectBeforeRepair": 119,
+  "totalRows": 9330,
+  "nonDirectBeforeRepair": 114,
   "recoveredRows": 0,
-  "nonDirectAfterRepair": 119,
+  "nonDirectAfterRepair": 114,
   "cultureFoundationRows": 55,
   "cultureFoundationNonDirectRows": 13,
   "recoveredExamples": [],
   "nonDirectExamples": [
+    {
+      "sourceIdentity": "culture:id:95949",
+      "source": "레슨인포",
+      "title": "[글로벌 클래식 OTT] 콘텐츠 운영 & 해외 파트너십",
+      "school": "글로벌 클래식 OTT",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95829",
+      "source": "레슨인포",
+      "title": "[라인문화재단] 미술관 공간기획, 운영기획, 운영관리, 상업시설 판매운영/공익재단 관리팀",
+      "school": "라인문화재단",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95807",
+      "source": "레슨인포",
+      "title": "2026 수성문화재단 미술관 전문 학예인력 채용 공고",
+      "school": "수성문화재단",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
     {
       "sourceIdentity": "culture:id:95798",
       "source": "레슨인포",
@@ -380,7 +407,7 @@
     {
       "sourceIdentity": "culture:id:95570",
       "source": "레슨인포",
-      "title": "놀씨어터 티켓 파트타이머 채용 공고",
+      "title": "놀씨어터 파트타이머 채용 공고",
       "school": "레슨인포 구인",
       "url": "",
       "reason": "lessoninfo-generic-or-missing-id",
@@ -880,33 +907,6 @@
       "url": "",
       "reason": "lessoninfo-generic-or-missing-id",
       "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95477",
-      "source": "레슨인포",
-      "title": "(주)인사이트모션 회계(경력) 직원 채용",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95476",
-      "source": "레슨인포",
-      "title": "[두산아트센터] 하우스어셔 모집",
-      "school": "두산아트센터",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95475",
-      "source": "레슨인포",
-      "title": "뮤지엄호두 학예책임자 채용공고",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
     }
   ],
   "cultureFoundationExamples": [
@@ -1019,6 +1019,15 @@
       "direct": true
     },
     {
+      "sourceIdentity": "culture:id:95829",
+      "source": "레슨인포",
+      "title": "[라인문화재단] 미술관 공간기획, 운영기획, 운영관리, 상업시설 판매운영/공익재단 관리팀",
+      "school": "라인문화재단",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
       "sourceIdentity": "artmore:95844",
       "source": "아트모아",
       "title": "진행중 2027년 제1회 남양주문화재단 기간제 직원 채용...",
@@ -1053,6 +1062,15 @@
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95816",
       "reason": "cold-browser-verified-url",
       "direct": true
+    },
+    {
+      "sourceIdentity": "culture:id:95807",
+      "source": "레슨인포",
+      "title": "2026 수성문화재단 미술관 전문 학예인력 채용 공고",
+      "school": "수성문화재단",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
     },
     {
       "sourceIdentity": "artmore:95816",
@@ -1336,26 +1354,8 @@
     {
       "sourceIdentity": "culture:id:95453",
       "source": "레슨인포",
-      "title": "재단법인 관악문화재단 2026년 제3차 직원 채용공고",
+      "title": "재단법인 관악문화재단 2026년 제4차 직원 채용공고",
       "school": "관악문화재단",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95441",
-      "source": "레슨인포",
-      "title": "[대림문화재단] 전시부문 전시파트 인턴 채용 공고",
-      "school": "대림문화재단",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95440",
-      "source": "레슨인포",
-      "title": "2026 수성문화재단 미술관 전문 학예인력 채용 재공고",
-      "school": "수성문화재단",
       "url": "",
       "reason": "lessoninfo-generic-or-missing-id",
       "direct": false
