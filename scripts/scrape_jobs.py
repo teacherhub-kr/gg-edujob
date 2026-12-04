@@ -199,15 +199,21 @@ def parse_gyeonggi_labelled(container):
 
 
 def extract_gyeonggi_posting_id(li):
-    """Read the source-native ID from current data binding or the legacy direct goView call."""
+    """Read the source-native ID from current data binding or a legacy detail-link form."""
     for a in li.find_all("a"):
         data_id = clean(a.get("data-pbanclist-pbancsn", ""))
-        if re.fullmatch(r"\\d+", data_id):
+        if re.fullmatch(r"\d+", data_id):
             return data_id
         raw = " ".join((a.get("href") or "", a.get("onclick") or ""))
-        m = re.search(r"goView\\s*\\(\\s*['\\"]?(\\d+)", raw)
-        if m:
-            return m.group(1)
+        patterns = (
+            r"goView\s*\(\s*['\"]?(\d+)",
+            r"pbancSn\s*[=:,'\"() ]+\s*(\d+)",
+            r"(?:hnfpPbanc|PbancView|select\w*Pbanc)[^0-9]{0,80}(\d{4,})",
+        )
+        for pat in patterns:
+            m = re.search(pat, raw, re.I)
+            if m:
+                return m.group(1)
     return ""
 
 
