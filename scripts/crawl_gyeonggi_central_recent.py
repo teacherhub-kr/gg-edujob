@@ -107,13 +107,11 @@ def scrape_gyeonggi_central_recent():
             parsed_rows = []
             undated = []
             for li in rows:
-                a = li.find("a", href=re.compile(r"goView\(['\"]?\d+"))
-                if not a:
-                    continue
-                m = re.search(r"goView\(['\"]?(\d+)", a.get("href", ""))
-                if not m:
-                    continue
-                pid = m.group(1)
+                pid = primary.extract_gyeonggi_posting_id(li)
+                if not pid:
+                    raise RuntimeError(
+                        f"Gyeonggi central native-ID parse failure on {cat_name} page {page}"
+                    )
                 top = [primary.clean(x.get_text(" ", strip=True)) for x in li.select(".cont_top span")]
                 registered = next((_date(x) for x in top if "등록일" in x and _date(x)), "")
                 page_ids.append(pid)

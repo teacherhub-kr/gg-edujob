@@ -198,6 +198,25 @@ def parse_gyeonggi_labelled(container):
     return vals
 
 
+def extract_gyeonggi_posting_id(li):
+    """Read the source-native ID from current data binding or a legacy detail-link form."""
+    for a in li.find_all("a"):
+        data_id = clean(a.get("data-pbanclist-pbancsn", ""))
+        if re.fullmatch(r"\d+", data_id):
+            return data_id
+        raw = " ".join((a.get("href") or "", a.get("onclick") or ""))
+        patterns = (
+            r"goView\s*\(\s*['\"]?(\d+)",
+            r"pbancSn\s*[=:,'\"() ]+\s*(\d+)",
+            r"(?:hnfpPbanc|PbancView|select\w*Pbanc)[^0-9]{0,80}(\d{4,})",
+        )
+        for pat in patterns:
+            m = re.search(pat, raw, re.I)
+            if m:
+                return m.group(1)
+    return ""
+
+
 def scrape_gyeonggi_central():
     central_url = GYEONGGI["central"]["url"]
     jobs, seen_ids = [], set()
@@ -220,11 +239,8 @@ def scrape_gyeonggi_central():
             page_dates = []
             page_ids = []
             for li in rows:
-                a = li.find("a", href=re.compile(r"goView\(['\"]?\d+"))
-                if not a: continue
-                m = re.search(r"goView\(['\"]?(\d+)", a.get("href", ""))
-                if not m: continue
-                pid = m.group(1)
+                pid = extract_gyeonggi_posting_id(li)
+                if not pid: continue
                 page_ids.append(pid)
                 if pid in seen_ids: continue
                 seen_ids.add(pid); added += 1
