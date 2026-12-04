@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-05T01:30:17+09:00",
+  "generatedAt": "2026-12-05T03:09:13+09:00",
   "policy": "unified-search-v3-private-source-labelled-user-judgment",
   "canonicalOfficialJobs": 15247,
   "canonicalFoundationOfficialJobs": 9,
-  "canonicalPrivateJobs": 5091,
+  "canonicalPrivateJobs": 5098,
   "selectedCanonicalOfficialJobs": 4658,
   "selectedFoundationOfficialJobs": 1,
   "selectedOfficialJobs": 4659,
-  "selectedPrivateJobs": 4726,
-  "publishedJobs": 9385,
+  "selectedPrivateJobs": 4761,
+  "publishedJobs": 9420,
   "perFeed": {
     "official": 4659,
-    "private": 4726
+    "private": 4761
   },
   "privateSources": {
     "lessoninfo": {
@@ -24,17 +24,17 @@
       "count": 260,
       "rawCandidateCount": 566,
       "excludedFromUnifiedCount": 306,
-      "lastVerifiedAt": "2026-12-04T19:18:14+09:00",
+      "lastVerifiedAt": "2026-12-05T01:38:19+09:00",
       "verificationFreshness": {
-        "state": "stale",
-        "ageHours": 6.2,
+        "state": "fresh",
+        "ageHours": 1.52,
         "maxAgeHours": 6,
-        "evidenceAt": "2026-12-04T19:18:14+09:00"
+        "evidenceAt": "2026-12-05T01:38:19+09:00"
       },
       "missingAfterCount": 0,
       "detailErrorCount": 0,
       "publicationPolicy": "live-only-closed-excluded-14d-unknown-window",
-      "unverifiedLinkCount": 114,
+      "unverifiedLinkCount": 120,
       "displayedAsPrivate": 260
     },
     "cleaneye": {
@@ -50,7 +50,7 @@
       "lastVerifiedAt": "2026-10-13T18:36:07+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1254.9,
+        "ageHours": 1256.55,
         "maxAgeHours": 24,
         "evidenceAt": "2026-10-13T18:36:07+09:00"
       },
@@ -73,7 +73,7 @@
       "lastVerifiedAt": "2026-12-04T19:11:05+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 6.32,
+        "ageHours": 7.97,
         "maxAgeHours": 6,
         "evidenceAt": "2026-12-04T19:10:52+09:00"
       },
@@ -96,7 +96,7 @@
       "lastVerifiedAt": "2026-12-04T16:29:12+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 9.02,
+        "ageHours": 10.67,
         "maxAgeHours": 6,
         "evidenceAt": "2026-12-04T16:29:12+09:00"
       },
@@ -112,22 +112,22 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "candidateCount": 95,
-      "count": 95,
-      "rawCandidateCount": 123,
-      "excludedFromUnifiedCount": 28,
-      "lastVerifiedAt": "2026-12-04T19:29:39+09:00",
+      "candidateCount": 130,
+      "count": 130,
+      "rawCandidateCount": 130,
+      "excludedFromUnifiedCount": 0,
+      "lastVerifiedAt": "2026-12-05T01:51:33+09:00",
       "verificationFreshness": {
-        "state": "stale",
-        "ageHours": 6.01,
+        "state": "fresh",
+        "ageHours": 1.29,
         "maxAgeHours": 6,
-        "evidenceAt": "2026-12-04T19:29:39+09:00"
+        "evidenceAt": "2026-12-05T01:51:33+09:00"
       },
       "missingAfterCount": 0,
       "detailErrorCount": 0,
       "publicationPolicy": "verified-source",
       "unverifiedLinkCount": 0,
-      "displayedAsPrivate": 95
+      "displayedAsPrivate": 130
     },
     "seekle": {
       "name": "시립광진청소년센터",
@@ -142,7 +142,7 @@
       "lastVerifiedAt": "2026-10-12T18:48:38+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1278.69,
+        "ageHours": 1280.34,
         "maxAgeHours": 12,
         "evidenceAt": "2026-10-12T18:48:38+09:00"
       },
@@ -165,7 +165,7 @@
       "lastVerifiedAt": "2026-10-12T02:45:15+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1294.75,
+        "ageHours": 1296.4,
         "maxAgeHours": 12,
         "evidenceAt": "2026-10-12T02:45:15+09:00"
       },
@@ -185,11 +185,9 @@
   "allPublicationEnabledSourcesHealthy": true,
   "allPublicationEnabledSourcesFresh": false,
   "stalePrivateSources": [
-    "lessoninfo",
     "cleaneye",
     "jobteacher",
     "artmore",
-    "gonggonggangsa",
     "seekle",
     "boramyc"
   ],
@@ -204,15 +202,15 @@
     "publishedSourceOccurrencesBeforeDedup": 260,
     "sourceStatusCounts": {
       "closed": 1,
-      "current": 150,
+      "current": 143,
       "deadline-unknown": 285,
       "excluded": 3,
       "out-of-scope": 17,
-      "unverified-link": 110
+      "unverified-link": 117
     },
     "selectedStatusCounts": {
-      "current": 150,
-      "unverified-link": 110
+      "current": 143,
+      "unverified-link": 117
     },
     "excludedStatusCounts": {
       "closed": 1,
@@ -220,11 +218,11 @@
       "excluded": 3,
       "out-of-scope": 17
     },
-    "selectedWithVerifiedDirectUrl": 143,
-    "selectedWithoutVerifiedDirectUrl": 117,
-    "sourceLabeledCurrentSelected": 150,
+    "selectedWithVerifiedDirectUrl": 137,
+    "selectedWithoutVerifiedDirectUrl": 123,
+    "sourceLabeledCurrentSelected": 143,
     "unknownDeadlineExcluded": 285,
-    "unverifiedLinkSelected": 110,
+    "unverifiedLinkSelected": 117,
     "notice": "Source status/current and selected counts do not prove an open vacancy or clickable application destination.",
     "displayedAsPrivateAfterDedup": 260
   }
