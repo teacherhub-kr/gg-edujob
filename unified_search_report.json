@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-04T18:58:42+09:00",
+  "generatedAt": "2026-12-04T21:31:48+09:00",
   "policy": "unified-search-v3-private-source-labelled-user-judgment",
   "canonicalOfficialJobs": 14993,
   "canonicalFoundationOfficialJobs": 9,
-  "canonicalPrivateJobs": 5090,
+  "canonicalPrivateJobs": 5091,
   "selectedCanonicalOfficialJobs": 4576,
   "selectedFoundationOfficialJobs": 1,
   "selectedOfficialJobs": 4577,
-  "selectedPrivateJobs": 4753,
-  "publishedJobs": 9330,
+  "selectedPrivateJobs": 4754,
+  "publishedJobs": 9331,
   "perFeed": {
     "official": 4577,
-    "private": 4753
+    "private": 4754
   },
   "privateSources": {
     "lessoninfo": {
@@ -24,12 +24,12 @@
       "count": 260,
       "rawCandidateCount": 566,
       "excludedFromUnifiedCount": 306,
-      "lastVerifiedAt": "2026-12-04T12:54:05+09:00",
+      "lastVerifiedAt": "2026-12-04T19:18:14+09:00",
       "verificationFreshness": {
-        "state": "stale",
-        "ageHours": 6.08,
+        "state": "fresh",
+        "ageHours": 2.23,
         "maxAgeHours": 6,
-        "evidenceAt": "2026-12-04T12:54:05+09:00"
+        "evidenceAt": "2026-12-04T19:18:14+09:00"
       },
       "missingAfterCount": 0,
       "detailErrorCount": 0,
@@ -50,7 +50,7 @@
       "lastVerifiedAt": "2026-10-13T18:36:07+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1248.38,
+        "ageHours": 1250.93,
         "maxAgeHours": 24,
         "evidenceAt": "2026-10-13T18:36:07+09:00"
       },
@@ -66,22 +66,22 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "candidateCount": 4106,
-      "count": 4106,
-      "rawCandidateCount": 4106,
+      "candidateCount": 4107,
+      "count": 4107,
+      "rawCandidateCount": 4107,
       "excludedFromUnifiedCount": 0,
-      "lastVerifiedAt": "2026-12-04T12:47:07+09:00",
+      "lastVerifiedAt": "2026-12-04T19:11:05+09:00",
       "verificationFreshness": {
-        "state": "stale",
-        "ageHours": 6.2,
+        "state": "fresh",
+        "ageHours": 2.35,
         "maxAgeHours": 6,
-        "evidenceAt": "2026-12-04T12:46:56+09:00"
+        "evidenceAt": "2026-12-04T19:10:52+09:00"
       },
       "missingAfterCount": 0,
       "detailErrorCount": 0,
       "publicationPolicy": "verified-source",
       "unverifiedLinkCount": 0,
-      "displayedAsPrivate": 4106
+      "displayedAsPrivate": 4107
     },
     "artmore": {
       "name": "아트모아",
@@ -96,7 +96,7 @@
       "lastVerifiedAt": "2026-12-04T16:29:12+09:00",
       "verificationFreshness": {
         "state": "fresh",
-        "ageHours": 2.49,
+        "ageHours": 5.04,
         "maxAgeHours": 6,
         "evidenceAt": "2026-12-04T16:29:12+09:00"
       },
@@ -116,12 +116,12 @@
       "count": 123,
       "rawCandidateCount": 123,
       "excludedFromUnifiedCount": 0,
-      "lastVerifiedAt": "2026-12-04T13:07:49+09:00",
+      "lastVerifiedAt": "2026-12-04T19:29:39+09:00",
       "verificationFreshness": {
         "state": "fresh",
-        "ageHours": 5.85,
+        "ageHours": 2.04,
         "maxAgeHours": 6,
-        "evidenceAt": "2026-12-04T13:07:49+09:00"
+        "evidenceAt": "2026-12-04T19:29:39+09:00"
       },
       "missingAfterCount": 0,
       "detailErrorCount": 0,
@@ -142,7 +142,7 @@
       "lastVerifiedAt": "2026-10-12T18:48:38+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1272.17,
+        "ageHours": 1274.72,
         "maxAgeHours": 12,
         "evidenceAt": "2026-10-12T18:48:38+09:00"
       },
@@ -165,7 +165,7 @@
       "lastVerifiedAt": "2026-10-12T02:45:15+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1288.22,
+        "ageHours": 1290.78,
         "maxAgeHours": 12,
         "evidenceAt": "2026-10-12T02:45:15+09:00"
       },
@@ -185,9 +185,7 @@
   "allPublicationEnabledSourcesHealthy": true,
   "allPublicationEnabledSourcesFresh": false,
   "stalePrivateSources": [
-    "lessoninfo",
     "cleaneye",
-    "jobteacher",
     "seekle",
     "boramyc"
   ],
