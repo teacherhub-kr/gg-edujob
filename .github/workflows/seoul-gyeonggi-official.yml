@@ -21,6 +21,9 @@ on:
       - 'scripts/revalidate_regional_publication.py'
       - 'scripts/reconcile_seoul_central_ids.py'
       - 'scripts/verify_central_pagination.py'
+      - 'scripts/crawl_gyeonggi_central_recent.py'
+      - 'scripts/verify_gyeonggi_central_90d.py'
+      - 'tests/test_gyeonggi_central_posting_id.py'
       - 'tests/test_seoul_central_id_reconciliation.py'
       - 'scripts/build_unified_search_multi.py'
       - 'scripts/validate_required_metro_publication.py'
@@ -204,7 +207,7 @@ jobs:
         run: |
           python -m py_compile scripts/revalidate_regional_publication.py scripts/publish_seoul_gyeonggi_snapshot.py scripts/build_unified_search_multi.py scripts/validate_required_metro_publication.py scripts/reconcile_seoul_central_ids.py scripts/verify_central_pagination.py scripts/quarantine_verified_delisted_support.py
           python scripts/revalidate_regional_publication.py
-          PYTHONPATH=scripts python -m unittest tests.test_publication_transaction tests.test_verified_delisted_support tests.test_seoul_central_id_reconciliation tests.test_seoul_gyeonggi_snapshot tests.test_full_metro_trial tests.test_metro_trial_evidence tests.test_full_metro_promotion tests.test_guri_support_board_contract tests.test_mircms_pagination_proof tests.test_official_direct_schedule
+          PYTHONPATH=scripts python -m unittest tests.test_gyeonggi_central_posting_id tests.test_publication_transaction tests.test_verified_delisted_support tests.test_seoul_central_id_reconciliation tests.test_seoul_gyeonggi_snapshot tests.test_full_metro_trial tests.test_metro_trial_evidence tests.test_full_metro_promotion tests.test_guri_support_board_contract tests.test_mircms_pagination_proof tests.test_official_direct_schedule
       - name: Capture immutable official baseline
         if: github.event_name != 'pull_request'
         run: |

@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import scrape_jobs as primary  # noqa: E402
 import verify_central_pagination as audit  # noqa: E402
 import crawl_gyeonggi_central_recent as recent  # noqa: E402
+import verify_gyeonggi_central_90d as independent90  # noqa: E402
 
 
 def card(anchor):
@@ -62,6 +63,28 @@ class GyeonggiCentralPostingIdTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "native-ID parse failure"):
                 recent.scrape_gyeonggi_central_recent()
         self.assertEqual(post.call_count, 1)
+
+
+    def test_independent_90d_requires_bound_native_id(self):
+        li = card('<a href="#" data-pbanclist-pbancsn="67875" '
+                  'onclick="goView(this.getAttribute(\'data-pbanclist-pbancsn\'))">상세보기</a>')
+        self.assertEqual(independent90.extract_id(li), "67875")
+        self.assertTrue(independent90.semantic_row(li))
+
+    def test_independent_90d_preserves_legacy_id(self):
+        self.assertEqual(independent90.extract_id(card('<a href="javascript:goView(12345)">상세보기</a>')), "12345")
+
+    def test_independent_90d_rejects_unbound_attribute(self):
+        li = card('<a href="#" data-pbanclist-pbancsn="67875">상세보기</a>')
+        self.assertEqual(independent90.extract_id(li), "")
+        self.assertTrue(independent90.semantic_row(li))
+
+    def test_independent_90d_rejects_conflicting_native_ids(self):
+        li = card('<a href="#" data-pbanclist-pbancsn="67875" '
+                  'onclick="goView(this.getAttribute(\'data-pbanclist-pbancsn\'))">상세보기</a>'
+                  '<a href="javascript:goView(12345)">다른 공고</a>')
+        self.assertEqual(independent90.extract_id(li), "")
+        self.assertTrue(independent90.semantic_row(li))
 
 
 if __name__ == "__main__":

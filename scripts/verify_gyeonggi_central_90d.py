@@ -63,22 +63,29 @@ def is_old(ds):
 
 
 def extract_id(li):
+    # Independent DOM interpretation: a numeric data attribute must be bound
+    # to the actual detail handler. Reject conflicting native IDs.
+    ids = set()
     for a in li.find_all("a"):
-        raw = " ".join((a.get("href") or "", a.get("onclick") or ""))
-        for pat in (
-            r"goView\s*\(\s*['\"]?(\d+)",
-            r"pbancSn\s*[=:,'\"() ]+\s*(\d+)",
-            r"(?:hnfpPbanc|PbancView|select\w*Pbanc)[^0-9]{0,80}(\d{4,})",
-        ):
-            m = re.search(pat, raw, re.I)
-            if m:
-                return m.group(1)
-    return ""
+        onclick = str(a.get("onclick") or "")
+        href = str(a.get("href") or "")
+        bound = str(a.get("data-pbanclist-pbancsn") or "").strip()
+        if ("goView" in onclick and "data-pbanclist-pbancsn" in onclick
+                and re.fullmatch(r"[0-9]+", bound)):
+            ids.add(bound)
+        for raw in (href, onclick):
+            for pat in (
+                r"goView\s*\(\s*['\"]?(\d+)",
+                r"pbancSn\s*[=:,'\"() ]+\s*(\d+)",
+                r"(?:hnfpPbanc|PbancView|select\w*Pbanc)[^0-9]{0,80}(\d{4,})",
+            ):
+                ids.update(re.findall(pat, raw, re.I))
+    return next(iter(ids)) if len(ids) == 1 else ""
 
 
 def semantic_row(li):
     html = str(li)
-    return bool(re.search(r"(?:goView|pbancSn|hnfpPbanc|PbancView|select\w*Pbanc)", html, re.I))
+    return bool(re.search(r"(?:data-pbanclist-pbancsn|goView|pbancSn|hnfpPbanc|PbancView|select\w*Pbanc)", html, re.I))
 
 
 def post(url, data):
