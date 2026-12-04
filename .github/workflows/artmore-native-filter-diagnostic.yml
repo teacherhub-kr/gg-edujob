@@ -1,4 +1,4 @@
-name: ArtMore native page-size and terminal contract (diagnostic only)
+name: ArtMore exact candidate delta detail (diagnostic only)
 on:
   pull_request:
     paths:
@@ -11,9 +11,12 @@ concurrency:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: 8e43a74ddf360572a9934b3e422f8796e54530be
+          persist-credentials: false
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
@@ -21,146 +24,102 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check playwright
           python -m playwright install chromium
-      - name: Observe native list-size and advertised last page without traversal
+      - name: Verify existing candidate contract without network traversal
+        run: python scripts/artmore_candidate_contract.py
+      - name: Read exact changed details only, never publish
         run: |
           PYTHONPATH=scripts python - <<'PY'
-          import asyncio, json
+          import asyncio, hashlib, json, re
+          from datetime import datetime, timedelta, timezone
           from pathlib import Path
           from urllib.parse import urlsplit, parse_qs
-          import crawl_artmore_browser_v2 as v2
           from playwright.async_api import async_playwright
+          import promote_artmore_candidate as detail
 
-          base = v2.base
-          evidence = {"diagnosticOnly": True, "publicationEligible": False,
-                      "coverageComplete": False, "snapshots": [], "requests": []}
-          keys = {"page", "array_area_type", "exclude_end_yn", "jobs_ving_chk", "area_selector_val"}
-
-          def observe_request(req):
-              u = urlsplit(req.url)
-              if u.hostname not in {"www.artmore.kr", "artmore.kr"} or "/sub/recruit/" not in u.path:
-                  return
-              fields = parse_qs(u.query, keep_blank_values=True)
-              if req.method == "POST":
-                  fields.update(parse_qs(req.post_data or "", keep_blank_values=True))
-              if len(evidence["requests"]) < 20:
-                  evidence["requests"].append({"method": req.method, "path": u.path,
-                     "fields": {k: [v[:80] for v in vals[:8]] for k, vals in fields.items() if k in keys}})
-
-          async def snapshot(page, label):
-              body = await page.locator("body").inner_text()
-              if base.BLOCK_RE.search(body):
-                  raise RuntimeError("source access restriction; stop")
-              row = await page.evaluate(r"""()=>({
-                page: document.querySelector('#page')?.value || '',
-                current: document.querySelector('#exclude_end_yn')?.value || '',
-                checked: document.querySelector('#jobs_ving_chk')?.checked ?? null,
-                region: [...document.querySelectorAll('input[name="array_area_type"]')].map(e=>e.value),
-                forms: [...document.forms].filter(f=>f.querySelector('#page,#jobs_ving_chk,#exclude_end_yn'))
-                  .map(f=>({method:f.method, path:new URL(f.action,location.href).pathname,
-                   fieldNames:[...new Set([...f.elements].map(e=>e.name).filter(Boolean))].slice(0,80)})),
-                pager:[...document.querySelectorAll('a[onclick*="goPageNavigation"],button[onclick*="goPageNavigation"],a[href*="goPageNavigation"]')]
-                  .slice(0,30).map(e=>({text:(e.innerText||'').trim().slice(0,80),
-                  action:(e.getAttribute('onclick')||e.getAttribute('href')||'').slice(0,160)})),
-                rawIds:[...new Set([...document.querySelectorAll('a[href*="rec_idx="]')]
-                  .map(a=>(a.getAttribute('href')||'').match(/rec_idx=(\d+)/)?.[1]).filter(Boolean)) ].slice(0,100)
-              })""")
-              row["label"] = label
-              evidence["snapshots"].append(row)
-              try:
-                  rows = await v2.base.page_rows(page, "경기")
-                  row["selectedIds"] = [r["stableId"] for r in rows]
-              except Exception as exc:
-                  row["selectionError"] = f"{type(exc).__name__}: {exc}"
+          expected_added = {"95952", "95953", "95951", "95950"}
+          expected_removed = {"95903", "95830", "95800", "95864", "89648"}
+          candidate = json.loads(Path("artmore_jobs.candidate.json").read_text(encoding="utf-8"))
+          canonical = json.loads(Path("artmore_jobs.json").read_text(encoding="utf-8"))
+          c = {str(j["stableId"]): j for j in candidate["jobs"]}
+          p = {str(j["stableId"]): j for j in canonical["jobs"]}
+          added, removed = set(c)-set(p), set(p)-set(c)
+          evidence = {
+              "diagnosticOnly": True, "publicationEligible": False,
+              "candidateGeneratedAt": candidate.get("generatedAt"),
+              "candidateFileSha256": hashlib.sha256(Path("artmore_jobs.candidate.json").read_bytes()).hexdigest(),
+              "candidateIdSetSha256": hashlib.sha256("\n".join(sorted(c)).encode()).hexdigest(),
+              "candidateCount": len(c), "canonicalCount": len(p),
+              "added": sorted(added), "removed": sorted(removed), "observations": [],
+              "generatedAt": datetime.now(timezone(timedelta(hours=9))).isoformat()
+          }
 
           async def probe():
+              if len(c) != 262 or len(p) != 263 or added != expected_added or removed != expected_removed:
+                  raise RuntimeError("pinned candidate delta mismatch; no network request")
               async with async_playwright() as pw:
                   browser = await pw.chromium.launch(headless=True)
                   try:
                       page = await browser.new_page(locale="ko-KR")
-                      page.on("request", observe_request)
-                      # Native equivalence already proved by run 47027390077.
-                      # Use the same server contract; do not repeat its UI toggle test.
-                      expected = await base.establish_filter(page, "경기", "2083")
-                      await snapshot(page, "direct-filter-first")
-                      controls = await page.evaluate(r"""()=>({
-                        size: [...document.querySelectorAll('select[name="listSize"],select#listSize,input[name="listSize"],button[onclick*="listSize"],a[onclick*="listSize"]')]
-                          .map(e=>({tag:e.tagName,name:e.name||'',id:e.id||'',value:e.value||'',
-                            options:e.tagName==='SELECT'?[...e.options].map(o=>({value:o.value,text:o.textContent.trim()})):[],
-                            action:e.getAttribute('onchange')||e.getAttribute('onclick')||''})),
-                        page:document.querySelector('#page')?.value||''
-                      })""")
-                      evidence["sizeControls"] = controls
-                      first = evidence["snapshots"][-1]
-                      def last_page(row):
-                          import re
-                          numbers = [int(m.group(1)) for c in row["pager"]
-                                     if (m := re.search(r"goPageNavigation\((\d+)\)", c["action"]))]
-                          return max(numbers, default=0)
-                      def assert_filter(row):
-                          if expected not in row["region"] or row["current"] != "Y":
-                              raise RuntimeError("source filter drift")
-                      assert_filter(first)
-                      last = last_page(first)
-                      if last < 2:
-                          raise RuntimeError("expected advertised pager missing")
-                      evidence["advertisedLastBefore"] = last
-                      # Only a real visible native SELECT option with its own handler
-                      # can authorize changing list size. No fabricated size request.
-                      selects = page.locator('select[name="listSize"],select#listSize')
-                      if await selects.count() == 1 and await selects.is_visible():
-                          opts = await selects.evaluate("e=>[...e.options].map(o=>({value:o.value,disabled:o.disabled}))")
-                          values = [int(o["value"]) for o in opts if not o["disabled"] and o["value"].isdigit()]
-                          current = await selects.input_value()
-                          choice = max((n for n in values if 0 < n <= 100), default=0)
-                          if current.isdigit() and choice > int(current):
-                              await selects.select_option(str(choice), timeout=8000)
-                              await page.wait_for_load_state("domcontentloaded", timeout=30000)
-                              await page.wait_for_timeout(600)
-                              await snapshot(page, "native-list-size")
-                              candidate = evidence["snapshots"][-1]
-                              assert_filter(candidate)
-                              candidate_last = last_page(candidate)
-                              evidence["listSizeObserved"] = {"previous":int(current),"chosen":choice,
-                                 "rawIdsObserved":len(candidate["rawIds"]),"advertisedLast":candidate_last,
-                                 "changedPopulation":candidate["rawIds"] != first["rawIds"]}
-                              if candidate_last > 1 and candidate_last < last:
-                                  last = candidate_last
-                      # Last-page navigation is explicitly offered by the site's pager.
-                      # Probe it once; no full traversal or beyond-last request.
-                      if not await base.goto_page(page, last):
-                          raise RuntimeError("advertised last page did not change raw rows")
-                      await snapshot(page, "advertised-last-page")
-                      terminal = evidence["snapshots"][-1]
-                      assert_filter(terminal)
-                      evidence["terminalObservation"] = {
-                          "requested":last,"returned":terminal["page"],
-                          "rawCountSample":len(terminal["rawIds"]),
-                          "forwardTargets":[c for c in terminal["pager"] if
-                              __import__("re").search(r"goPageNavigation\((\d+)\)",c["action"]) and
-                              int(__import__("re").search(r"goPageNavigation\((\d+)\)",c["action"]).group(1))>last]}
-                      if terminal["page"] != str(last):
-                          raise RuntimeError("last-page identity mismatch")
-                      if evidence["terminalObservation"]["forwardTargets"]:
-                          raise RuntimeError("advertised last page still has forward target")
-                      evidence["terminalContractObserved"] = True
+                      for sid in sorted(added | removed):
+                          j = c.get(sid) or p[sid]
+                          url = j["originalUrl"]
+                          u = urlsplit(url)
+                          if u.scheme != "https" or u.hostname != "www.artmore.kr" or u.path != "/sub/recruit/search_view.do" or parse_qs(u.query) != {"rec_idx":[sid]}:
+                              raise RuntimeError("unexpected detail URL; no request")
+                          row = {"stableId": sid, "delta": "added" if sid in added else "removed",
+                                 "listTitle": j.get("title"), "listApplyEnd": j.get("applyEnd"), "url": url}
+                          evidence["observations"].append(row)
+                          try:
+                              verified = await detail.validate_one_detail(page, url, sid)
+                              row["identityTransportVerified"] = True
+                              row["httpStatus"] = verified["httpStatus"]
+                              fields = await page.evaluate(r"""() => {
+                                const clean = s => (s||'').trim().replace(/\s+/g,' ');
+                                const deadlines = [];
+                                for (const th of document.querySelectorAll('th')) {
+                                  if (!/^접수\s*마감일$/.test(clean(th.innerText))) continue;
+                                  const tr = th.closest('tr');
+                                  const header = [...tr.children].filter(x=>/^(TH|TD)$/.test(x.tagName));
+                                  const idx = header.indexOf(th);
+                                  const next = tr.nextElementSibling;
+                                  const adjacent = th.nextElementSibling;
+                                  if (adjacent?.tagName === 'TD') deadlines.push(clean(adjacent.innerText).slice(0,100));
+                                  if (next) {
+                                    const cells = [...next.children].filter(x=>/^(TH|TD)$/.test(x.tagName));
+                                    if (cells[idx]?.tagName === 'TD') deadlines.push(clean(cells[idx].innerText).slice(0,100));
+                                  }
+                                }
+                                const workDates = clean(document.body.innerText).match(/근무기간\s*[:：]?\s*20\d{2}년\s*\d{1,2}월\s*\d{1,2}일[^\n]{0,80}/g)||[];
+                                return {deadlineCells:[...new Set(deadlines.filter(Boolean))], workDateEvidence:workDates.map(x=>x.slice(0,110)).slice(0,3)};
+                              }""")
+                              row.update(fields)
+                              row["closureVerified"] = False
+                              row["requiresReview"] = True
+                          except Exception as exc:
+                              row["errorType"] = type(exc).__name__
+                              row["error"] = str(exc)[:200]
+                              row["identityTransportVerified"] = False
+                              # Stop at access denial, challenge, or redirect. Never evade.
+                              if re.search(r"HTTP (401|403|429)|human-check|block page|redirected away", str(exc), re.I):
+                                  raise
+                          await asyncio.sleep(1.5)
                   finally:
                       await browser.close()
 
           try:
-              asyncio.run(asyncio.wait_for(probe(), timeout=150))
+              asyncio.run(asyncio.wait_for(probe(), timeout=480))
           except Exception as exc:
-              evidence["error"] = f"{type(exc).__name__}: {exc}"
+              evidence["runError"] = type(exc).__name__ + ": " + str(exc)[:200]
               raise
           finally:
-              Path("artmore_native_filter_evidence.json").write_text(
-                  json.dumps(evidence, ensure_ascii=False, indent=2), encoding="utf-8")
+              Path("artmore_delta_detail_evidence.json").write_text(json.dumps(evidence, ensure_ascii=False, indent=2), encoding="utf-8")
               print(json.dumps(evidence, ensure_ascii=False, indent=2))
           PY
-      - name: Retain native filter evidence
+      - name: Retain delta evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: artmore-native-filter-evidence
-          path: artmore_native_filter_evidence.json
+          name: artmore-delta-detail-evidence
+          path: artmore_delta_detail_evidence.json
           if-no-files-found: error
           retention-days: 7
