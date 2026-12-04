@@ -11,6 +11,11 @@ from urllib.parse import parse_qs, urlparse
 
 from playwright.async_api import async_playwright
 
+if __package__:
+    from .artmore_candidate_contract import candidate_fresh
+else:
+    from artmore_candidate_contract import candidate_fresh
+
 KST = timezone(timedelta(hours=9))
 BLOCK_RE = re.compile(r"captcha|사람인지|자동입력|비정상적인\s*접근|접근이\s*제한", re.I)
 CANDIDATE_JOBS = Path("artmore_jobs.candidate.json")
@@ -147,6 +152,8 @@ async def main() -> int:
         raise SystemExit(f"missing candidate files: {missing}")
 
     candidate_report = load(CANDIDATE_REPORT)
+    if not candidate_fresh(candidate_report, datetime.now(KST)):
+        raise SystemExit("ArtMore candidate evidence expired or invalid; collect fresh candidate first")
     candidate_state = load(CANDIDATE_STATE)
     data = load(CANDIDATE_JOBS)
     jobs = data.get("jobs", []) if isinstance(data, dict) else []
@@ -206,6 +213,9 @@ async def main() -> int:
     if not healthy:
         print(json.dumps(detail_report, ensure_ascii=False, indent=2))
         return 2
+
+    if not candidate_fresh(candidate_report, datetime.now(KST)):
+        raise SystemExit("ArtMore candidate expired during detail verification; preserve canonical")
 
     shutil.copyfile(CANDIDATE_JOBS, "artmore_jobs.json")
     shutil.copyfile(CANDIDATE_LEDGER, "artmore_source_id_ledger.json")

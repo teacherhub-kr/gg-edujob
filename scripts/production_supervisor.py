@@ -21,6 +21,11 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
+if __package__:
+    from .artmore_candidate_contract import candidate_fresh, candidate_stamp
+else:
+    from artmore_candidate_contract import candidate_fresh, candidate_stamp
+
 KST = timezone(timedelta(hours=9))
 ACTIVE_STATES = {"queued", "in_progress", "waiting", "requested", "pending"}
 REAL_FAILURES = {"failure", "timed_out", "startup_failure"}
@@ -555,6 +560,7 @@ def choose_private_refresh_action(
     artmore_ready = bool(
         candidate_time
         and (canonical_artmore_time is None or candidate_time > canonical_artmore_time)
+        and candidate_fresh(candidate_report, now)
         and candidate_report.get("healthy") is True
         and candidate_report.get("traversalComplete") is True
         and int(candidate_report.get("missingAfterCount") or 0) == 0
@@ -569,6 +575,11 @@ def choose_private_refresh_action(
         if key in excluded_private:
             continue
         refreshed_at = private_refresh_times.get(key)
+        if key == "private-artmore-candidate":
+            # Source evidence, not a later Git commit, determines candidate age.
+            refreshed_at = candidate_stamp(candidate_report)
+            if refreshed_at is not None and refreshed_at > now:
+                refreshed_at = None
         if not private_refresh_due(refreshed_at, now, int(spec["maxAgeHours"])):
             continue
         age_hours = (

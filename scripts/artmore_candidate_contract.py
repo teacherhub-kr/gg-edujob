@@ -1,7 +1,26 @@
 """Fail-closed candidate contract shared by collection and canonical promotion."""
 import json
 from collections import Counter
+from datetime import datetime, timedelta
 from pathlib import Path
+
+
+# The existing ArtMore hard freshness budget (not the 4h refresh target).
+ARTMORE_HARD_FRESHNESS_HOURS = 6
+
+
+def candidate_stamp(report):
+    try:
+        stamp = datetime.fromisoformat(str(report.get("generatedAt") or "").replace("Z", "+00:00"))
+        return stamp if stamp.utcoffset() is not None else None
+    except (TypeError, ValueError, AttributeError):
+        return None
+
+
+def candidate_fresh(report, now):
+    stamp = candidate_stamp(report)
+    return bool(stamp is not None and now.utcoffset() is not None
+                and timedelta(0) <= now - stamp < timedelta(hours=ARTMORE_HARD_FRESHNESS_HOURS))
 
 
 def require(condition, message):
