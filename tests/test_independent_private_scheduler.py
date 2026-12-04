@@ -244,3 +244,33 @@ class PrivateStarvationContracts(TestCase):
         action, reason = self.choose(now, specs, {failing: now - timedelta(days=36)}, runs)
         self.assertEqual(action, "skip-private-backoff")
         self.assertIn("circuit", reason)
+
+
+class ArtMoreFreshnessContracts(TestCase):
+    def test_source_timestamp_gate(self):
+        from scripts.artmore_candidate_contract import candidate_fresh
+        now = datetime(2026, 12, 4, 2, 0, tzinfo=timezone.utc)
+        for hours, expected in [(3, True), (5.99, True), (6, False), (7, False), (-1, False)]:
+            with self.subTest(hours=hours):
+                self.assertEqual(candidate_fresh({"generatedAt": (now-timedelta(hours=hours)).isoformat()}, now), expected)
+        for bad in (None, "invalid", "2026-12-04T01:00:00"):
+            self.assertFalse(candidate_fresh({"generatedAt": bad}, now))
+
+    def test_stale_candidate_is_recollected_not_promoted(self):
+        s = lane.supervisor
+        now = datetime(2026, 12, 4, 2, 0, tzinfo=timezone.utc)
+        key, promote = "private-artmore-candidate", s.ARTMORE_PROMOTE_KEY
+        spec = {key: {"workflow": "update-artmore-candidate.yml", "report": "candidate.json", "maxAgeHours": 4}}
+        for age, expected in [(2, promote), (7, key)]:
+            report = {"generatedAt": (now-timedelta(hours=age)).isoformat(), "healthy": True, "traversalComplete": True, "missingAfterCount": 0}
+            with self.subTest(age=age), mock.patch.object(s, "PRIVATE_REFRESH_TARGETS", spec), mock.patch.object(s, "load_json", return_value=report), mock.patch.object(s, "git_commit_time", side_effect=[now-timedelta(minutes=1), now-timedelta(days=1)]):
+                action, _ = s.choose_private_refresh_action(now=now, all_runs={key: [], promote: []}, private_refresh_times={key: now-timedelta(minutes=1)}, private_freshness={key: {"ageHours": 0.02, "maxAgeHours": 4}}, active_private=[])
+                self.assertEqual(action, expected)
+
+    def test_promotion_checks_source_age_before_network_and_canonical_write(self):
+        source = (ROOT / "scripts/promote_artmore_candidate.py").read_text(encoding="utf-8")
+        before = source.index("if not candidate_fresh(candidate_report, datetime.now(KST)):")
+        after = source.index("if not candidate_fresh(candidate_report, datetime.now(KST)):", before+1)
+        self.assertLess(before, source.index("verified, errors = await validate_links(jobs)"))
+        self.assertLess(source.index("verified, errors = await validate_links(jobs)"), after)
+        self.assertLess(after, source.index('shutil.copyfile(CANDIDATE_JOBS, "artmore_jobs.json")'))
