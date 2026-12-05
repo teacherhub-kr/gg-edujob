@@ -1,16 +1,22 @@
 {
-  "generatedAt": "2026-12-05T21:48:47+09:00",
+  "generatedAt": "2026-12-06T04:17:03+09:00",
   "source": "아트모아",
   "healthy": true,
   "detailCoverageComplete": true,
-  "candidateCount": 269,
-  "verifiedCount": 269,
+  "candidateCount": 256,
+  "verifiedCount": 256,
   "detailErrorCount": 0,
   "abnormalDrop": false,
   "previousCanonicalCount": 269,
-  "candidateDropRatio": 0.0,
+  "candidateDropRatio": 0.0483,
   "errors": [],
   "verifiedExamples": [
+    {
+      "sourceIdentity": "artmore:95978",
+      "stableId": "95978",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95978",
+      "httpStatus": 200
+    },
     {
       "sourceIdentity": "artmore:95977",
       "stableId": "95977",
@@ -123,12 +129,6 @@
       "sourceIdentity": "artmore:95932",
       "stableId": "95932",
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95932",
-      "httpStatus": 200
-    },
-    {
-      "sourceIdentity": "artmore:95931",
-      "stableId": "95931",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95931",
       "httpStatus": 200
     }
   ]
