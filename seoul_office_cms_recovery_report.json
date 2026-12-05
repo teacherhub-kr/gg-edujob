@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-25T04:52:16+09:00",
-  "added": 6,
+  "generatedAt": "2026-12-06T08:14:41+09:00",
+  "added": 3,
   "removedStatusNotices": 0,
   "discoveryInputs": [
     "board_discovery_report.json",
@@ -25,27 +25,9 @@
       "registered": "2026/09/08",
       "source": "남부교육지원청",
       "url": "http://nbedu.sen.go.kr/CMS/admininfo/admininfo01/admininfo0102/1359058_4146.html"
-    },
-    {
-      "title": "북부채용정보",
-      "registered": "2026/09/04",
-      "source": "북부교육지원청",
-      "url": "http://bbedu.sen.go.kr/CMS/notice/notice07/1358952_9278.html"
-    },
-    {
-      "title": "북부채용정보",
-      "registered": "2026/09/04",
-      "source": "북부교육지원청",
-      "url": "http://bbedu.sen.go.kr/CMS/notice/notice07/1358951_9278.html"
-    },
-    {
-      "title": "북부채용정보",
-      "registered": "2026/09/04",
-      "source": "북부교육지원청",
-      "url": "http://bbedu.sen.go.kr/CMS/notice/notice07/1358950_9278.html"
     }
   ],
-  "skippedCount": 57,
+  "skippedCount": 60,
   "skipped": [
     {
       "office": "강남서초교육지원청",
@@ -246,6 +228,21 @@
       "office": "북부교육지원청",
       "url": "https://bbedu.sen.go.kr/CMS/notice/notice01/1358853_4917.html",
       "reason": "http-404"
+    },
+    {
+      "office": "북부교육지원청",
+      "url": "http://bbedu.sen.go.kr/CMS/notice/notice07/1358952_9278.html",
+      "reason": "not-recent"
+    },
+    {
+      "office": "북부교육지원청",
+      "url": "http://bbedu.sen.go.kr/CMS/notice/notice07/1358951_9278.html",
+      "reason": "not-recent"
+    },
+    {
+      "office": "북부교육지원청",
+      "url": "http://bbedu.sen.go.kr/CMS/notice/notice07/1358950_9278.html",
+      "reason": "not-recent"
     },
     {
       "office": "북부교육지원청",
