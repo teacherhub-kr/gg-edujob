@@ -1,18 +1,18 @@
 {
   "policy": "search-result-card-exact-detail-or-nonclickable-v2",
-  "totalRows": 9431,
-  "nonDirectBeforeRepair": 120,
+  "totalRows": 9429,
+  "nonDirectBeforeRepair": 112,
   "recoveredRows": 0,
-  "nonDirectAfterRepair": 120,
+  "nonDirectAfterRepair": 112,
   "cultureFoundationRows": 56,
-  "cultureFoundationNonDirectRows": 13,
+  "cultureFoundationNonDirectRows": 12,
   "recoveredExamples": [],
   "nonDirectExamples": [
     {
-      "sourceIdentity": "culture:id:95949",
+      "sourceIdentity": "culture:id:95842",
       "source": "레슨인포",
-      "title": "[글로벌 클래식 OTT] 콘텐츠 운영 & 해외 파트너십",
-      "school": "글로벌 클래식 OTT",
+      "title": "[국립아시아문화전당] 상호작용예술랩 전시 운영요원 모집",
+      "school": "국립아시아문화전당",
       "url": "",
       "reason": "lessoninfo-generic-or-missing-id",
       "direct": false
@@ -461,7 +461,7 @@
     {
       "sourceIdentity": "culture:id:95570",
       "source": "레슨인포",
-      "title": "놀씨어터 파트타이머 채용 공고",
+      "title": "놀씨어터 티켓 파트타이머 채용 공고",
       "school": "레슨인포 구인",
       "url": "",
       "reason": "lessoninfo-generic-or-missing-id",
@@ -578,16 +578,7 @@
     {
       "sourceIdentity": "culture:id:95550",
       "source": "레슨인포",
-      "title": "[오차드뮤지컬컴퍼니] 기획PD 구인 공고",
-      "school": "오차드뮤지컬컴퍼니",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95549",
-      "source": "레슨인포",
-      "title": "[오차드뮤지컬컴퍼니] 기획PD / 컴퍼니매니저 구인 공고",
+      "title": "[오차드뮤지컬컴퍼니] 기획PD / 컴퍼니매니저 / 홍보매니저 구인 공고",
       "school": "오차드뮤지컬컴퍼니",
       "url": "",
       "reason": "lessoninfo-generic-or-missing-id",
@@ -907,9 +898,27 @@
       "url": "",
       "reason": "lessoninfo-generic-or-missing-id",
       "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95489",
+      "source": "레슨인포",
+      "title": "[주식회사 아트나] 문화예술 기획팀 경력직 모집 공고",
+      "school": "주식회사 아트나",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
     }
   ],
   "cultureFoundationExamples": [
+    {
+      "sourceIdentity": "culture:id:95955",
+      "source": "레슨인포",
+      "title": "2027년 (재)광진문화재단(나루아트센터, 광진어린이공연장) 공연장 안내원 모집 공고",
+      "school": "광진문화재단",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95955",
+      "reason": "cold-browser-verified-url",
+      "direct": true
+    },
     {
       "sourceIdentity": "artmore:95955",
       "source": "아트모아",
@@ -1347,15 +1356,6 @@
       "source": "레슨인포",
       "title": "2026-08차 서초문화재단 직원 채용 공고",
       "school": "서초문화재단",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95460",
-      "source": "레슨인포",
-      "title": "2026년 제6회 마포문화재단 직원 채용 공고( ~11.2.(월) 18:00 한)_5급 무대기계, 7급 무대음향",
-      "school": "마포문화재단",
       "url": "",
       "reason": "lessoninfo-generic-or-missing-id",
       "direct": false
