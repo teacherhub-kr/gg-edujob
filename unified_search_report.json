@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-05T10:48:03+09:00",
+  "generatedAt": "2026-12-05T13:57:57+09:00",
   "policy": "unified-search-v3-private-source-labelled-user-judgment",
-  "canonicalOfficialJobs": 15247,
+  "canonicalOfficialJobs": 15250,
   "canonicalFoundationOfficialJobs": 9,
-  "canonicalPrivateJobs": 5098,
-  "selectedCanonicalOfficialJobs": 4659,
+  "canonicalPrivateJobs": 5104,
+  "selectedCanonicalOfficialJobs": 4663,
   "selectedFoundationOfficialJobs": 1,
-  "selectedOfficialJobs": 4660,
-  "selectedPrivateJobs": 4761,
-  "publishedJobs": 9421,
+  "selectedOfficialJobs": 4664,
+  "selectedPrivateJobs": 4767,
+  "publishedJobs": 9431,
   "perFeed": {
-    "official": 4660,
-    "private": 4761
+    "official": 4664,
+    "private": 4767
   },
   "privateSources": {
     "lessoninfo": {
@@ -27,7 +27,7 @@
       "lastVerifiedAt": "2026-12-05T08:42:18+09:00",
       "verificationFreshness": {
         "state": "fresh",
-        "ageHours": 2.1,
+        "ageHours": 5.26,
         "maxAgeHours": 6,
         "evidenceAt": "2026-12-05T08:42:18+09:00"
       },
@@ -50,7 +50,7 @@
       "lastVerifiedAt": "2026-10-13T18:36:07+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1264.2,
+        "ageHours": 1267.36,
         "maxAgeHours": 24,
         "evidenceAt": "2026-10-13T18:36:07+09:00"
       },
@@ -66,22 +66,22 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "candidateCount": 4107,
-      "count": 4107,
-      "rawCandidateCount": 4107,
+      "candidateCount": 4108,
+      "count": 4108,
+      "rawCandidateCount": 4108,
       "excludedFromUnifiedCount": 0,
-      "lastVerifiedAt": "2026-12-04T19:11:05+09:00",
+      "lastVerifiedAt": "2026-12-05T11:09:39+09:00",
       "verificationFreshness": {
-        "state": "stale",
-        "ageHours": 15.62,
+        "state": "fresh",
+        "ageHours": 2.81,
         "maxAgeHours": 6,
-        "evidenceAt": "2026-12-04T19:10:52+09:00"
+        "evidenceAt": "2026-12-05T11:09:28+09:00"
       },
       "missingAfterCount": 0,
       "detailErrorCount": 0,
       "publicationPolicy": "verified-source",
       "unverifiedLinkCount": 0,
-      "displayedAsPrivate": 4107
+      "displayedAsPrivate": 4108
     },
     "artmore": {
       "name": "아트모아",
@@ -89,22 +89,22 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "candidateCount": 263,
-      "count": 263,
-      "rawCandidateCount": 263,
+      "candidateCount": 268,
+      "count": 268,
+      "rawCandidateCount": 268,
       "excludedFromUnifiedCount": 0,
-      "lastVerifiedAt": "2026-12-04T16:29:12+09:00",
+      "lastVerifiedAt": "2026-12-05T10:52:11+09:00",
       "verificationFreshness": {
-        "state": "stale",
-        "ageHours": 18.31,
+        "state": "fresh",
+        "ageHours": 3.1,
         "maxAgeHours": 6,
-        "evidenceAt": "2026-12-04T16:29:12+09:00"
+        "evidenceAt": "2026-12-05T10:52:11+09:00"
       },
       "missingAfterCount": 0,
       "detailErrorCount": 0,
       "publicationPolicy": "verified-source",
       "unverifiedLinkCount": 0,
-      "displayedAsPrivate": 263
+      "displayedAsPrivate": 268
     },
     "gonggonggangsa": {
       "name": "공공강사",
@@ -119,7 +119,7 @@
       "lastVerifiedAt": "2026-12-05T08:54:08+09:00",
       "verificationFreshness": {
         "state": "fresh",
-        "ageHours": 1.9,
+        "ageHours": 5.06,
         "maxAgeHours": 6,
         "evidenceAt": "2026-12-05T08:54:08+09:00"
       },
@@ -142,7 +142,7 @@
       "lastVerifiedAt": "2026-10-12T18:48:38+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1287.99,
+        "ageHours": 1291.16,
         "maxAgeHours": 12,
         "evidenceAt": "2026-10-12T18:48:38+09:00"
       },
@@ -165,7 +165,7 @@
       "lastVerifiedAt": "2026-10-12T02:45:15+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1304.05,
+        "ageHours": 1307.21,
         "maxAgeHours": 12,
         "evidenceAt": "2026-10-12T02:45:15+09:00"
       },
@@ -186,8 +186,6 @@
   "allPublicationEnabledSourcesFresh": false,
   "stalePrivateSources": [
     "cleaneye",
-    "jobteacher",
-    "artmore",
     "seekle",
     "boramyc"
   ],
