@@ -30,6 +30,9 @@ class PrivateSchedulerContracts(TestCase):
         self.assertLess(s.index("for other in seoul-gyeonggi-official.yml"), s.index("gh api --method POST"))
 
         self.assertNotIn("update-jobs.yml/dispatches", s)
+        self.assertIn("unconsumed_reviewed_proof", s)
+        self.assertIn("Fresh reviewed full-metro proof has priority", s)
+        self.assertLess(s.index("unconsumed_reviewed_proof"), s.index("gh api --method POST"))
 
     def test_unified_success_wakes_existing_scheduler_with_two_hour_feedback_guard(self):
         s = (ROOT / ".github/workflows/unified-search.yml").read_text()
