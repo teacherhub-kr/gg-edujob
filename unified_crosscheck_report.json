@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-06T18:28:10+09:00",
+  "generatedAt": "2026-12-06T19:19:31+09:00",
   "policy": "explicit-url-strong; semantic-review-only; no-title-based-delete; publication-effective-private-only",
-  "privateJobs": 4666,
+  "privateJobs": 4667,
   "officialJobs": 19187,
   "privateSources": {
     "lessoninfo": {
@@ -10,7 +10,7 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "canonicalCount": 141
+      "canonicalCount": 142
     },
     "cleaneye": {
       "name": "클린아이 잡플러스",
@@ -63,10 +63,10 @@
   },
   "perSource": {
     "lessoninfo": {
-      "jobs": 141,
+      "jobs": 142,
       "strongOfficialMatches": 0,
       "semanticReviewCandidates": 0,
-      "officialGapCandidates": 9
+      "officialGapCandidates": 10
     },
     "cleaneye": {
       "jobs": 18,
@@ -107,10 +107,22 @@
   },
   "strongOfficialMatches": 0,
   "semanticReviewCandidates": 0,
-  "officialGapCandidates": 82,
+  "officialGapCandidates": 83,
   "strongMatches": [],
   "reviewCandidates": [],
   "gapCandidates": [
+    {
+      "privateSource": "lessoninfo",
+      "privateSourceName": "레슨인포",
+      "privateId": "board:20170316171033_6494:7682",
+      "privateTitle": "유아음악강사를 모집합니다. N",
+      "provinces": [
+        "경기"
+      ],
+      "registered": "2026-12-06",
+      "url": "https://www.lessoninfo.co.kr/board/board.php?bo_table=20170316171033_6494&board_code=20130529164321_7227&code=&wr_no=7682",
+      "reason": "school-or-afterschool-private-post-with-no-official-candidate"
+    },
     {
       "privateSource": "lessoninfo",
       "privateSourceName": "레슨인포",
