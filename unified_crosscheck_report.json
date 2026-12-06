@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-06T11:51:01+09:00",
+  "generatedAt": "2026-12-06T18:28:10+09:00",
   "policy": "explicit-url-strong; semantic-review-only; no-title-based-delete; publication-effective-private-only",
-  "privateJobs": 4663,
+  "privateJobs": 4666,
   "officialJobs": 19187,
   "privateSources": {
     "lessoninfo": {
@@ -10,7 +10,7 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "canonicalCount": 138
+      "canonicalCount": 141
     },
     "cleaneye": {
       "name": "클린아이 잡플러스",
@@ -63,10 +63,10 @@
   },
   "perSource": {
     "lessoninfo": {
-      "jobs": 138,
+      "jobs": 141,
       "strongOfficialMatches": 0,
       "semanticReviewCandidates": 0,
-      "officialGapCandidates": 8
+      "officialGapCandidates": 9
     },
     "cleaneye": {
       "jobs": 18,
@@ -107,10 +107,22 @@
   },
   "strongOfficialMatches": 0,
   "semanticReviewCandidates": 0,
-  "officialGapCandidates": 81,
+  "officialGapCandidates": 82,
   "strongMatches": [],
   "reviewCandidates": [],
   "gapCandidates": [
+    {
+      "privateSource": "lessoninfo",
+      "privateSourceName": "레슨인포",
+      "privateId": "culture:id:95979",
+      "privateTitle": "경기사진센터(중앙대학교 산학협력단 소속 연구원) 2027 전시 담당 연구원 신규 채용",
+      "provinces": [
+        "경기"
+      ],
+      "registered": "2026-12-05",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95979",
+      "reason": "school-or-afterschool-private-post-with-no-official-candidate"
+    },
     {
       "privateSource": "lessoninfo",
       "privateSourceName": "레슨인포",
