@@ -1,13 +1,454 @@
 {
   "policy": "search-result-card-exact-detail-or-nonclickable-v2",
-  "totalRows": 9186,
-  "nonDirectBeforeRepair": 123,
+  "totalRows": 9197,
+  "nonDirectBeforeRepair": 257,
   "recoveredRows": 0,
-  "nonDirectAfterRepair": 123,
-  "cultureFoundationRows": 51,
-  "cultureFoundationNonDirectRows": 12,
+  "nonDirectAfterRepair": 257,
+  "cultureFoundationRows": 53,
+  "cultureFoundationNonDirectRows": 35,
   "recoveredExamples": [],
   "nonDirectExamples": [
+    {
+      "sourceIdentity": "culture:id:95979",
+      "source": "레슨인포",
+      "title": "경기사진센터(중앙대학교 산학협력단 소속 연구원) 2027 전시 담당 연구원 신규 채용",
+      "school": "경기사진센터",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95978",
+      "source": "레슨인포",
+      "title": "[HQC KIDS] 뮤지컬 알사탕 음향 오퍼레이터 모집",
+      "school": "HQC KIDS",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95977",
+      "source": "레슨인포",
+      "title": "에스더쉬퍼 서울 전시장 지킴이 모집 공고",
+      "school": "레슨인포 구인",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95963",
+      "source": "레슨인포",
+      "title": "예술의전당 음악당.오페라하우스 하우스 어텐던트 2026년 12월 모집 (11/27~12/8)",
+      "school": "레슨인포 구인",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95962",
+      "source": "레슨인포",
+      "title": "[오픈갤러리] 미술 작품 물류팀 채용",
+      "school": "오픈갤러리",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95961",
+      "source": "레슨인포",
+      "title": "[오픈갤러리] 마케팅팀 신입 채용",
+      "school": "오픈갤러리",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95960",
+      "source": "레슨인포",
+      "title": "[오픈갤러리] 고객관리팀 신입 채용",
+      "school": "오픈갤러리",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95959",
+      "source": "레슨인포",
+      "title": "[오픈갤러리] 학예팀 신입 채용",
+      "school": "오픈갤러리",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95955",
+      "source": "레슨인포",
+      "title": "2027년 (재)광진문화재단(나루아트센터, 광진어린이공연장) 공연장 안내원 모집 공고",
+      "school": "광진문화재단",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95947",
+      "source": "레슨인포",
+      "title": "㈜마스트미디어 클래식사업본부 매니지먼트 경력직 채용",
+      "school": "레슨인포 구인",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95946",
+      "source": "레슨인포",
+      "title": "[송은] 《제26회 송은미술대상전》 12/20(일) 일일 지킴이 모집",
+      "school": "송은",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95942",
+      "source": "레슨인포",
+      "title": "[오픈갤러리] 마케팅팀 채용",
+      "school": "오픈갤러리",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95941",
+      "source": "레슨인포",
+      "title": "[오픈갤러리] 고객관리팀 신입 채용 (미술 작품 추천 및 운영)",
+      "school": "오픈갤러리",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95934",
+      "source": "레슨인포",
+      "title": "노원문화재단 2026년 제10차 공개채용 공고",
+      "school": "노원문화재단",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95933",
+      "source": "레슨인포",
+      "title": "[THE TRINITY] 갤러리/아트컨시어지 큐레이터 채용 (신입/경력)",
+      "school": "THE TRINITY",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95928",
+      "source": "레슨인포",
+      "title": "[플랫폼엘 아트센터] 학예팀 큐레이터 채용 공고 (학예사 자격증 필수)",
+      "school": "플랫폼엘 아트센터",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95927",
+      "source": "레슨인포",
+      "title": "2026년도 스페셜올림픽코리아 / 서울스페셜올림픽코리아 스포츠팀 정규직, 문화예술팀 계약직 공개채용",
+      "school": "레슨인포 구인",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95926",
+      "source": "레슨인포",
+      "title": "2026년 제3차 주식회사 컬처브릿지 서울 남산국악당 및 돈화문국악당 일용직근로자 채용",
+      "school": "레슨인포 구인",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95925",
+      "source": "레슨인포",
+      "title": "2026년 제7차 주식회사 컬처브릿지 서울 남산국악당 및 돈화문국악당 직원 채용",
+      "school": "레슨인포 구인",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95916",
+      "source": "레슨인포",
+      "title": "[보자르갤러리] 현대미술 갤러리 큐레이터 모집",
+      "school": "보자르갤러리",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95915",
+      "source": "레슨인포",
+      "title": "[문화기획사 시월] 행사/축제/전시/박람회 기획자 채용(경력직)",
+      "school": "문화기획사 시월",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95913",
+      "source": "레슨인포",
+      "title": "plk ent 'THE FINAL 5' 공연 운영·무대 진행 모집합니다.",
+      "school": "레슨인포 구인",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95911",
+      "source": "레슨인포",
+      "title": "[케이옥션] 신입·경력 경매스페셜리스트 양성과정 채용 (12월)",
+      "school": "케이옥션",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95910",
+      "source": "레슨인포",
+      "title": "[리틀엔젤스예술단] 위촉 무용강사 모집 (한국무용/발레)",
+      "school": "리틀엔젤스예술단",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95909",
+      "source": "레슨인포",
+      "title": "2027 금호미술관 전시 코디네이터 채용 공고",
+      "school": "금호미술관",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95900",
+      "source": "레슨인포",
+      "title": "뮤지컬- 하우스어셔 및 티켓 배부 구인",
+      "school": "레슨인포 구인",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95897",
+      "source": "레슨인포",
+      "title": "TOM THEATER(티오엠 씨어터) 극장기술팀(조명) 채용 공고",
+      "school": "레슨인포 구인",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95896",
+      "source": "레슨인포",
+      "title": "연극[늘근도둑이야기] 주말(토,일) 오퍼레이터 채용 공고",
+      "school": "늘근도둑이야기",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95894",
+      "source": "레슨인포",
+      "title": "[아라리오갤러리 서울] 계약직 채용 공고",
+      "school": "아라리오갤러리 서울",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95890",
+      "source": "레슨인포",
+      "title": "[구인] 제5회 국민일보 아르브뤼미술상 코디네이터 모집",
+      "school": "구인",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95889",
+      "source": "레슨인포",
+      "title": "예술의전당 음악당.오페라하우스 하우스 어텐던트 2026년 12월 모집 (11/27 ~ 12/8)",
+      "school": "레슨인포 구인",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95888",
+      "source": "레슨인포",
+      "title": "서울숲 씨어터 하우스 스태프 모집 공고 (성동구)",
+      "school": "레슨인포 구인",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95887",
+      "source": "레슨인포",
+      "title": "[M발레단] 홍보마케팅 담당자 모집",
+      "school": "M발레단",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95886",
+      "source": "레슨인포",
+      "title": "[송파문화재단] 12월 5일 송파아트홀 공연 하우스 어셔 아르바이트 모집",
+      "school": "송파문화재단",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95885",
+      "source": "레슨인포",
+      "title": "연극 <늘근도둑이야기> 컴퍼니매니저 구인 공고",
+      "school": "레슨인포 구인",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95875",
+      "source": "레슨인포",
+      "title": "[컬쳐웍스] 공연 티켓 매니저 모집",
+      "school": "컬쳐웍스",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95874",
+      "source": "레슨인포",
+      "title": "뮤지컬 전용극장 샤롯데씨어터 공연장 안내원 모집 공고(~12/1 14:00)",
+      "school": "레슨인포 구인",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95873",
+      "source": "레슨인포",
+      "title": "공연 무대감독 및 사무업무 가능하신분 모집합니다.",
+      "school": "레슨인포 구인",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95872",
+      "source": "레슨인포",
+      "title": "(재)국립발레단 직원(정규직) 채용 공고",
+      "school": "레슨인포 구인",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95870",
+      "source": "레슨인포",
+      "title": "금천문화재단 2026년 제4차(재공고) 및 제5차 공개채용 공고",
+      "school": "금천문화재단",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95869",
+      "source": "레슨인포",
+      "title": "앵콜! 연극 꽃의 비밀 하우스 어셔 구인공고",
+      "school": "레슨인포 구인",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95868",
+      "source": "레슨인포",
+      "title": "뮤지컬<아가사> 하우스 안내원 구인 공고(하우스 어셔)",
+      "school": "레슨인포 구인",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95866",
+      "source": "레슨인포",
+      "title": "파마리서치문화재단 운영·홍보팀 경력직 채용",
+      "school": "파마리서치문화재단",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95864",
+      "source": "레슨인포",
+      "title": "2027 꿈의 무용단 '용인' 주강사(교육개발 참여) 모집",
+      "school": "레슨인포 구인",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95863",
+      "source": "레슨인포",
+      "title": "[11월마감] 케이옥션 신입·경력 경매스페셜리스트 양성과정 채용",
+      "school": "11월마감",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95859",
+      "source": "레슨인포",
+      "title": "남양주문화재단 기간제 직원 채용 모집 공고",
+      "school": "남양주문화재단",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95858",
+      "source": "레슨인포",
+      "title": "<로데아트센터 2026년 12월 공연 하우스어셔 및 평가회 인력 모집>",
+      "school": "로데아트센터",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95857",
+      "source": "레슨인포",
+      "title": "스토리랩 파트타이머 채용 (~12/9)",
+      "school": "레슨인포 구인",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95855",
+      "source": "레슨인포",
+      "title": "[리틀엔젤스예술단] 공연사업팀 직원 채용 (육아휴직 대체직)",
+      "school": "리틀엔젤스예술단",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
     {
       "sourceIdentity": "culture:id:95852",
       "source": "레슨인포",
@@ -27,10 +468,91 @@
       "direct": false
     },
     {
+      "sourceIdentity": "culture:id:95843",
+      "source": "레슨인포",
+      "title": "2026 뮤지컬 컴퍼니매니저 채용",
+      "school": "레슨인포 구인",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
       "sourceIdentity": "culture:id:95842",
       "source": "레슨인포",
       "title": "[국립아시아문화전당] 상호작용예술랩 전시 운영요원 모집",
       "school": "국립아시아문화전당",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95841",
+      "source": "레슨인포",
+      "title": "2027년 제1회 남양주문화재단 직원 채용",
+      "school": "남양주문화재단",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95840",
+      "source": "레슨인포",
+      "title": "할리퀸크리에이션즈㈜ 경력직 채용공고(영상 콘텐츠 기획/제작)",
+      "school": "레슨인포 구인",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95837",
+      "source": "레슨인포",
+      "title": "성남아트센터 하우스매니저(기간제근로자) 채용 공고",
+      "school": "성남아트센터",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95834",
+      "source": "레슨인포",
+      "title": "[한국종합예술학교 산학협력단] 2027-1학기 협력종합예술활동 예술강사 모집공고",
+      "school": "한국종합예술학교 산학협력단",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95833",
+      "source": "레슨인포",
+      "title": "[놀씨어터] 블루스퀘어 Audience Officer 모집",
+      "school": "놀씨어터",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95832",
+      "source": "레슨인포",
+      "title": "[피크닉 piknic] 전시 주중 / 주말 운영 스태프 모집",
+      "school": "피크닉 piknic",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95831",
+      "source": "레슨인포",
+      "title": "국립합창단 1차 채용 공고(홍보마케팅, 합창단 악보관리)",
+      "school": "레슨인포 구인",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95830",
+      "source": "레슨인포",
+      "title": "공연 [점프] 국내 단체 세일즈 마케팅 담당자 모집",
+      "school": "점프",
       "url": "",
       "reason": "lessoninfo-generic-or-missing-id",
       "direct": false
@@ -45,6 +567,69 @@
       "direct": false
     },
     {
+      "sourceIdentity": "culture:id:95827",
+      "source": "레슨인포",
+      "title": "재단법인 서울시립교향악단 부지휘자 모집",
+      "school": "레슨인포 구인",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95826",
+      "source": "레슨인포",
+      "title": "[놀씨어터] NOL씨어터 합정 동양생명홀 Audience Officer 모집",
+      "school": "놀씨어터",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95816",
+      "source": "레슨인포",
+      "title": "2026년 제7차 (재)양천문화재단 직원 채용 공고",
+      "school": "양천문화재단",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95812",
+      "source": "레슨인포",
+      "title": "퐁피두센터 한화, 어시스턴트 큐레이터 채용",
+      "school": "퐁피두센터",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95811",
+      "source": "레슨인포",
+      "title": "홍익대 대학로 아트센터 하우스 안내원 기간제 근무자 모집",
+      "school": "아트센터",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95810",
+      "source": "레슨인포",
+      "title": "홍익대 대학로 아트센터 하우스 부매니저 기간제 근무자 모집",
+      "school": "아트센터",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95808",
+      "source": "레슨인포",
+      "title": "(주)뉴프로덕션에서 제작 피디를 모집합니다.",
+      "school": "레슨인포 구인",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
       "sourceIdentity": "culture:id:95807",
       "source": "레슨인포",
       "title": "2026 수성문화재단 미술관 전문 학예인력 채용 공고",
@@ -54,10 +639,109 @@
       "direct": false
     },
     {
+      "sourceIdentity": "culture:id:95799",
+      "source": "레슨인포",
+      "title": "2026년 서초영(Young)오케스트라 강사 채용 공고 (피아노반주)",
+      "school": "레슨인포 구인",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
       "sourceIdentity": "culture:id:95798",
       "source": "레슨인포",
       "title": "2026년 제3차 (재)제물포문화재단 직원채용(기간제근로자) 공고",
       "school": "제물포문화재단",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95796",
+      "source": "레슨인포",
+      "title": "2026 서초한우리오케스트라 직업연주자 선발",
+      "school": "서초한우리오케스트라",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95795",
+      "source": "레슨인포",
+      "title": "[뮤지컬 빨래] 제작팀장 채용 공고",
+      "school": "뮤지컬 빨래",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95794",
+      "source": "레슨인포",
+      "title": "[국민대학교] 학생지원팀 계약직원 모집",
+      "school": "국민대학교",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95791",
+      "source": "레슨인포",
+      "title": "한국문화예술회관연합회 2026년 제5차 직원 채용 공고",
+      "school": "레슨인포 구인",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95785",
+      "source": "레슨인포",
+      "title": "국립예술단체연합회 2026년 제4차 직원 채용",
+      "school": "국립예술단",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95784",
+      "source": "레슨인포",
+      "title": "(재)구로문화재단 2026년 구로아트밸리 예술극장 공연장 안내원 2차 모집 공고",
+      "school": "구로문화재단",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95783",
+      "source": "레슨인포",
+      "title": "[99LAYERS] 공연 티켓 매니저 모집",
+      "school": "99LAYERS",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95782",
+      "source": "레슨인포",
+      "title": "2026년 제6회 하남문화재단 직원채용 공고 - (육아휴직대체)",
+      "school": "하남문화재단",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95781",
+      "source": "레슨인포",
+      "title": "국립중앙박물관 전문 공연장 극장 용 <티켓 및 고객만족센터 근로자> 채용 공고(~11.22.(일) 23:59까지)",
+      "school": "국립중앙박물관",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95779",
+      "source": "레슨인포",
+      "title": "2026년 2차 구리문화재단 공연장 서비스인력 모집",
+      "school": "구리문화재단",
       "url": "",
       "reason": "lessoninfo-generic-or-missing-id",
       "direct": false
@@ -81,10 +765,46 @@
       "direct": false
     },
     {
+      "sourceIdentity": "culture:id:95771",
+      "source": "레슨인포",
+      "title": "LG아트센터 공연기획팀(기획제작) 정규직 경력사원 채용",
+      "school": "LG아트센터",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95770",
+      "source": "레슨인포",
+      "title": "LG아트센터 무대기술팀(조명감독) 정규직 사원 채용공고",
+      "school": "LG아트센터",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
       "sourceIdentity": "culture:id:95769",
       "source": "레슨인포",
       "title": "포항문화재단 시설운영팀 기간제근로자(하우스매니저) 채용 공고",
       "school": "포항문화재단",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95767",
+      "source": "레슨인포",
+      "title": "국립극단 제4차 직원 채용 공고",
+      "school": "국립극단",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95766",
+      "source": "레슨인포",
+      "title": "[대림문화재단] 대림미술관 크루 모집",
+      "school": "대림문화재단",
       "url": "",
       "reason": "lessoninfo-generic-or-missing-id",
       "direct": false
@@ -99,10 +819,46 @@
       "direct": false
     },
     {
+      "sourceIdentity": "culture:id:95764",
+      "source": "레슨인포",
+      "title": "성동문화재단(소월아트홀, 성수아트홀) 공연장안내원 모집 공고",
+      "school": "성동문화재단",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95763",
+      "source": "레슨인포",
+      "title": "㈜쇼노트 컴퍼니 매니저 채용공고",
+      "school": "레슨인포 구인",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95762",
+      "source": "레슨인포",
+      "title": "유니버설발레단 공연사업2팀 단원관리 직원 채용",
+      "school": "레슨인포 구인",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
       "sourceIdentity": "culture:id:95760",
       "source": "레슨인포",
       "title": "플러스씨어터에서 뮤지컬 <풍월주> 하우스 안내원을 모집합니다.",
       "school": "레슨인포 구인",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95759",
+      "source": "레슨인포",
+      "title": "파마리서치문화재단 큐레이터(대리급) 채용",
+      "school": "파마리서치문화재단",
       "url": "",
       "reason": "lessoninfo-generic-or-missing-id",
       "direct": false
@@ -117,6 +873,33 @@
       "direct": false
     },
     {
+      "sourceIdentity": "culture:id:95757",
+      "source": "레슨인포",
+      "title": "[두산아트센터] 교육기획 매니저 채용 공고 (~26.12.2)",
+      "school": "두산아트센터",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95756",
+      "source": "레슨인포",
+      "title": "[두산아트센터] 홍보마케팅 매니저 채용 공고 (~26.11.24)",
+      "school": "두산아트센터",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95755",
+      "source": "레슨인포",
+      "title": "2027년 1분기 노원문화원 문화대학 신규 문화강좌 강사 공개모집 공고",
+      "school": "노원문화원",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
       "sourceIdentity": "culture:id:95751",
       "source": "레슨인포",
       "title": "다온갤러리에서 함께할 매니저를 구합니다",
@@ -124,800 +907,35 @@
       "url": "",
       "reason": "lessoninfo-generic-or-missing-id",
       "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95746",
-      "source": "레슨인포",
-      "title": "아르코·대학로예술극장 고객지원센터 안내원(파트타이머) 모집공고(~11.18)",
-      "school": "고객지원센터",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95744",
-      "source": "레슨인포",
-      "title": "춘천시립예술단(청소년교향악단‧청소년합창단) 비상임 지도강사 선발 전형 공고",
-      "school": "춘천시립예술단",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95743",
-      "source": "레슨인포",
-      "title": "춘천시립교향악단 상임단원 선발 전형(정정) 공고",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95730",
-      "source": "레슨인포",
-      "title": "2026년 제8차 직원(계약직) 경력.공개경쟁 채용_(센터장) 충남관광기업지원센터",
-      "school": "충남관광기업지원센터",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95725",
-      "source": "레슨인포",
-      "title": "2026년 광주광역시서구문화원 직원(사무국장) 채용 공고",
-      "school": "광주광역시서구문화원",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95723",
-      "source": "레슨인포",
-      "title": "국립극장 안내원(공연, 매표, 고객지원센터) 모집 공고(~11/16)",
-      "school": "고객지원센터",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95711",
-      "source": "레슨인포",
-      "title": "2027 꿈의 예술단(스튜디오) ‘미추홀’ 예술가 공개모집",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95710",
-      "source": "레슨인포",
-      "title": "2026년 충남문화관광재단 제7차 직원(일반직) 공개경쟁 채용 공고",
-      "school": "충남문화관광재단",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95709",
-      "source": "레슨인포",
-      "title": "2027 꿈의 극단 ‘부평’ 창작인력 모집 공고",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95698",
-      "source": "레슨인포",
-      "title": "(재)칠곡문화관광재단 임기직 직원 6급(팀장) 채용 공고",
-      "school": "칠곡문화관광재단",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95693",
-      "source": "레슨인포",
-      "title": "[스테이지엠] 대구 및 지방 투어 공연 현장(하우스) 스태프 모집",
-      "school": "스테이지엠",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95684",
-      "source": "레슨인포",
-      "title": "(재)칠곡문화관광재단 직원 6급(팀장) 채용 공고",
-      "school": "칠곡문화관광재단",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95682",
-      "source": "레슨인포",
-      "title": "(재)부산문화회관 제9차 직원(1급-문화융합사업본부장) 채용 재공고",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95673",
-      "source": "레슨인포",
-      "title": "(재)여주세종문화관광재단 임원(비상임 이사) 공개모집 공고",
-      "school": "여주세종문화관광재단",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95671",
-      "source": "레슨인포",
-      "title": "(재)부천아트센터 2026년 제3차 공연장 안내원(아르바이트생) 모집 공고(~11/11)",
-      "school": "부천아트센터",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95661",
-      "source": "레슨인포",
-      "title": "제28회 전주국제영화제 단기스태프 모집_1차",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95649",
-      "source": "레슨인포",
-      "title": "[CNCITY에너지] 헤레디움 큐레이터 채용",
-      "school": "CNCITY에너지",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95643",
-      "source": "레슨인포",
-      "title": "문화•관광 기획자를 찾습니다(지역:공주시)",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95642",
-      "source": "레슨인포",
-      "title": "(CNCITY에너지) 클래식 공연스태프 모집(재스민 페스티벌/행사/단기)",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95641",
-      "source": "레슨인포",
-      "title": "홍보 마케팅 / 티켓 매니지먼트 담당자",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95639",
-      "source": "레슨인포",
-      "title": "[스테이지엠] 공연사업 운영 사무직 경력 모집",
-      "school": "스테이지엠",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95627",
-      "source": "레슨인포",
-      "title": "롯데뮤지엄 “사랑을 담아, 미셸 들라크루아 드림” 전시 티켓 스태프/운영 스태프 모집공고",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95626",
-      "source": "레슨인포",
-      "title": "2026 제3회 경기 대학생 뮤지컬 페스티벌 무대 감독 프리랜서 모집",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95623",
-      "source": "레슨인포",
-      "title": "[NOL 씨어터 대학로] Audience Officer(공연장 안내원) 모집",
-      "school": "NOL 씨어터 대학로",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95622",
-      "source": "레슨인포",
-      "title": "[2027 아티스트 오브 당진] 객원기획자(큐레이터) 모집공고",
-      "school": "2027 아티스트 오브 당진",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95615",
-      "source": "레슨인포",
-      "title": "[2027 문화예술교육 지원사업 | 미술강사 모집 공고]",
-      "school": "2027 문화예술교육 지원사업 | 미술강사 모집 공고",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95614",
-      "source": "레슨인포",
-      "title": "[브러쉬씨어터] 컴퍼니 매니저 구인",
-      "school": "브러쉬씨어터",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95613",
-      "source": "레슨인포",
-      "title": "[놀씨어터] 코엑스아티움 하우스 부매니저 (계약직)",
-      "school": "놀씨어터",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95612",
-      "source": "레슨인포",
-      "title": "[루라이트] 공연·콘서트 무대조명 스태프 채용 (신입/경력)",
-      "school": "루라이트",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95611",
-      "source": "레슨인포",
-      "title": "국제갤러리 전시장 주말 지킴이 모집 공고",
-      "school": "국제갤러리",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95610",
-      "source": "레슨인포",
-      "title": "(재)국립발레단 신입단원(정단원) 채용 공고",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95609",
-      "source": "레슨인포",
-      "title": "2026년 파주시립예술단 단무장 채용 공고",
-      "school": "파주시립예술단",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95608",
-      "source": "레슨인포",
-      "title": "국제갤러리 전시장 평일 지킴이 모집 공고",
-      "school": "국제갤러리",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95607",
-      "source": "레슨인포",
-      "title": "문화예술기획사 인더케이브 기획자 경력직 채용 공고",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95605",
-      "source": "레슨인포",
-      "title": "PKM 갤러리 l 정영도 개인전 주말 전시관리요원 모집",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95593",
-      "source": "레슨인포",
-      "title": "티켓링크 1975 씨어터 직원 채용 공고(무대 기계 분야)",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95592",
-      "source": "레슨인포",
-      "title": "부천시립합창단 단원 모집",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95591",
-      "source": "레슨인포",
-      "title": "[오픈갤러리] 학예팀 신입 채용",
-      "school": "오픈갤러리",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95590",
-      "source": "레슨인포",
-      "title": "[오픈갤러리] 고객관리팀 신입 채용 (미술 작품 추천 및 운영)",
-      "school": "오픈갤러리",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95589",
-      "source": "레슨인포",
-      "title": "[오픈갤러리] 마케팅팀 채용",
-      "school": "오픈갤러리",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95588",
-      "source": "레슨인포",
-      "title": "송은문화재단에서 《제26회 송은미술대상전》 도슨트/지킴이를 모집합니다.",
-      "school": "송은문화재단",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95585",
-      "source": "레슨인포",
-      "title": "[아라리오 갤러리 서울] 아트샵 아르바이트 채용 공고",
-      "school": "아라리오 갤러리 서울",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95580",
-      "source": "레슨인포",
-      "title": "문아트그라운드 뮤지엄 학예사 채용 공고",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95579",
-      "source": "레슨인포",
-      "title": "2027년 천안어린이꿈누리터 문화예술교육 제안사 모집 공고",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95578",
-      "source": "레슨인포",
-      "title": "(사)캔 파운데이션 큐레이터 채용 공고",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95575",
-      "source": "레슨인포",
-      "title": "2026 영산아트홀 무대스탭 모집 안내",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95574",
-      "source": "레슨인포",
-      "title": "[디큐브 링크아트센터] 하우스 안내원 모집 공고",
-      "school": "디큐브 링크아트센터",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95573",
-      "source": "레슨인포",
-      "title": "한국문화예술위원회 예술가의집 후원 사업 운영(파트타이머) 채용 공고(1명)",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95572",
-      "source": "레슨인포",
-      "title": "2026년 제6차 주식회사 컬처브릿지 서울 남산국악당 및 돈화문국악당 직원 채용",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95570",
-      "source": "레슨인포",
-      "title": "놀씨어터 티켓 파트타이머 채용 공고",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95569",
-      "source": "레슨인포",
-      "title": "경기도극단 예술감독 공개초빙(채용) 공고",
-      "school": "경기도극단",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95568",
-      "source": "레슨인포",
-      "title": "2027년도 제15회 무주산골영화제 사무국 스태프 2차 채용공고",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95567",
-      "source": "레슨인포",
-      "title": "(재)국립심포니오케스트라 2026년 제4차 기간제 근로자 채용 공고",
-      "school": "국립심포니오케스트라",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95566",
-      "source": "레슨인포",
-      "title": "아티스트 그룹 다나다너다 콘텐츠 PD 모집｜기획·촬영·편집",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95565",
-      "source": "레슨인포",
-      "title": "다나다너다 CEO 모집｜사업개발·경영 총괄",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95564",
-      "source": "레슨인포",
-      "title": "[서울 전지역] (주)종이나라에서 종이접기 선생님을 모십니다.",
-      "school": "서울 전지역",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95557",
-      "source": "레슨인포",
-      "title": "공연 [점프] 국내 단체 세일즈 마케팅 담당자 모집",
-      "school": "점프",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95556",
-      "source": "레슨인포",
-      "title": "공연 [점프] 해외 인바운드 세일즈 담당자 모집",
-      "school": "점프",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95555",
-      "source": "레슨인포",
-      "title": "[놀씨어터] Venue사업2팀 PD (정규직)",
-      "school": "놀씨어터",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95553",
-      "source": "레슨인포",
-      "title": "롯데콘서트홀 티켓어텐던트(매표 안내원) 파트타임 AR 모집 공고",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95552",
-      "source": "레슨인포",
-      "title": "[송파문화재단] 11월 24일 롯데콘서트홀 공연 티켓 운영 아르바이트 모집",
-      "school": "송파문화재단",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95551",
-      "source": "레슨인포",
-      "title": "오케스트라 무대스텝 - 제 3회 정기연주회",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95550",
-      "source": "레슨인포",
-      "title": "[오차드뮤지컬컴퍼니] 기획PD / 컴퍼니매니저 / 홍보매니저 구인 공고",
-      "school": "오차드뮤지컬컴퍼니",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95548",
-      "source": "레슨인포",
-      "title": "[쇼온컴퍼니] 공연 언론 홍보 담당 직원 채용 공고",
-      "school": "쇼온컴퍼니",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95547",
-      "source": "레슨인포",
-      "title": "(재)세종문화회관 계약직 직원(비서, 시설전문직(전기), 총괄 티켓매니저 등) 공개채용 공고",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95545",
-      "source": "레슨인포",
-      "title": "2026년 안산문화재단 기간제근로자 모집 공고(대표이사 비서)",
-      "school": "안산문화재단",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95544",
-      "source": "레슨인포",
-      "title": "[프란츠클래식] 음악공간 리셉션·운영 담당자 모집(신입·경력)",
-      "school": "프란츠클래식",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95543",
-      "source": "레슨인포",
-      "title": "[스테이지엠] 서울·수도권 투어 공연 현장(하우스) 스태프 모집",
-      "school": "스테이지엠",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95542",
-      "source": "레슨인포",
-      "title": "공연제작사 (주)더블케이엔터테인먼트 공연 제작팀 채용 공고",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95541",
-      "source": "레슨인포",
-      "title": "롯데콘서트홀 하우스어텐던트(공연장 안내원) 모집 공고",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95539",
-      "source": "레슨인포",
-      "title": "[프란츠클래식] 공연·음악공간 홍보 운영 담당자 모집(신입·경력)",
-      "school": "프란츠클래식",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95538",
-      "source": "레슨인포",
-      "title": "[스테이지엠] 공연사업 운영 사무직 신입 모집",
-      "school": "스테이지엠",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95537",
-      "source": "레슨인포",
-      "title": "[광림아트센터] BBCH홀 / 장천홀 공연장안내원 모집공고",
-      "school": "광림아트센터",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95536",
-      "source": "레슨인포",
-      "title": "아티스트 IP 홍보 팀장",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95532",
-      "source": "레슨인포",
-      "title": "롯데뮤지엄 “사랑을 담아, 미셸 들라크루아 드림” 전시 도슨트 모집공고",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95530",
-      "source": "레슨인포",
-      "title": "부산광역시 임기제공무원 임용시험 공고(클래식부산 부산오페라하우스 공연기획팀장/무대기술팀장)",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95529",
-      "source": "레슨인포",
-      "title": "2026 음악저널 편집기자(인턴) 채용 공고",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95526",
-      "source": "레슨인포",
-      "title": "뮤지컬 <얼음나무 숲> 현장 운영 인력 모집합니다. (하우스 스탭)",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95525",
-      "source": "레슨인포",
-      "title": "가나아트 한남 경영기획팀 직원 채용",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95524",
-      "source": "레슨인포",
-      "title": "국내 최대 (직장인/일반인/아마추어) 극단 프로하비의 성장을 함께 할 (마케팅 전문가)를 모집합니다.",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95523",
-      "source": "레슨인포",
-      "title": "[국립아시아문화전당] 2026 ACC 크리에이터스 레지던시 전시 운영요원 모집",
-      "school": "국립아시아문화전당",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95522",
-      "source": "레슨인포",
-      "title": "2026년 문화예술연수단원 지원사업 운영 단기 파트타이머 모집(2명)",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95520",
-      "source": "레슨인포",
-      "title": "플랫폼엘 아트센터 경영관리·회계 담당자 채용 공고",
-      "school": "아트센터",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95519",
-      "source": "레슨인포",
-      "title": "플랫폼엘 아트센터 인하우스 디자이너 채용 공고",
-      "school": "아트센터",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95515",
-      "source": "레슨인포",
-      "title": "국립현대무용단 사무국장 채용 공고",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95514",
-      "source": "레슨인포",
-      "title": "(재)포천문화관광재단 2026년 제6회 직원 공개채용 재공고",
-      "school": "포천문화관광재단",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95511",
-      "source": "레슨인포",
-      "title": "제주 에코랜드 테마파크 인력난 극복 프로젝트 마감임박",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
     }
   ],
   "cultureFoundationExamples": [
+    {
+      "sourceIdentity": "artmore:95988",
+      "source": "아트모아",
+      "title": "진행중 2026년 제5회 (재)광명문화재단 직원 공개채용(정규직 및 기간제근로자)",
+      "school": "광명문화재단",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95988",
+      "reason": "artmore-rec-idx",
+      "direct": true
+    },
+    {
+      "sourceIdentity": "artmore:95986",
+      "source": "아트모아",
+      "title": "진행중 2026년 제5차 파주문화재단 직원채용 공고",
+      "school": "파주문화재단",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95986",
+      "reason": "artmore-rec-idx",
+      "direct": true
+    },
     {
       "sourceIdentity": "culture:id:95955",
       "source": "레슨인포",
       "title": "2027년 (재)광진문화재단(나루아트센터, 광진어린이공연장) 공연장 안내원 모집 공고",
       "school": "광진문화재단",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95955",
-      "reason": "cold-browser-verified-url",
-      "direct": true
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
     },
     {
       "sourceIdentity": "artmore:95955",
@@ -933,9 +951,9 @@
       "source": "레슨인포",
       "title": "노원문화재단 2026년 제10차 공개채용 공고",
       "school": "노원문화재단",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95934",
-      "reason": "cold-browser-verified-url",
-      "direct": true
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
     },
     {
       "sourceIdentity": "artmore:95934",
@@ -969,27 +987,27 @@
       "source": "레슨인포",
       "title": "[송파문화재단] 12월 5일 송파아트홀 공연 하우스 어셔 아르바이트 모집",
       "school": "송파문화재단",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95886",
-      "reason": "cold-browser-verified-url",
-      "direct": true
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
     },
     {
       "sourceIdentity": "culture:id:95870",
       "source": "레슨인포",
       "title": "금천문화재단 2026년 제4차(재공고) 및 제5차 공개채용 공고",
       "school": "금천문화재단",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95870",
-      "reason": "cold-browser-verified-url",
-      "direct": true
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
     },
     {
       "sourceIdentity": "culture:id:95866",
       "source": "레슨인포",
       "title": "파마리서치문화재단 운영·홍보팀 경력직 채용",
       "school": "파마리서치문화재단",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95866",
-      "reason": "cold-browser-verified-url",
-      "direct": true
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
     },
     {
       "sourceIdentity": "artmore:95866",
@@ -1005,18 +1023,18 @@
       "source": "레슨인포",
       "title": "남양주문화재단 기간제 직원 채용 모집 공고",
       "school": "남양주문화재단",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95859",
-      "reason": "cold-browser-verified-url",
-      "direct": true
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
     },
     {
       "sourceIdentity": "culture:id:95841",
       "source": "레슨인포",
       "title": "2027년 제1회 남양주문화재단 직원 채용",
       "school": "남양주문화재단",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95841",
-      "reason": "cold-browser-verified-url",
-      "direct": true
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
     },
     {
       "sourceIdentity": "culture:id:95829",
@@ -1041,9 +1059,9 @@
       "source": "레슨인포",
       "title": "2026년 제7차 (재)양천문화재단 직원 채용 공고",
       "school": "양천문화재단",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95816",
-      "reason": "cold-browser-verified-url",
-      "direct": true
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
     },
     {
       "sourceIdentity": "culture:id:95807",
@@ -1077,27 +1095,27 @@
       "source": "레슨인포",
       "title": "(재)구로문화재단 2026년 구로아트밸리 예술극장 공연장 안내원 2차 모집 공고",
       "school": "구로문화재단",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95784",
-      "reason": "cold-browser-verified-url",
-      "direct": true
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
     },
     {
       "sourceIdentity": "culture:id:95782",
       "source": "레슨인포",
       "title": "2026년 제6회 하남문화재단 직원채용 공고 - (육아휴직대체)",
       "school": "하남문화재단",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95782",
-      "reason": "cold-browser-verified-url",
-      "direct": true
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
     },
     {
       "sourceIdentity": "culture:id:95779",
       "source": "레슨인포",
       "title": "2026년 2차 구리문화재단 공연장 서비스인력 모집",
       "school": "구리문화재단",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95779",
-      "reason": "cold-browser-verified-url",
-      "direct": true
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
     },
     {
       "sourceIdentity": "culture:id:95769",
@@ -1113,27 +1131,27 @@
       "source": "레슨인포",
       "title": "[대림문화재단] 대림미술관 크루 모집",
       "school": "대림문화재단",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95766",
-      "reason": "cold-browser-verified-url",
-      "direct": true
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
     },
     {
       "sourceIdentity": "culture:id:95764",
       "source": "레슨인포",
       "title": "성동문화재단(소월아트홀, 성수아트홀) 공연장안내원 모집 공고",
       "school": "성동문화재단",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95764",
-      "reason": "cold-browser-verified-url",
-      "direct": true
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
     },
     {
       "sourceIdentity": "culture:id:95759",
       "source": "레슨인포",
       "title": "파마리서치문화재단 큐레이터(대리급) 채용",
       "school": "파마리서치문화재단",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95759",
-      "reason": "cold-browser-verified-url",
-      "direct": true
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
     },
     {
       "sourceIdentity": "artmore:95759",
@@ -1158,45 +1176,45 @@
       "source": "레슨인포",
       "title": "2026년 서울문화재단 제3차 직원 공개채용",
       "school": "서울문화재단",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95735",
-      "reason": "cold-browser-verified-url",
-      "direct": true
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
     },
     {
       "sourceIdentity": "culture:id:95733",
       "source": "레슨인포",
       "title": "2026년 제4차 용산문화재단 직원 공개경쟁채용",
       "school": "용산문화재단",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95733",
-      "reason": "cold-browser-verified-url",
-      "direct": true
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
     },
     {
       "sourceIdentity": "culture:id:95731",
       "source": "레슨인포",
       "title": "[관악문화재단] 2027년 싱글벙글교육센터 평생학습 교육프로그램 강사 공개 모집",
       "school": "관악문화재단",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95731",
-      "reason": "cold-browser-verified-url",
-      "direct": true
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
     },
     {
       "sourceIdentity": "culture:id:95727",
       "source": "레슨인포",
       "title": "2026-09차 서초문화재단 직원 채용 공고",
       "school": "서초문화재단",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95727",
-      "reason": "cold-browser-verified-url",
-      "direct": true
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
     },
     {
       "sourceIdentity": "culture:id:95707",
       "source": "레슨인포",
       "title": "[대림문화재단] 디뮤지엄 크루 모집(전시/인포/뮤지엄샵)",
       "school": "대림문화재단",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95707",
-      "reason": "cold-browser-verified-url",
-      "direct": true
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
     },
     {
       "sourceIdentity": "artmore:95707",
@@ -1212,18 +1230,18 @@
       "source": "레슨인포",
       "title": "2026년 고양문화재단 무대기술인턴십(무대기계) 채용공고",
       "school": "고양문화재단",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95669",
-      "reason": "cold-browser-verified-url",
-      "direct": true
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
     },
     {
       "sourceIdentity": "culture:id:95660",
       "source": "레슨인포",
       "title": "[라인문화재단] 큐레이터 경력직 채용",
       "school": "라인문화재단",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95660",
-      "reason": "cold-browser-verified-url",
-      "direct": true
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
     },
     {
       "sourceIdentity": "artmore:95669",
@@ -1239,18 +1257,18 @@
       "source": "레슨인포",
       "title": "2026 고양문화재단 어울림문화학교 단시간 근로자 채용 공고",
       "school": "고양문화재단",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95647",
-      "reason": "cold-browser-verified-url",
-      "direct": true
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
     },
     {
       "sourceIdentity": "culture:id:95644",
       "source": "레슨인포",
       "title": "(재)서초문화재단 임원(비상임 이사) 공개모집 공고",
       "school": "서초문화재단",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95644",
-      "reason": "cold-browser-verified-url",
-      "direct": true
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
     },
     {
       "sourceIdentity": "culture:id:95588",
