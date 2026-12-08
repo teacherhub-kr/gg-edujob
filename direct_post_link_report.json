@@ -1,13 +1,40 @@
 {
   "policy": "search-result-card-exact-detail-or-nonclickable-v2",
-  "totalRows": 8816,
-  "nonDirectBeforeRepair": 123,
+  "totalRows": 8820,
+  "nonDirectBeforeRepair": 114,
   "recoveredRows": 0,
-  "nonDirectAfterRepair": 123,
+  "nonDirectAfterRepair": 114,
   "cultureFoundationRows": 53,
-  "cultureFoundationNonDirectRows": 12,
+  "cultureFoundationNonDirectRows": 10,
   "recoveredExamples": [],
   "nonDirectExamples": [
+    {
+      "sourceIdentity": "culture:id:95984",
+      "source": "레슨인포",
+      "title": "2026년 제2회 연수문화원 직원 채용 공고 (초단기 근로자)",
+      "school": "연수문화원",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95854",
+      "source": "레슨인포",
+      "title": "(재)논산문화관광재단 대표이사 공개모집 공고",
+      "school": "논산문화관광재단",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95853",
+      "source": "레슨인포",
+      "title": "2027년 제1차 (재)논산문화관광재단 직원(기간제) 공개채용",
+      "school": "논산문화관광재단",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
     {
       "sourceIdentity": "culture:id:95852",
       "source": "레슨인포",
@@ -880,36 +907,27 @@
       "url": "",
       "reason": "lessoninfo-generic-or-missing-id",
       "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95515",
-      "source": "레슨인포",
-      "title": "국립현대무용단 사무국장 채용 공고",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95514",
-      "source": "레슨인포",
-      "title": "(재)포천문화관광재단 2026년 제6회 직원 공개채용 재공고",
-      "school": "포천문화관광재단",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95511",
-      "source": "레슨인포",
-      "title": "제주 에코랜드 테마파크 인력난 극복 프로젝트 마감임박",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
     }
   ],
   "cultureFoundationExamples": [
+    {
+      "sourceIdentity": "culture:id:95988",
+      "source": "레슨인포",
+      "title": "2026년 제5회 (재)광명문화재단 직원 공개채용(정규직 및 기간제근로자)",
+      "school": "광명문화재단",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95988",
+      "reason": "cold-browser-verified-url",
+      "direct": true
+    },
+    {
+      "sourceIdentity": "culture:id:95986",
+      "source": "레슨인포",
+      "title": "2026년 제5차 파주문화재단 직원채용 공고",
+      "school": "파주문화재단",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95986",
+      "reason": "cold-browser-verified-url",
+      "direct": true
+    },
     {
       "sourceIdentity": "artmore:95988",
       "source": "아트모아",
@@ -1311,24 +1329,6 @@
       "source": "레슨인포",
       "title": "2026년 제3차 (재)생거진천 문화재단 직원채용",
       "school": "문화재단",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95480",
-      "source": "레슨인포",
-      "title": "2026년 제8회 인천서해구문화재단 직원 채용 공고(무대음향)",
-      "school": "인천서해구문화재단",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95479",
-      "source": "레슨인포",
-      "title": "2026-08차 서초문화재단 직원 채용 공고",
-      "school": "서초문화재단",
       "url": "",
       "reason": "lessoninfo-generic-or-missing-id",
       "direct": false
