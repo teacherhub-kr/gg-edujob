@@ -40,7 +40,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 7,
+        "viewCnt": 8,
         "scrapCnt": 0
       },
       "fields": [
@@ -124,7 +124,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 77,
+        "viewCnt": 89,
         "scrapCnt": 5
       },
       "fields": [
@@ -512,7 +512,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 5,
+        "viewCnt": 6,
         "scrapCnt": 0
       },
       "fields": [
@@ -549,6 +549,101 @@
       "preferred": null,
       "workDetailAddress": null,
       "workSchedules": [],
+      "scrapId": null,
+      "isScrap": false,
+      "hasCurriculum": null,
+      "isAd": false
+    }
+  },
+  {
+    "sourceIdentity": "gonggonggangsa:25652",
+    "source": "공공강사",
+    "sourceType": "민간 구인",
+    "sourceSurface": "public-instructor",
+    "sourceSurfaceLabel": "공공강사",
+    "province": "경기",
+    "provinces": [
+      "경기"
+    ],
+    "region": "용인시",
+    "regions": [
+      "용인시"
+    ],
+    "location": "경기 용인시",
+    "school": "용인시동백평생학습관",
+    "title": "용인시 동백평생학습관 강사모집",
+    "subject": "전분야 모집",
+    "type": "시간강사/강사",
+    "applyStart": "2026-12-07",
+    "applyEnd": "2026-12-10",
+    "registered": "2026-12-07",
+    "url": "https://00gangsa.com/recruitments/25652",
+    "boardUrl": "https://00gangsa.com/recruitments",
+    "openUrl": "https://00gangsa.com/recruitments/25652",
+    "openMethod": "GET",
+    "stableSourceId": "25652",
+    "sourceState": "RECRUITING",
+    "raw": {
+      "id": 25652,
+      "type": "PROVIDER_SUBMIT",
+      "state": "RECRUITING",
+      "title": "용인시 동백평생학습관 강사모집",
+      "description": null,
+      "institution": {
+        "id": 131,
+        "name": "용인시동백평생학습관",
+        "email": "lhk@yasu.ac.kr",
+        "phoneNumber": "01042330128"
+      },
+      "counts": {
+        "viewCnt": 13,
+        "scrapCnt": 1
+      },
+      "fields": [
+        {
+          "id": 20,
+          "name": "전분야 모집"
+        }
+      ],
+      "regions": [
+        {
+          "province": {
+            "id": 2,
+            "isAll": false,
+            "name": "경기"
+          },
+          "city": {
+            "id": 50,
+            "isAll": false,
+            "name": "용인시"
+          }
+        }
+      ],
+      "recruitmentAt": "2026-12-07 15:01:43",
+      "deadlineAt": "2026-12-10 23:59:59",
+      "deadlineDay": 2,
+      "recruitCount": 23,
+      "applicationGender": "A",
+      "applicationMinAge": 0,
+      "applicationMaxAge": 0,
+      "applicationEducation": "ANY",
+      "managerName": "이현경",
+      "managerPhoneNumber": null,
+      "managerEmail": null,
+      "preferred": null,
+      "workDetailAddress": "경기 용인시 기흥구 동백중앙로 222, 동백미르휴먼센터 3층",
+      "workSchedules": [
+        {
+          "id": 471,
+          "startDate": "2027-02-15",
+          "endDate": "2027-05-17",
+          "day": "ANY",
+          "startTime": "00:00:00",
+          "endTime": "00:00:00",
+          "paymentType": "ANY",
+          "paymentAmount": 0
+        }
+      ],
       "scrapId": null,
       "isScrap": false,
       "hasCurriculum": null,
@@ -596,7 +691,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 33,
+        "viewCnt": 35,
         "scrapCnt": 1
       },
       "fields": [
@@ -696,7 +791,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 12,
+        "viewCnt": 15,
         "scrapCnt": 0
       },
       "fields": [
@@ -788,7 +883,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 8,
+        "viewCnt": 9,
         "scrapCnt": 0
       },
       "fields": [
@@ -872,7 +967,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 120,
+        "viewCnt": 132,
         "scrapCnt": 8
       },
       "fields": [
@@ -1108,7 +1203,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 22,
+        "viewCnt": 23,
         "scrapCnt": 0
       },
       "fields": [
@@ -1192,7 +1287,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 33,
+        "viewCnt": 39,
         "scrapCnt": 0
       },
       "fields": [
@@ -1276,7 +1371,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 26,
+        "viewCnt": 28,
         "scrapCnt": 0
       },
       "fields": [
@@ -1364,7 +1459,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 29,
+        "viewCnt": 32,
         "scrapCnt": 0
       },
       "fields": [
@@ -1456,7 +1551,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 17,
+        "viewCnt": 18,
         "scrapCnt": 0
       },
       "fields": [
@@ -1540,8 +1635,8 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 43,
-        "scrapCnt": 0
+        "viewCnt": 50,
+        "scrapCnt": 1
       },
       "fields": [
         {
@@ -1597,7 +1692,7 @@
       "preferred": null,
       "workDetailAddress": null,
       "workSchedules": [],
-      "scrapId": null,
+      "scrapId": 12249,
       "isScrap": false,
       "hasCurriculum": null,
       "isAd": false
@@ -1644,8 +1739,8 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 60,
-        "scrapCnt": 3
+        "viewCnt": 67,
+        "scrapCnt": 4
       },
       "fields": [
         {
@@ -1772,7 +1867,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 20,
+        "viewCnt": 21,
         "scrapCnt": 0
       },
       "fields": [
@@ -1860,7 +1955,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 26,
+        "viewCnt": 27,
         "scrapCnt": 0
       },
       "fields": [
@@ -1948,7 +2043,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 38,
+        "viewCnt": 42,
         "scrapCnt": 1
       },
       "fields": [
@@ -2048,7 +2143,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 19,
+        "viewCnt": 20,
         "scrapCnt": 0
       },
       "fields": [
@@ -2132,7 +2227,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 17,
+        "viewCnt": 18,
         "scrapCnt": 0
       },
       "fields": [
@@ -2216,7 +2311,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 17,
+        "viewCnt": 18,
         "scrapCnt": 0
       },
       "fields": [
@@ -2304,7 +2399,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 22,
+        "viewCnt": 24,
         "scrapCnt": 0
       },
       "fields": [
@@ -2400,8 +2495,8 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 61,
-        "scrapCnt": 1
+        "viewCnt": 67,
+        "scrapCnt": 2
       },
       "fields": [
         {
@@ -2504,7 +2599,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 77,
+        "viewCnt": 87,
         "scrapCnt": 3
       },
       "fields": [
@@ -2604,8 +2699,8 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 38,
-        "scrapCnt": 1
+        "viewCnt": 51,
+        "scrapCnt": 2
       },
       "fields": [
         {
@@ -2724,7 +2819,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 19,
+        "viewCnt": 20,
         "scrapCnt": 0
       },
       "fields": [
@@ -2808,8 +2903,8 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 162,
-        "scrapCnt": 2
+        "viewCnt": 168,
+        "scrapCnt": 3
       },
       "fields": [
         {
@@ -2924,7 +3019,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 41,
+        "viewCnt": 42,
         "scrapCnt": 0
       },
       "fields": [
@@ -3028,7 +3123,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 53,
+        "viewCnt": 55,
         "scrapCnt": 1
       },
       "fields": [
@@ -3116,8 +3211,8 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 58,
-        "scrapCnt": 2
+        "viewCnt": 64,
+        "scrapCnt": 3
       },
       "fields": [
         {
@@ -3165,7 +3260,7 @@
       "preferred": null,
       "workDetailAddress": null,
       "workSchedules": [],
-      "scrapId": null,
+      "scrapId": 12248,
       "isScrap": false,
       "hasCurriculum": null,
       "isAd": false
@@ -3212,7 +3307,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 21,
+        "viewCnt": 23,
         "scrapCnt": 0
       },
       "fields": [
@@ -3296,7 +3391,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 17,
+        "viewCnt": 19,
         "scrapCnt": 0
       },
       "fields": [
@@ -3380,7 +3475,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 22,
+        "viewCnt": 23,
         "scrapCnt": 0
       },
       "fields": [
@@ -3476,7 +3571,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 21,
+        "viewCnt": 23,
         "scrapCnt": 1
       },
       "fields": [
@@ -3560,8 +3655,8 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 38,
-        "scrapCnt": 0
+        "viewCnt": 43,
+        "scrapCnt": 1
       },
       "fields": [
         {
@@ -3597,7 +3692,7 @@
       "preferred": null,
       "workDetailAddress": null,
       "workSchedules": [],
-      "scrapId": null,
+      "scrapId": 12238,
       "isScrap": false,
       "hasCurriculum": null,
       "isAd": false
@@ -3644,7 +3739,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 20,
+        "viewCnt": 23,
         "scrapCnt": 0
       },
       "fields": [
@@ -3728,7 +3823,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 22,
+        "viewCnt": 23,
         "scrapCnt": 0
       },
       "fields": [
@@ -3824,7 +3919,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 19,
+        "viewCnt": 20,
         "scrapCnt": 0
       },
       "fields": [
@@ -3908,7 +4003,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 17,
+        "viewCnt": 18,
         "scrapCnt": 0
       },
       "fields": [
@@ -3992,7 +4087,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 19,
+        "viewCnt": 20,
         "scrapCnt": 0
       },
       "fields": [
@@ -4076,7 +4171,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 18,
+        "viewCnt": 19,
         "scrapCnt": 0
       },
       "fields": [
@@ -4160,7 +4255,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 86,
+        "viewCnt": 87,
         "scrapCnt": 1
       },
       "fields": [
@@ -4264,7 +4359,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 41,
+        "viewCnt": 42,
         "scrapCnt": 0
       },
       "fields": [
@@ -4348,7 +4443,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 43,
+        "viewCnt": 44,
         "scrapCnt": 0
       },
       "fields": [
@@ -4464,7 +4559,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 23,
+        "viewCnt": 24,
         "scrapCnt": 0
       },
       "fields": [
@@ -4568,7 +4663,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 24,
+        "viewCnt": 26,
         "scrapCnt": 0
       },
       "fields": [
@@ -4652,7 +4747,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 24,
+        "viewCnt": 25,
         "scrapCnt": 0
       },
       "fields": [
@@ -4736,7 +4831,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 45,
+        "viewCnt": 46,
         "scrapCnt": 1
       },
       "fields": [
@@ -4848,7 +4943,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 87,
+        "viewCnt": 88,
         "scrapCnt": 1
       },
       "fields": [
@@ -4968,7 +5063,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 26,
+        "viewCnt": 28,
         "scrapCnt": 0
       },
       "fields": [
@@ -5068,7 +5163,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 44,
+        "viewCnt": 46,
         "scrapCnt": 0
       },
       "fields": [
@@ -5152,8 +5247,8 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 131,
-        "scrapCnt": 2
+        "viewCnt": 136,
+        "scrapCnt": 3
       },
       "fields": [
         {
@@ -5280,8 +5375,8 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 60,
-        "scrapCnt": 1
+        "viewCnt": 62,
+        "scrapCnt": 2
       },
       "fields": [
         {
@@ -5317,7 +5412,7 @@
       "preferred": null,
       "workDetailAddress": null,
       "workSchedules": [],
-      "scrapId": null,
+      "scrapId": 12242,
       "isScrap": false,
       "hasCurriculum": null,
       "isAd": false
@@ -5364,7 +5459,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 23,
+        "viewCnt": 24,
         "scrapCnt": 0
       },
       "fields": [
@@ -5448,7 +5543,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 28,
+        "viewCnt": 30,
         "scrapCnt": 0
       },
       "fields": [
@@ -5532,7 +5627,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 51,
+        "viewCnt": 52,
         "scrapCnt": 2
       },
       "fields": [
@@ -5620,7 +5715,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 107,
+        "viewCnt": 117,
         "scrapCnt": 2
       },
       "fields": [
@@ -5712,7 +5807,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 23,
+        "viewCnt": 24,
         "scrapCnt": 0
       },
       "fields": [
@@ -5800,8 +5895,8 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 29,
-        "scrapCnt": 0
+        "viewCnt": 30,
+        "scrapCnt": 1
       },
       "fields": [
         {
@@ -5837,7 +5932,7 @@
       "preferred": null,
       "workDetailAddress": null,
       "workSchedules": [],
-      "scrapId": null,
+      "scrapId": 12245,
       "isScrap": false,
       "hasCurriculum": null,
       "isAd": false
@@ -5884,7 +5979,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 22,
+        "viewCnt": 23,
         "scrapCnt": 0
       },
       "fields": [
@@ -5968,7 +6063,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 23,
+        "viewCnt": 24,
         "scrapCnt": 0
       },
       "fields": [
@@ -6056,8 +6151,8 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 42,
-        "scrapCnt": 1
+        "viewCnt": 46,
+        "scrapCnt": 2
       },
       "fields": [
         {
@@ -6097,7 +6192,7 @@
       "preferred": null,
       "workDetailAddress": null,
       "workSchedules": [],
-      "scrapId": null,
+      "scrapId": 12254,
       "isScrap": false,
       "hasCurriculum": null,
       "isAd": false
@@ -6144,7 +6239,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 32,
+        "viewCnt": 33,
         "scrapCnt": 0
       },
       "fields": [
@@ -6228,7 +6323,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 35,
+        "viewCnt": 37,
         "scrapCnt": 0
       },
       "fields": [
@@ -6320,7 +6415,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 23,
+        "viewCnt": 24,
         "scrapCnt": 0
       },
       "fields": [
@@ -6416,7 +6511,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 23,
+        "viewCnt": 24,
         "scrapCnt": 0
       },
       "fields": [
@@ -6504,7 +6599,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 22,
+        "viewCnt": 23,
         "scrapCnt": 0
       },
       "fields": [
@@ -6600,7 +6695,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 69,
+        "viewCnt": 79,
         "scrapCnt": 1
       },
       "fields": [
@@ -6696,7 +6791,7 @@
         "phoneNumber": "01055922444"
       },
       "counts": {
-        "viewCnt": 20,
+        "viewCnt": 21,
         "scrapCnt": 0
       },
       "fields": [
@@ -6791,7 +6886,7 @@
         "phoneNumber": "01024082749"
       },
       "counts": {
-        "viewCnt": 25,
+        "viewCnt": 26,
         "scrapCnt": 0
       },
       "fields": [
@@ -6930,7 +7025,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 257,
+        "viewCnt": 263,
         "scrapCnt": 8
       },
       "fields": [
@@ -7146,7 +7241,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 47,
+        "viewCnt": 48,
         "scrapCnt": 0
       },
       "fields": [
@@ -7230,7 +7325,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 96,
+        "viewCnt": 108,
         "scrapCnt": 5
       },
       "fields": [
@@ -7394,8 +7489,8 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 112,
-        "scrapCnt": 6
+        "viewCnt": 119,
+        "scrapCnt": 7
       },
       "fields": [
         {
@@ -7518,7 +7613,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 45,
+        "viewCnt": 46,
         "scrapCnt": 0
       },
       "fields": [
@@ -7620,7 +7715,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 30,
+        "viewCnt": 31,
         "scrapCnt": 1
       },
       "fields": [
@@ -7728,7 +7823,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 32,
+        "viewCnt": 33,
         "scrapCnt": 0
       },
       "fields": [
@@ -7824,7 +7919,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 40,
+        "viewCnt": 42,
         "scrapCnt": 1
       },
       "fields": [
@@ -7920,8 +8015,8 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 37,
-        "scrapCnt": 0
+        "viewCnt": 40,
+        "scrapCnt": 1
       },
       "fields": [
         {
@@ -7981,7 +8076,7 @@
       "preferred": null,
       "workDetailAddress": null,
       "workSchedules": [],
-      "scrapId": null,
+      "scrapId": 12244,
       "isScrap": false,
       "hasCurriculum": null,
       "isAd": false
@@ -8029,7 +8124,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 40,
+        "viewCnt": 42,
         "scrapCnt": 0
       },
       "fields": [
@@ -8125,7 +8220,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 25,
+        "viewCnt": 26,
         "scrapCnt": 0
       },
       "fields": [
@@ -8221,7 +8316,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 52,
+        "viewCnt": 60,
         "scrapCnt": 3
       },
       "fields": [
@@ -8305,7 +8400,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 40,
+        "viewCnt": 42,
         "scrapCnt": 1
       },
       "fields": [
@@ -8389,7 +8484,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 22,
+        "viewCnt": 23,
         "scrapCnt": 0
       },
       "fields": [
@@ -8473,7 +8568,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 53,
+        "viewCnt": 54,
         "scrapCnt": 1
       },
       "fields": [
@@ -8573,7 +8668,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 22,
+        "viewCnt": 23,
         "scrapCnt": 0
       },
       "fields": [
@@ -8657,7 +8752,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 30,
+        "viewCnt": 31,
         "scrapCnt": 0
       },
       "fields": [
@@ -8745,7 +8840,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 23,
+        "viewCnt": 24,
         "scrapCnt": 0
       },
       "fields": [
@@ -8829,7 +8924,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 35,
+        "viewCnt": 36,
         "scrapCnt": 1
       },
       "fields": [
@@ -8917,7 +9012,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 38,
+        "viewCnt": 39,
         "scrapCnt": 2
       },
       "fields": [
@@ -9001,7 +9096,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 38,
+        "viewCnt": 39,
         "scrapCnt": 0
       },
       "fields": [
@@ -9105,8 +9200,8 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 75,
-        "scrapCnt": 1
+        "viewCnt": 78,
+        "scrapCnt": 2
       },
       "fields": [
         {
@@ -9205,7 +9300,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 41,
+        "viewCnt": 42,
         "scrapCnt": 1
       },
       "fields": [
@@ -9305,7 +9400,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 22,
+        "viewCnt": 23,
         "scrapCnt": 0
       },
       "fields": [
@@ -9389,7 +9484,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 67,
+        "viewCnt": 68,
         "scrapCnt": 0
       },
       "fields": [
@@ -9473,7 +9568,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 56,
+        "viewCnt": 58,
         "scrapCnt": 0
       },
       "fields": [
@@ -9557,7 +9652,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 45,
+        "viewCnt": 51,
         "scrapCnt": 0
       },
       "fields": [
@@ -9689,7 +9784,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 38,
+        "viewCnt": 39,
         "scrapCnt": 2
       },
       "fields": [
@@ -9793,7 +9888,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 74,
+        "viewCnt": 77,
         "scrapCnt": 1
       },
       "fields": [
@@ -9985,7 +10080,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 47,
+        "viewCnt": 61,
         "scrapCnt": 0
       },
       "fields": [
@@ -10073,8 +10168,8 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 62,
-        "scrapCnt": 1
+        "viewCnt": 66,
+        "scrapCnt": 2
       },
       "fields": [
         {
@@ -10193,7 +10288,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 24,
+        "viewCnt": 25,
         "scrapCnt": 0
       },
       "fields": [
@@ -10277,7 +10372,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 101,
+        "viewCnt": 105,
         "scrapCnt": 1
       },
       "fields": [
@@ -10377,7 +10472,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 24,
+        "viewCnt": 25,
         "scrapCnt": 0
       },
       "fields": [
@@ -10461,7 +10556,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 22,
+        "viewCnt": 23,
         "scrapCnt": 0
       },
       "fields": [
@@ -10545,7 +10640,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 29,
+        "viewCnt": 30,
         "scrapCnt": 0
       },
       "fields": [
@@ -10633,7 +10728,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 28,
+        "viewCnt": 29,
         "scrapCnt": 0
       },
       "fields": [
@@ -10717,7 +10812,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 240,
+        "viewCnt": 244,
         "scrapCnt": 13
       },
       "fields": [
@@ -10849,7 +10944,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 64,
+        "viewCnt": 67,
         "scrapCnt": 0
       },
       "fields": [
@@ -10933,7 +11028,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 167,
+        "viewCnt": 170,
         "scrapCnt": 4
       },
       "fields": [
@@ -11073,7 +11168,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 87,
+        "viewCnt": 88,
         "scrapCnt": 0
       },
       "fields": [
@@ -11157,7 +11252,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 287,
+        "viewCnt": 292,
         "scrapCnt": 3
       },
       "fields": [
@@ -11241,7 +11336,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 700,
+        "viewCnt": 704,
         "scrapCnt": 2
       },
       "fields": [
@@ -11325,7 +11420,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 896,
+        "viewCnt": 902,
         "scrapCnt": 10
       },
       "fields": [
@@ -11409,7 +11504,7 @@
         "phoneNumber": null
       },
       "counts": {
-        "viewCnt": 943,
+        "viewCnt": 946,
         "scrapCnt": 10
       },
       "fields": [
