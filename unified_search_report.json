@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-09T16:15:59+09:00",
+  "generatedAt": "2026-12-09T23:51:13+09:00",
   "policy": "unified-search-v3-private-source-labelled-user-judgment",
   "canonicalOfficialJobs": 14952,
   "canonicalFoundationOfficialJobs": 9,
-  "canonicalPrivateJobs": 5060,
+  "canonicalPrivateJobs": 5063,
   "selectedCanonicalOfficialJobs": 3853,
   "selectedFoundationOfficialJobs": 1,
   "selectedOfficialJobs": 3854,
-  "selectedPrivateJobs": 4721,
-  "publishedJobs": 8575,
+  "selectedPrivateJobs": 4724,
+  "publishedJobs": 8578,
   "perFeed": {
     "official": 3854,
-    "private": 4721
+    "private": 4724
   },
   "privateSources": {
     "lessoninfo": {
@@ -26,8 +26,8 @@
       "excludedFromUnifiedCount": 308,
       "lastVerifiedAt": "2026-12-09T15:29:51+09:00",
       "verificationFreshness": {
-        "state": "fresh",
-        "ageHours": 0.77,
+        "state": "stale",
+        "ageHours": 8.36,
         "maxAgeHours": 6,
         "evidenceAt": "2026-12-09T15:29:51+09:00"
       },
@@ -50,7 +50,7 @@
       "lastVerifiedAt": "2026-10-13T18:36:07+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1365.66,
+        "ageHours": 1373.25,
         "maxAgeHours": 24,
         "evidenceAt": "2026-10-13T18:36:07+09:00"
       },
@@ -66,22 +66,22 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "candidateCount": 4115,
-      "count": 4115,
-      "rawCandidateCount": 4115,
+      "candidateCount": 4117,
+      "count": 4117,
+      "rawCandidateCount": 4117,
       "excludedFromUnifiedCount": 0,
-      "lastVerifiedAt": "2026-12-09T15:23:50+09:00",
+      "lastVerifiedAt": "2026-12-09T21:54:35+09:00",
       "verificationFreshness": {
         "state": "fresh",
-        "ageHours": 0.87,
+        "ageHours": 1.95,
         "maxAgeHours": 6,
-        "evidenceAt": "2026-12-09T15:23:36+09:00"
+        "evidenceAt": "2026-12-09T21:54:23+09:00"
       },
       "missingAfterCount": 0,
       "detailErrorCount": 0,
       "publicationPolicy": "verified-source",
       "unverifiedLinkCount": 0,
-      "displayedAsPrivate": 4115
+      "displayedAsPrivate": 4117
     },
     "artmore": {
       "name": "아트모아",
@@ -96,7 +96,7 @@
       "lastVerifiedAt": "2026-12-09T09:09:23+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 7.11,
+        "ageHours": 14.7,
         "maxAgeHours": 6,
         "evidenceAt": "2026-12-09T09:09:23+09:00"
       },
@@ -112,22 +112,22 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "candidateCount": 99,
-      "count": 99,
-      "rawCandidateCount": 99,
+      "candidateCount": 100,
+      "count": 100,
+      "rawCandidateCount": 100,
       "excludedFromUnifiedCount": 0,
-      "lastVerifiedAt": "2026-12-09T15:10:03+09:00",
+      "lastVerifiedAt": "2026-12-09T20:21:29+09:00",
       "verificationFreshness": {
         "state": "fresh",
-        "ageHours": 1.1,
+        "ageHours": 3.5,
         "maxAgeHours": 6,
-        "evidenceAt": "2026-12-09T15:10:03+09:00"
+        "evidenceAt": "2026-12-09T20:21:29+09:00"
       },
       "missingAfterCount": 0,
       "detailErrorCount": 0,
       "publicationPolicy": "verified-source",
       "unverifiedLinkCount": 0,
-      "displayedAsPrivate": 99
+      "displayedAsPrivate": 100
     },
     "seekle": {
       "name": "시립광진청소년센터",
@@ -142,7 +142,7 @@
       "lastVerifiedAt": "2026-10-12T18:48:38+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1389.46,
+        "ageHours": 1397.04,
         "maxAgeHours": 12,
         "evidenceAt": "2026-10-12T18:48:38+09:00"
       },
@@ -165,7 +165,7 @@
       "lastVerifiedAt": "2026-10-12T02:45:15+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1405.51,
+        "ageHours": 1413.1,
         "maxAgeHours": 12,
         "evidenceAt": "2026-10-12T02:45:15+09:00"
       },
@@ -185,6 +185,7 @@
   "allPublicationEnabledSourcesHealthy": true,
   "allPublicationEnabledSourcesFresh": false,
   "stalePrivateSources": [
+    "lessoninfo",
     "cleaneye",
     "artmore",
     "seekle",
