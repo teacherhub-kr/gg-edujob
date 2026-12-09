@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T15:23:36+09:00",
+  "generatedAt": "2026-12-09T21:54:23+09:00",
   "source": "잡티처",
   "policy": "jobteacher-active-browser-v2",
   "healthy": true,
@@ -9,19 +9,19 @@
       "surface": "seoul",
       "pagesExpected": 93,
       "pagesTraversed": 93,
-      "ids": 1791,
+      "ids": 1792,
       "complete": true
     },
     {
       "surface": "gyeonggi",
       "pagesExpected": 129,
       "pagesTraversed": 129,
-      "ids": 2491,
+      "ids": 2492,
       "complete": true
     }
   ],
-  "candidateIdCount": 4115,
-  "publishedIdCount": 4115,
+  "candidateIdCount": 4117,
+  "publishedIdCount": 4117,
   "missingAfterCount": 0,
   "missingAfter": [],
   "missingRegisteredCount": 0,
@@ -35,19 +35,19 @@
   ],
   "detailDateFallbackErrors": [],
   "errors": [],
-  "previousPublishedCount": 4110,
+  "previousPublishedCount": 4115,
   "severeDrop": false,
   "preservedPreviousDataset": false,
   "publicationEnabled": true,
   "nextGate": "unified candidate + validator + regression",
   "currentPostingSemantics": {
     "policy": "source-visible-open-row-v1",
-    "verifiedAt": "2026-12-09T15:23:50+09:00",
+    "verifiedAt": "2026-12-09T21:54:35+09:00",
     "rule": "public listing row must have no closed marker and deadline must be indefinite, nonnegative D-day, or nonexpired MM.DD; year rollover is allowed only when viewed in Nov/Dec for a Jan/Feb deadline",
     "counts": {
-      "indefinite": 4095,
+      "indefinite": 4096,
       "dday": 2,
-      "dated": 18
+      "dated": 19
     },
     "rejectedCount": 0
   }
