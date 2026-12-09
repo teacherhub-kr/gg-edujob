@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-09T15:06:37+09:00",
+  "generatedAt": "2026-12-09T16:16:02+09:00",
   "policy": "explicit-url-strong; semantic-review-only; no-title-based-delete; publication-effective-private-only",
-  "privateJobs": 4634,
+  "privateJobs": 4641,
   "officialJobs": 19187,
   "privateSources": {
     "lessoninfo": {
@@ -26,7 +26,7 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "canonicalCount": 4110
+      "canonicalCount": 4115
     },
     "artmore": {
       "name": "아트모아",
@@ -42,7 +42,7 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "canonicalCount": 97
+      "canonicalCount": 99
     },
     "seekle": {
       "name": "시립광진청소년센터",
@@ -75,7 +75,7 @@
       "officialGapCandidates": 0
     },
     "jobteacher": {
-      "jobs": 4110,
+      "jobs": 4115,
       "strongOfficialMatches": 0,
       "semanticReviewCandidates": 0,
       "officialGapCandidates": 35
@@ -87,7 +87,7 @@
       "officialGapCandidates": 9
     },
     "gonggonggangsa": {
-      "jobs": 97,
+      "jobs": 99,
       "strongOfficialMatches": 0,
       "semanticReviewCandidates": 0,
       "officialGapCandidates": 15
@@ -127,7 +127,7 @@
       "privateSource": "lessoninfo",
       "privateSourceName": "레슨인포",
       "privateId": "board:20170316171033_6494:7682",
-      "privateTitle": "유아음악강사를 모집합니다. N",
+      "privateTitle": "유아음악강사를 모집합니다.",
       "provinces": [
         "경기"
       ],
@@ -246,6 +246,18 @@
     {
       "privateSource": "jobteacher",
       "privateSourceName": "잡티처",
+      "privateId": "jobteacher:698456",
+      "privateTitle": "교육공동체 단재 (서울교육청등록 대안학교)",
+      "provinces": [
+        "서울"
+      ],
+      "registered": "2026-12-09",
+      "url": "https://www.jobteacher.kr/employ/detail/698456",
+      "reason": "school-or-afterschool-private-post-with-no-official-candidate"
+    },
+    {
+      "privateSource": "jobteacher",
+      "privateSourceName": "잡티처",
       "privateId": "jobteacher:684881",
       "privateTitle": "시립서대문청소년센터(도시속작은학교)",
       "provinces": [
@@ -325,18 +337,6 @@
       ],
       "registered": "2026-09-05",
       "url": "https://www.jobteacher.kr/employ/detail/604354",
-      "reason": "school-or-afterschool-private-post-with-no-official-candidate"
-    },
-    {
-      "privateSource": "jobteacher",
-      "privateSourceName": "잡티처",
-      "privateId": "jobteacher:571944",
-      "privateTitle": "교육공동체 단재 (서울교육청등록 대안학교)",
-      "provinces": [
-        "서울"
-      ],
-      "registered": "2026-04-18",
-      "url": "https://www.jobteacher.kr/employ/detail/571944",
       "reason": "school-or-afterschool-private-post-with-no-official-candidate"
     },
     {
