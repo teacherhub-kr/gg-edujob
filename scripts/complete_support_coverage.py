@@ -19,6 +19,7 @@ from urllib3.util.retry import Retry
 from bs4 import BeautifulSoup
 
 from support_population_contract import is_support_population_job
+from support_board_scope import official_support_board_urls
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = json.loads((ROOT / "sources.json").read_text(encoding="utf-8"))
@@ -638,42 +639,6 @@ def status_from_board(name, url, rows, metas):
 def production_filter(rows):
     return [r for r in rows if is_support_population_job(r, as_of=NOW)]
 
-def official_support_board_urls(src, cached):
-    """Use the authoritative board registry, not unrelated auto-discovered menus.
-
-    Guri-Namyangju's cache previously contained free/community and internal
-    office boards (bbsId=8411, 8401, 8403), and three legacy bbsId=8653
-    aliases mislabelled as afterschool/other. Those are NOT independent
-    employment-recruitment boards. The current official menu exposes five
-    recruitment categories; every one must still pass coverageComplete.
-    Other offices retain existing configured+cached discovery behavior.
-    """
-    configured = [u for u in src.get("boardUrls", []) if u]
-    if src.get("name") == "구리남양주교육지원청":
-        expected = (
-            ("8653", "16003"),  # 기간제교사
-            ("8654", "14082"),  # 행정실무사
-            ("8655", "14083"),  # 조리실무사
-            ("8714", "14162"),  # 방과후강사
-            ("8656", "14084"),  # 기타
-        )
-        actual = []
-        for u in configured:
-            q = parse_qs(urlparse(u).query)
-            actual.append(((q.get("bbsId") or [""])[0], (q.get("mi") or [""])[0]))
-        if tuple(actual) != expected:
-            raise ValueError(
-                f"Guri recruitment menu registry drift: expected={expected} got={tuple(actual)}"
-            )
-        # Every authoritative category is scanned; no completeness bypass.
-        # Cached URLs that are already explicitly in the board registry add
-        # no extra coverage, while non-recruitment cached URLs are out of scope.
-        return configured
-    boards = []
-    for u in configured + list(cached or []):
-        if u and u not in boards:
-            boards.append(u)
-    return boards
 
 
 def main():
