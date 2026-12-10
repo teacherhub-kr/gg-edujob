@@ -18,8 +18,12 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 from bs4 import BeautifulSoup
 
-from support_population_contract import is_support_population_job
-from support_board_scope import official_support_board_urls
+if __package__:
+    from .support_population_contract import is_support_population_job
+    from .support_board_scope import official_support_board_urls
+else:
+    from support_population_contract import is_support_population_job
+    from support_board_scope import official_support_board_urls
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = json.loads((ROOT / "sources.json").read_text(encoding="utf-8"))
@@ -410,7 +414,10 @@ def seoul_title_from_values(vals, fallback=""):
 
 def seoul_items(soup, board, detail_registration):
     """Parse one SEN page; ambiguous rows stay incomplete instead of being guessed."""
-    from seoul_support_detail_metadata import exact_registration_from_detail
+    if __package__:
+        from .seoul_support_detail_metadata import exact_registration_from_detail
+    else:
+        from seoul_support_detail_metadata import exact_registration_from_detail
 
     items, dates, expected_table, candidate_rows, incomplete = [], [], False, 0, 0
     for table in soup.find_all("table"):

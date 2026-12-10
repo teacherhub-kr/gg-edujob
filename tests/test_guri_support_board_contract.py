@@ -5,6 +5,7 @@ cached free/community board and office-internal boards are explicitly excluded
 from the *recruitment* 90-day completeness contract.
 """
 import sys
+import subprocess
 import unittest
 import json
 import tempfile
@@ -56,6 +57,23 @@ class GuriMenuContractTests(unittest.TestCase):
         self.assertEqual(scoped, src["boardUrls"])
         self.assertEqual(len(scoped), 5)
         self.assertFalse(set(stale) & set(scoped))
+
+    def test_collectors_import_in_package_and_script_contexts(self):
+        modules = ("scrape_jobs", "discover_recruitment_boards", "complete_support_coverage")
+        for cwd, prefix in ((ROOT, "scripts."), (ROOT / "scripts", "")):
+            with self.subTest(cwd=str(cwd), prefix=prefix):
+                code = (
+                    "import importlib\n"
+                    + "\n".join(
+                        f"assert callable(importlib.import_module('{prefix}{name}').official_support_board_urls)"
+                        for name in modules
+                    )
+                )
+                result = subprocess.run(
+                    [sys.executable, "-E", "-c", code],
+                    cwd=cwd, capture_output=True, text=True, timeout=60,
+                )
+                self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_live_cache_only_contains_authorized_board_urls(self):
         src = self.get_source()

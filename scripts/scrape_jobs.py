@@ -12,7 +12,10 @@ import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 from bs4 import BeautifulSoup
-from support_board_scope import GURI, official_support_board_urls
+if __package__:
+    from .support_board_scope import GURI, official_support_board_urls
+else:
+    from support_board_scope import GURI, official_support_board_urls
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = json.loads((ROOT / "sources.json").read_text(encoding="utf-8"))
@@ -602,7 +605,10 @@ def seoul_title_from_values(vals, fallback=""):
 
 
 def scrape_seoul_office(src):
-    from seoul_support_detail_metadata import exact_registration_from_detail
+    if __package__:
+        from .seoul_support_detail_metadata import exact_registration_from_detail
+    else:
+        from seoul_support_detail_metadata import exact_registration_from_detail
 
     office, board, regions = src["name"], src["boardUrl"], src.get("regions",[])
     print("SEOUL OFFICE", office)

@@ -13,7 +13,10 @@ import requests
 from bs4 import BeautifulSoup
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
-from support_board_scope import GURI, official_support_board_urls
+if __package__:
+    from .support_board_scope import GURI, official_support_board_urls
+else:
+    from support_board_scope import GURI, official_support_board_urls
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES_PATH = ROOT / "sources.json"
