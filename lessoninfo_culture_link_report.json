@@ -1,15 +1,21 @@
 {
-  "generatedAt": "2026-12-09T15:40:27+09:00",
-  "startedAt": "2026-12-09T15:32:35+09:00",
+  "generatedAt": "2026-12-10T12:19:19+09:00",
+  "startedAt": "2026-12-10T12:12:05+09:00",
   "policy": "lessoninfo-culture-cold-link-v2",
   "healthy": true,
   "totalInputJobs": 156,
-  "expiredCultureRemoved": 0,
-  "expiredCultureExamples": [],
-  "eligibleCultureRows": 151,
-  "verifiedCultureRows": 149,
-  "verifiedOfficialRows": 145,
-  "verifiedLessoninfoRows": 4,
+  "expiredCultureRemoved": 1,
+  "expiredCultureExamples": [
+    {
+      "sourceIdentity": "culture:id:95857",
+      "title": "스토리랩 파트타이머 채용 (~12/9)",
+      "applyEnd": "2026-12-09"
+    }
+  ],
+  "eligibleCultureRows": 150,
+  "verifiedCultureRows": 148,
+  "verifiedOfficialRows": 140,
+  "verifiedLessoninfoRows": 8,
   "unverifiedCultureRows": 2,
   "verificationMissingCount": 0,
   "verificationMissingExamples": [],
@@ -17,15 +23,15 @@
     "culture:id:94673"
   ],
   "reasonCounts": {
-    "cold-browser-official-title-match": 42,
-    "cold-browser-id-title-match": 4,
-    "cold-browser-artmore-id-title-match": 103,
+    "cold-browser-official-title-match": 28,
+    "cold-browser-id-title-match": 8,
+    "cold-browser-artmore-id-title-match": 112,
     "cold-browser-route-mismatch": 2
   },
-  "artmoreFallbackAttemptedRows": 105,
-  "artmoreFallbackRecoveredRows": 103,
+  "artmoreFallbackAttemptedRows": 114,
+  "artmoreFallbackRecoveredRows": 112,
   "artmoreFallbackOutcomeCounts": {
-    "recovered": 103,
+    "recovered": 112,
     "artmore-title-mismatch": 2
   },
   "artmoreFallbackPolicy": "exact-rec-idx+detail-route+title+cold-mobile-v1"
