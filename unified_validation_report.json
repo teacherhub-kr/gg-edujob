@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-10T19:00:02+09:00",
+  "generatedAt": "2026-12-10T19:54:55+09:00",
   "healthy": true,
-  "total": 8433,
+  "total": 8435,
   "official": 3647,
-  "privateDisplayed": 4786,
+  "privateDisplayed": 4788,
   "enabledPrivateSources": [
     "lessoninfo",
     "cleaneye",
@@ -14,8 +14,8 @@
     "boramyc"
   ],
   "degradedPrivateSources": [],
-  "privateStableIds": 4786,
-  "privateRepresentedDirectly": 4786,
+  "privateStableIds": 4788,
+  "privateRepresentedDirectly": 4788,
   "privateRepresentedByOfficial": 0,
   "missingPrivateIds": 0,
   "missingPrivateBySource": {
@@ -169,8 +169,13 @@
       "resolvedUrlType": "official"
     }
   ],
-  "failClosedLessoninfoCultureLinks": 168,
+  "failClosedLessoninfoCultureLinks": 169,
   "failClosedLessoninfoCultureLinkExamples": [
+    {
+      "source": "lessoninfo",
+      "sourceIdentity": "culture:id:96031",
+      "title": "2026 꿈의 극단 '충주' 운영인력(연구원, 강사) 모집 공고"
+    },
     {
       "source": "lessoninfo",
       "sourceIdentity": "culture:id:95914",
@@ -265,11 +270,6 @@
       "source": "lessoninfo",
       "sourceIdentity": "culture:id:95772",
       "title": "[이랜드뮤지엄] 그랜드켄싱턴 설악비치 학예사 채용"
-    },
-    {
-      "source": "lessoninfo",
-      "sourceIdentity": "culture:id:95769",
-      "title": "포항문화재단 시설운영팀 기간제근로자(하우스매니저) 채용 공고"
     }
   ],
   "projectedVerifiedLessoninfoCultureLinks": 156,
@@ -420,8 +420,8 @@
       "currentCount": 0
     },
     "jobteacher": {
-      "rawCount": 4117,
-      "currentCount": 4117
+      "rawCount": 4119,
+      "currentCount": 4119
     },
     "artmore": {
       "rawCount": 246,

@@ -1,13 +1,22 @@
 {
   "policy": "search-result-card-exact-detail-or-nonclickable-v2",
-  "totalRows": 8433,
-  "nonDirectBeforeRepair": 171,
+  "totalRows": 8435,
+  "nonDirectBeforeRepair": 172,
   "recoveredRows": 0,
-  "nonDirectAfterRepair": 171,
+  "nonDirectAfterRepair": 172,
   "cultureFoundationRows": 63,
   "cultureFoundationNonDirectRows": 20,
   "recoveredExamples": [],
   "nonDirectExamples": [
+    {
+      "sourceIdentity": "culture:id:96031",
+      "source": "레슨인포",
+      "title": "2026 꿈의 극단 '충주' 운영인력(연구원, 강사) 모집 공고",
+      "school": "레슨인포 구인",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
     {
       "sourceIdentity": "culture:id:95984",
       "source": "레슨인포",
@@ -898,15 +907,6 @@
       "url": "",
       "reason": "lessoninfo-generic-or-missing-id",
       "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95543",
-      "source": "레슨인포",
-      "title": "[스테이지엠] 서울·수도권 투어 공연 현장(하우스) 스태프 모집",
-      "school": "스테이지엠",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
     }
   ],
   "cultureFoundationExamples": [
@@ -933,7 +933,7 @@
       "source": "레슨인포",
       "title": "2026년 제5회 (재)광명문화재단 직원 공개채용(정규직 및 기간제근로자)",
       "school": "광명문화재단",
-      "url": "https://www.lessoninfo.co.kr/culture-jobs/detail.php?id=95988&ckattempt=1",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95988",
       "reason": "cold-browser-verified-url",
       "direct": true
     },
