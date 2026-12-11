@@ -1,0 +1,153 @@
+name: Gyeonggi independent 90-day population evidence (diagnostic only)
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/gyeonggi-native-id-diagnostic.yml'
+permissions:
+  contents: read
+concurrency:
+  group: gyeonggi-native-id-diagnostic
+  cancel-in-progress: false
+jobs:
+  prove:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: 70bd2f48a920c3e26af531b415ca3cda96f53f82
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check -r requirements.txt
+      - name: Independent all-category 90-day population comparison
+        timeout-minutes: 55
+        run: |
+          PYTHONPATH=scripts python - <<'PY'
+          import hashlib, json, re, time
+          from collections import defaultdict
+          from datetime import datetime
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          from bs4 import BeautifulSoup
+          import scrape_jobs as primary
+          import crawl_gyeonggi_central_recent as recent
+          import verify_gyeonggi_central_90d as audit
+
+          evidence = {"diagnosticOnly": True, "coverageComplete": False,
+                      "publicationEligible": False, "testedHead": "70bd2f48a920c3e26af531b415ca3cda96f53f82",
+                      "passes": {}}
+          maps = {}
+          url = primary.GYEONGGI["central"]["url"]
+          endpoint = urlsplit(url)
+          assert endpoint.scheme == "https" and endpoint.hostname == "www.goe.go.kr"
+          assert set(primary.GYEONGGI_CATEGORIES) == set("ABCDEF")
+          # Keep both cutoff clocks identical without changing the 90-day policy.
+          audit.NOW = primary.NOW
+          def digest(items):
+              return hashlib.sha256(json.dumps(sorted(items), ensure_ascii=False).encode()).hexdigest()
+
+          def observe(label, post, extractor, old):
+              recent_ids = defaultdict(dict)
+              seen = defaultdict(set)
+              maps[label] = recent_ids
+              entries = []
+              evidence["passes"][label] = {"pages": entries}
+              def wrapped(target, data):
+                  assert target == url and data.get("srchEcptDl") == ""
+                  assert data.get("orderbyType") == "reg" and data.get("pageIndex") == "50"
+                  code = data["srchOcptCd"]
+                  page = int(data["currPage"])
+                  assert code in primary.GYEONGGI_CATEGORIES and 1 <= page <= 500
+                  time.sleep(1.5)
+                  response = post(target, data)
+                  if response is None or not response.ok:
+                      raise RuntimeError(f"{label}/{code}/{page}: request failed")
+                  final = urlsplit(response.url)
+                  if final.scheme != "https" or final.hostname != endpoint.hostname or final.path != endpoint.path:
+                      raise RuntimeError(f"{label}/{code}/{page}: unexpected response destination")
+                  soup = BeautifulSoup(response.text, "html.parser")
+                  rows = soup.select("div.recruit_list > ul > li")
+                  explicit_empty = bool(re.search(r"검색\s*결과가\s*없|등록된\s*(?:자료|공고|게시글)이?\s*없|공고(?:가|이)?\s*없", soup.get_text(" ",strip=True)))
+                  entry = {"category":code,"page":page,"rawRows":len(rows),
+                           "explicitEmpty":explicit_empty,"status":response.status_code}
+                  entries.append(entry)
+                  if not rows and not explicit_empty:
+                      raise RuntimeError(f"{label}/{code}/{page}: unproven empty page")
+                  page_ids = {}
+                  for li in rows:
+                      sid = extractor(li)
+                      reg = audit.parse_registered(li)
+                      if not sid or not reg:
+                          raise RuntimeError(f"{label}/{code}/{page}: unbound or undated row")
+                      # Independently validate the visible labelled calendar date.
+                      dates = set()
+                      for span in li.select(".cont_top span"):
+                          value = span.get_text(" ",strip=True)
+                          if "등록일" in value:
+                              for y,m,d in re.findall(r"(\d{4})\s*[./-]\s*(\d{1,2})\s*[./-]\s*(\d{1,2})",value):
+                                  dates.add(datetime(int(y),int(m),int(d)).strftime("%Y/%m/%d"))
+                      if dates != {reg}:
+                          raise RuntimeError(f"{label}/{code}/{page}: registration date mismatch")
+                      if sid in page_ids or sid in seen[code]:
+                          raise RuntimeError(f"{label}/{code}/{page}: duplicate/replayed native ID")
+                      page_ids[sid] = reg
+                      if not old(reg):
+                          recent_ids[code][sid] = reg
+                  seen[code].update(page_ids)
+                  entry.update({"idCount":len(page_ids),"idDateDigest":digest(page_ids.items()),
+                                "recentCount":sum(not old(reg) for reg in page_ids.values()),
+                                "minRegistered":min(page_ids.values(),default=""),
+                                "maxRegistered":max(page_ids.values(),default="")})
+                  print(label,code,page,entry["idCount"],entry["recentCount"],flush=True)
+                  return response
+              return wrapped
+
+          try:
+              recent.post_complete_central_page = observe("collector", recent.post_complete_central_page, primary.extract_gyeonggi_posting_id, recent._old)
+              jobs = recent.scrape_gyeonggi_central_recent()
+              coverage = recent.scrape_gyeonggi_central_recent.last_coverage
+              evidence["collectorCoverage"] = coverage
+              assert len(coverage) == 6 and all(x["coverageComplete"] for x in coverage)
+              actual = {str(j["id"]).removeprefix("goe-"):j["registered"] for j in jobs}
+              assert len(actual) == len(jobs)
+              audit.post = observe("independent", audit.post, audit.extract_id, audit.is_old)
+              audit.main()
+              report = json.loads(audit.OUT.read_text(encoding="utf-8"))
+              evidence["independentCoverage"] = report
+              assert report["complete"] and len(report["categories"]) == 6
+              expected = {}
+              comparison = []
+              for code in sorted(primary.GYEONGGI_CATEGORIES):
+                  a, b = maps["collector"][code], maps["independent"][code]
+                  missing = sorted(set(b)-set(a))
+                  extra = sorted(set(a)-set(b))
+                  wrong_date = sorted(k for k in set(a)&set(b) if a[k]!=b[k])
+                  comparison.append({"category":code,"collector":len(a),"independent":len(b),
+                                     "missing":missing,"extra":extra,"dateMismatch":wrong_date,
+                                     "collectorDigest":digest(a.items()),"independentDigest":digest(b.items())})
+                  for k,v in b.items():
+                      assert k not in expected or expected[k] == v
+                      expected[k] = v
+              evidence["comparison"] = comparison
+              assert all(not x["missing"] and not x["extra"] and not x["dateMismatch"] for x in comparison)
+              assert actual == expected and report["stableIdCount"] == len(expected)
+              evidence["stableIdCount"] = len(expected)
+              evidence["coverageComplete"] = True
+              evidence["populationMatch"] = True
+          except Exception as exc:
+              evidence["error"] = type(exc).__name__ + ": " + str(exc)[:300]
+              raise
+          finally:
+              Path("gyeonggi_native_id_evidence.json").write_text(json.dumps(evidence,ensure_ascii=False,indent=2),encoding="utf-8")
+              print(json.dumps({k:v for k,v in evidence.items() if k!="passes"},ensure_ascii=False),flush=True)
+          PY
+      - name: Retain read-only full population evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gyeonggi-native-id-evidence
+          path: gyeonggi_native_id_evidence.json
+          if-no-files-found: error
+          retention-days: 7
