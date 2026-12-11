@@ -1,0 +1,150 @@
+name: ArtMore delta deadline and closure evidence (diagnostic only)
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/artmore-native-filter-diagnostic.yml'
+permissions:
+  contents: read
+concurrency:
+  group: artmore-native-filter-diagnostic
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: 8e43a74ddf360572a9934b3e422f8796e54530be
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install browser
+        run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install chromium
+      - name: Verify existing candidate contract without network traversal
+        run: python scripts/artmore_candidate_contract.py
+      - name: Read exact changed details only, never publish
+        run: |
+          PYTHONPATH=scripts python - <<'PY'
+          import asyncio, hashlib, json, re
+          from datetime import datetime, timedelta, timezone
+          from pathlib import Path
+          from urllib.parse import urlsplit, parse_qs
+          from playwright.async_api import async_playwright
+          import promote_artmore_candidate as detail
+
+          expected_added = {"95952", "95953", "95951", "95950"}
+          expected_removed = {"95903", "95830", "95800", "95864", "89648"}
+          candidate = json.loads(Path("artmore_jobs.candidate.json").read_text(encoding="utf-8"))
+          canonical = json.loads(Path("artmore_jobs.json").read_text(encoding="utf-8"))
+          c = {str(j["stableId"]): j for j in candidate["jobs"]}
+          p = {str(j["stableId"]): j for j in canonical["jobs"]}
+          added, removed = set(c)-set(p), set(p)-set(c)
+          evidence = {
+              "diagnosticOnly": True, "publicationEligible": False,
+              "priorIdentityEvidenceRun": 47245781046,
+              "scope": "deadline/status evidence for eight unresolved IDs only",
+              "candidateGeneratedAt": candidate.get("generatedAt"),
+              "candidateFileSha256": hashlib.sha256(Path("artmore_jobs.candidate.json").read_bytes()).hexdigest(),
+              "candidateIdSetSha256": hashlib.sha256("\n".join(sorted(c)).encode()).hexdigest(),
+              "candidateCount": len(c), "canonicalCount": len(p),
+              "added": sorted(added), "removed": sorted(removed), "observations": [],
+              "generatedAt": datetime.now(timezone(timedelta(hours=9))).isoformat()
+          }
+
+          async def probe():
+              if len(c) != 262 or len(p) != 263 or added != expected_added or removed != expected_removed:
+                  raise RuntimeError("pinned candidate delta mismatch; no network request")
+              async with async_playwright() as pw:
+                  browser = await pw.chromium.launch(headless=True)
+                  try:
+                      page = await browser.new_page(locale="ko-KR")
+                      for sid in sorted((added | removed) - {"89648"}):
+                          j = c.get(sid) or p[sid]
+                          url = j["originalUrl"]
+                          u = urlsplit(url)
+                          if u.scheme != "https" or u.hostname != "www.artmore.kr" or u.path != "/sub/recruit/search_view.do" or parse_qs(u.query) != {"rec_idx":[sid]}:
+                              raise RuntimeError("unexpected detail URL; no request")
+                          row = {"stableId": sid, "delta": "added" if sid in added else "removed",
+                                 "listTitle": j.get("title"), "listApplyEnd": j.get("applyEnd"), "url": url}
+                          evidence["observations"].append(row)
+                          try:
+                              verified = await detail.validate_one_detail(page, url, sid)
+                              row["identityTransportVerified"] = True
+                              row["httpStatus"] = verified["httpStatus"]
+                              fields = await page.evaluate(r"""() => {
+                                const clean = s => (s||'').trim().replace(/\s+/g,' ');
+                                const label = /^(?:(?:채용|모집|접수|지원|신청)\s*(?:기간|마감(?:일|일자|시간)?|일정|상태)|마감일(?:자|시)?|공고\s*기간)$/;
+                                const date = /20\d{2}\s*(?:[-./]|년)\s*\d{1,2}\s*(?:[-./]|월)\s*\d{1,2}(?:일)?(?:\s+\d{1,2}:\d{2})?/g;
+                                const state = /채용시까지|채용\s*완료|접수\s*마감|모집\s*마감|공고\s*종료|마감\s*완료|진행\s*중|접수\s*중|D\s*[-+]\s*\d+|D[- ]?DAY|당일\s*마감|상시\s*(?:채용|모집)/gi;
+                                const tokens = s => {
+                                  const t=clean(s);
+                                  return {dates:[...new Set(t.match(date)||[])],states:[...new Set(t.match(state)||[])]};
+                                };
+                                const labeled=[];
+                                const record=(labelText,valueText,kind)=>{
+                                  const evidence=tokens(valueText);
+                                  if(evidence.dates.length||evidence.states.length) labeled.push({label:labelText,kind,...evidence});
+                                };
+                                for (const e of document.querySelectorAll('th,dt,td,span,strong,div,p,label,b,em,li')) {
+                                  if (!e.getClientRects().length) continue;
+                                  const t=clean(e.innerText);
+                                  if (!label.test(t)) continue;
+                                  const next=e.nextElementSibling;
+                                  if(next) record(t,next.innerText,'adjacent');
+                                  const parent=e.parentElement;
+                                  if(parent && clean(parent.innerText).length<=200) record(t,parent.innerText,'parent');
+                                  if(e.tagName==='TH') {
+                                    const tr=e.closest('tr');
+                                    if(tr?.nextElementSibling) {
+                                      const idx=[...tr.children].indexOf(e);
+                                      const v=tr.nextElementSibling.children[idx];
+                                      if(v) record(t,v.innerText,'table-column');
+                                    }
+                                  }
+                                }
+                                const lines=(document.body.innerText||'').split(/\r?\n/).map(clean).filter(Boolean);
+                                for(let i=0;i<lines.length;i++) {
+                                  if(/^(?:채용|모집|접수|지원|신청)\s*(?:기간|마감(?:일|일자|시간)?|일정|상태)\s*[:：]?/.test(lines[i])||/^마감일(?:자|시)?\s*[:：]?/.test(lines[i])) {
+                                    record('visible deadline line',lines.slice(i,i+3).join(' '),'line-context');
+                                  }
+                                }
+                                const controls=[...document.querySelectorAll('button,a,input[type=button],input[type=submit]')].filter(e=>e.getClientRects().length).map(e=>({text:clean(e.innerText||e.value),disabled:!!e.disabled||e.getAttribute('aria-disabled')==='true'})).filter(x=>/^(?:지원하기|입사지원|온라인\s*지원|접수하기|지원\s*마감|채용\s*마감|접수\s*마감|모집\s*마감|마감|종료|채용완료)$/.test(x.text)).slice(0,12);
+                                const exactStatusLines=lines.filter(t=>/^(?:채용시까지|채용\s*완료|접수\s*마감|모집\s*마감|공고\s*종료|마감|종료|진행\s*중|접수\s*중|D\s*[-+]\s*\d+|D[- ]?DAY|당일\s*마감)$/.test(t)).slice(0,20);
+                                return {labeledDeadlineEvidence:[...new Map(labeled.map(x=>[JSON.stringify(x),x])).values()].slice(0,24),controls,exactStatusLines};
+                              }""")
+                              row.update(fields)
+                              row["semanticEvidencePresent"] = bool(fields["labeledDeadlineEvidence"] or fields["exactStatusLines"] or fields["controls"])
+                              row["closureVerified"] = False
+                              row["requiresReview"] = True
+                          except Exception as exc:
+                              row["errorType"] = type(exc).__name__
+                              row["error"] = str(exc)[:200]
+                              row["identityTransportVerified"] = False
+                              # Stop at access denial, challenge, or redirect. Never evade.
+                              if re.search(r"HTTP (401|403|429)|human-check|block page|redirected away", str(exc), re.I):
+                                  raise
+                          await asyncio.sleep(1.5)
+                  finally:
+                      await browser.close()
+
+          try:
+              asyncio.run(asyncio.wait_for(probe(), timeout=480))
+          except Exception as exc:
+              evidence["runError"] = type(exc).__name__ + ": " + str(exc)[:200]
+              raise
+          finally:
+              Path("artmore_delta_detail_evidence.json").write_text(json.dumps(evidence, ensure_ascii=False, indent=2), encoding="utf-8")
+              print(json.dumps(evidence, ensure_ascii=False, indent=2))
+          PY
+      - name: Retain delta evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artmore-delta-deadline-evidence
+          path: artmore_delta_detail_evidence.json
+          if-no-files-found: error
+          retention-days: 7
