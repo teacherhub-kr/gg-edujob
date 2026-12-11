@@ -1,0 +1,39 @@
+name: Foundation exact detail evidence (read-only)
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/prove_foundation_exact_details.py'
+      - 'tests/test_foundation_exact_details.py'
+      - '.github/workflows/foundation-exact-detail-evidence.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: foundation-exact-detail-evidence
+  cancel-in-progress: false
+
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install existing pinned dependencies
+        run: python -m pip install --disable-pip-version-check -r requirements.txt
+      - name: Verify bounded diagnostic contracts
+        run: python -m unittest tests.test_foundation_exact_details
+      - name: Read only four specific source detail pages and literal official PDFs
+        run: python scripts/prove_foundation_exact_details.py | tee foundation_exact_detail_evidence.json
+      - name: Retain diagnostic evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: foundation-exact-detail-evidence
+          path: foundation_exact_detail_evidence.json
+          if-no-files-found: warn
+          retention-days: 7
