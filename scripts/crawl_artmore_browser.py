@@ -346,6 +346,18 @@ async def read_pager(page):
     })""")
 
 
+def consume_filter_restore(count: int, limit: int, page: int) -> int:
+    """Permit a small bounded number of exact-contract restores in long scans."""
+    if limit < 1 or limit > 10:
+        raise RuntimeError(f"invalid filter restore limit: {limit}")
+    next_count = count + 1
+    if next_count > limit:
+        raise RuntimeError(
+            f"filter drift exceeded bounded restores page={page}: restores={count}/{limit}"
+        )
+    return next_count
+
+
 def validate_pager(pager, requested, expected_last=None, expected_size=None):
     try:
         actual = int(pager["page"])
@@ -365,6 +377,48 @@ def validate_pager(pager, requested, expected_last=None, expected_size=None):
     return advertised, size
 
 
+async def verify_overlap_reread(page, region, code, expected, n, last, size,
+                                first_raw_ids, seen_raw_ids):
+    """One bounded re-read of a suspect page, never accept repeated source IDs.
+
+    Re-establish the exact public filter, require the same initial population
+    and pager range, then re-read the requested page under that contract.
+    Any persistent overlap, changed head, block or filter drift fails closed.
+    """
+    if n <= 1:
+        raise RuntimeError("overlap recovery cannot begin at page one")
+    if await establish_filter(page, region, code) != expected:
+        raise RuntimeError(f"overlap reread changed filter contract page={n}")
+    validate_pager(await read_pager(page), 1, last, size)
+    hrefs = await page.locator('a[href*="rec_idx="]').evaluate_all(
+        "els=>els.map(a=>a.getAttribute('href')||'')"
+    )
+    head = list(dict.fromkeys(m.group(1) for href in hrefs if (m := REC_RE.search(href))))
+    if head != first_raw_ids:
+        raise RuntimeError(f"source head changed before overlap reread page={n}")
+    if not await goto_page(page, n):
+        raise RuntimeError(f"overlap reread did not navigate page={n}")
+    if BLOCK_RE.search(await page.locator("body").inner_text()):
+        raise RuntimeError(f"human-check/block on overlap reread page={n}")
+    areas = await page.locator('input[name="array_area_type"]').evaluate_all(
+        "els=>els.map(e=>e.value)"
+    )
+    current = await page.locator("#exclude_end_yn").input_value() if await page.locator("#exclude_end_yn").count() else ""
+    if expected not in areas or current != "Y":
+        raise RuntimeError(f"overlap reread filter drift page={n}")
+    pager = await read_pager(page)
+    validate_pager(pager, n, last, size)
+    hrefs = await page.locator('a[href*="rec_idx="]').evaluate_all(
+        "els=>els.map(a=>a.getAttribute('href')||'')"
+    )
+    raw_ids = list(dict.fromkeys(m.group(1) for href in hrefs if (m := REC_RE.search(href))))
+    if not raw_ids or len(raw_ids) > size or (n < last and len(raw_ids) != size):
+        raise RuntimeError(f"overlap reread population mismatch page={n}: {len(raw_ids)}/{size}")
+    rows = await page_rows(page, region)
+    raw_page_progress(raw_ids, [row["stableId"] for row in rows], seen_raw_ids)
+    return pager, raw_ids, rows
+
+
 async def collect_surface(browser, region: str, code: str):
     page = await browser.new_page(locale="ko-KR")
     try:
@@ -381,7 +435,13 @@ async def collect_surface(browser, region: str, code: str):
         page_reports = []
         seen_ids = set()
         seen_raw_ids = set()
-        filter_restore_used = False
+        filter_restore_count = 0
+        overlap_reread_used = False
+        max_filter_restores = int(
+            __import__("os").environ.get("ARTMORE_MAX_FILTER_RESTORES", "3")
+        )
+        if not 1 <= max_filter_restores <= 10:
+            raise RuntimeError(f"invalid filter restore limit: {max_filter_restores}")
         for n in range(1, last + 1):
             if n > 1:
                 if not await goto_page(page, n):
@@ -391,12 +451,12 @@ async def collect_surface(browser, region: str, code: str):
                 raise RuntimeError(f"human-check/block on page {n}")
             area_vals = await page.locator('input[name="array_area_type"]').evaluate_all("els=>els.map(e=>e.value)")
             current = await page.locator("#exclude_end_yn").input_value() if await page.locator("#exclude_end_yn").count() else ""
+            restored_here = False
             if expected not in area_vals or current != "Y":
-                if filter_restore_used:
-                    raise RuntimeError(
-                        f"filter drift repeated after one restore page={n}: area={area_vals} current={current}"
-                    )
-                filter_restore_used = True
+                filter_restore_count = consume_filter_restore(
+                    filter_restore_count, max_filter_restores, n
+                )
+                restored_here = True
                 restored_expected = await establish_filter(page, region, code)
                 if restored_expected != expected:
                     raise RuntimeError(
@@ -433,6 +493,21 @@ async def collect_surface(browser, region: str, code: str):
                 first_raw_ids = raw_ids[:]
             rows = await page_rows(page, region)
             ids = [r["stableId"] for r in rows]
+            overlap = set(raw_ids) & seen_raw_ids
+            overlap_reread_here = False
+            if overlap:
+                if overlap_reread_used:
+                    raise RuntimeError(
+                        f"raw source population repeated or overlapped before exhaustion page={n}/{last}; "
+                        f"overlap={sorted(overlap)[:10]}; reread budget exhausted"
+                    )
+                overlap_reread_used = True
+                overlap_reread_here = True
+                print(f"ArtMore {region}: raw overlap page={n}/{last}, IDs={sorted(overlap)[:10]}; bounded exact-contract reread", flush=True)
+                pager, raw_ids, rows = await verify_overlap_reread(
+                    page, region, code, expected, n, last, size, first_raw_ids, seen_raw_ids
+                )
+                ids = [row["stableId"] for row in rows]
             raw_page_progress(raw_ids, ids, seen_raw_ids)
             progress = "advertised-last-page" if n == last else "continue"
             page_reports.append({"page": n, "rowCount": len(rows), "newIdCount": len(set(ids)-seen_ids),
@@ -441,7 +516,10 @@ async def collect_surface(browser, region: str, code: str):
                                  "rawFirstId": raw_ids[0], "rawLastId": raw_ids[-1],
                                  "advertisedLast": last, "pageSize": size,
                                  "forwardTargets": [x for x in pager["targets"] if x > n],
-                                 "filteredEmpty": bool(not rows), "progress": progress})
+                                 "filteredEmpty": bool(not rows), "progress": progress,
+                                 "filterRestored": restored_here,
+                                 "filterRestoreCount": filter_restore_count,
+                                 "overlapReread": overlap_reread_here})
             seen_raw_ids.update(raw_ids)
             for r in rows:
                 if r["stableId"] not in seen_ids:

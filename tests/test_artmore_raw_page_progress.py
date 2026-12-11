@@ -82,7 +82,7 @@ class EligibilityOrderTests(unittest.TestCase):
 
 class CollectionTests(unittest.IsolatedAsyncioTestCase):
     async def scan(self, raw, *, blocked=None, drift=None, head=None, stuck=None,
-                   filter_drift=None, persistent_filter_drift=False, ceiling="1000"):
+                   filter_drift=None, persistent_filter_drift=False, ceiling="1000", reread=None):
         class Locator:
             def __init__(self, page, selector):
                 self.page, self.selector = page, selector
@@ -95,7 +95,7 @@ class CollectionTests(unittest.IsolatedAsyncioTestCase):
                             self.page.filter_drift_seen = True
                             return ["wrong"]
                     return ["2083"]
-                ids = head if self.page.returned and head is not None else raw[self.page.index]
+                ids = head if self.page.returned and head is not None else current_raw(self.page)
                 return [f"/sub/recruit/search_view.do?rec_idx={i}" for i in ids]
             async def count(self):
                 return 1
@@ -112,6 +112,17 @@ class CollectionTests(unittest.IsolatedAsyncioTestCase):
                 pass
 
         page = Page()
+        visits = {}
+        def current_raw(p):
+            if visits.get(p.index, 0) >= 2 and reread and p.index in reread:
+                return reread[p.index]
+            return raw[p.index]
+
+        async def establish(p, region, code):
+            # Real establish_filter submits page=1, not the last visited page.
+            p.index = 0
+            p.returned = False
+            return "2083"
         browser = type("Browser", (), {})()
         browser.new_page = AsyncMock(return_value=page)
 
@@ -120,6 +131,7 @@ class CollectionTests(unittest.IsolatedAsyncioTestCase):
                 return False
             p.returned = n == 1
             p.index = n - 1
+            visits[p.index] = visits.get(p.index, 0) + 1
             return True
 
         async def pager(p):
@@ -131,12 +143,11 @@ class CollectionTests(unittest.IsolatedAsyncioTestCase):
             return {"page":str(n),"size":"2","targets":targets}
 
         async def selected(p, region):
-            return [{"stableId": i} for i in raw[p.index] if i not in {"7","8","1"}]
+            return [{"stableId": i} for i in current_raw(p) if i not in {"7","8","1"}]
 
         with patch.dict("os.environ", {"ARTMORE_MAX_PAGES":ceiling}), \
-             patch.object(base,"establish_filter",AsyncMock(return_value="2083")), \
+             patch.object(base,"establish_filter",side_effect=establish), \
              patch.object(base,"goto_page",side_effect=advance), \
-             patch.object(base,"establish_filter",AsyncMock(return_value="2083")), \
              patch.object(base,"read_pager",side_effect=pager), \
              patch.object(base,"page_rows",side_effect=selected):
             return await base.collect_surface(browser,"경기","2083")
@@ -161,6 +172,19 @@ class CollectionTests(unittest.IsolatedAsyncioTestCase):
     async def test_repeated_raw_id_fails(self):
         with self.assertRaisesRegex(RuntimeError,"overlapped"):
             await self.scan([["10","9"],["9","8"],["6"]])
+
+    async def test_transient_overlap_revalidates_and_continues(self):
+        rows, pages = await self.scan([["10","9"],["9","8"],["6"]],
+                                      reread={1:["8","7"]})
+        self.assertEqual([r["stableId"] for r in rows], ["10","9","6"])
+        self.assertEqual([p["page"] for p in pages], [1,2,3])
+        self.assertTrue(pages[1]["overlapReread"])
+        self.assertEqual(pages[1]["rawNewIdCount"], 2)
+
+    async def test_second_overlap_exhausts_budget(self):
+        with self.assertRaisesRegex(RuntimeError,"reread budget exhausted"):
+            await self.scan([["10","9"],["9","8"],["8"]],
+                            reread={1:["8","7"]})
 
     async def test_changed_range_fails(self):
         with self.assertRaisesRegex(RuntimeError,"range drift"):
