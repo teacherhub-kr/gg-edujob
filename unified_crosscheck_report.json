@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-11T12:58:28+09:00",
+  "generatedAt": "2026-12-11T18:13:47+09:00",
   "policy": "explicit-url-strong; semantic-review-only; no-title-based-delete; publication-effective-private-only",
-  "privateJobs": 4626,
+  "privateJobs": 4634,
   "officialJobs": 19187,
   "privateSources": {
     "lessoninfo": {
@@ -10,7 +10,7 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "canonicalCount": 155
+      "canonicalCount": 163
     },
     "cleaneye": {
       "name": "클린아이 잡플러스",
@@ -63,10 +63,10 @@
   },
   "perSource": {
     "lessoninfo": {
-      "jobs": 155,
+      "jobs": 163,
       "strongOfficialMatches": 0,
       "semanticReviewCandidates": 0,
-      "officialGapCandidates": 8
+      "officialGapCandidates": 9
     },
     "cleaneye": {
       "jobs": 18,
@@ -107,10 +107,22 @@
   },
   "strongOfficialMatches": 0,
   "semanticReviewCandidates": 0,
-  "officialGapCandidates": 60,
+  "officialGapCandidates": 61,
   "strongMatches": [],
   "reviewCandidates": [],
   "gapCandidates": [
+    {
+      "privateSource": "lessoninfo",
+      "privateSourceName": "레슨인포",
+      "privateId": "culture:id:96041",
+      "privateTitle": "2027년 화성문화원 문화학교 프로그램&강사 모집 공고",
+      "provinces": [
+        "경기"
+      ],
+      "registered": "2026-12-10",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96041",
+      "reason": "school-or-afterschool-private-post-with-no-official-candidate"
+    },
     {
       "privateSource": "lessoninfo",
       "privateSourceName": "레슨인포",
