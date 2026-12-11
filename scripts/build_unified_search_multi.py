@@ -177,6 +177,10 @@ def project_private_generic(job,source_name):
         row["detailUrl"]=str(job.get("detailUrl") or job.get("unverifiedDetailUrl") or "")
         if lessoninfo_culture_failclosed(job):
             row["url"]=""; row["originalUrl"]=""; row["detailLinkVerified"]=False
+            # Fail-closed output must not retain the full-candidate click flag.
+            row["clickable"]=False
+            row["verifiedUrl"]=""
+            row["openUrl"]=""
         else:
             verified_url=str(job.get("verifiedUrl") or ""); row["url"]=verified_url; row["originalUrl"]=verified_url; row["detailLinkVerified"]=True
 
