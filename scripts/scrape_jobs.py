@@ -12,6 +12,10 @@ import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 from bs4 import BeautifulSoup
+if __package__:
+    from .support_board_scope import GURI, official_support_board_urls
+else:
+    from support_board_scope import GURI, official_support_board_urls
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = json.loads((ROOT / "sources.json").read_text(encoding="utf-8"))
@@ -294,6 +298,12 @@ def derive_site_segment(resolved_url):
 
 def discover_gyeonggi_boards(src):
     office = src["name"]
+    if office == GURI:
+        # The five official recruitment boards are authoritative. Never persist
+        # unrelated sitemap discoveries or stale aliases back into the cache.
+        boards = official_support_board_urls(src, CACHE.get(office, []))
+        CACHE[office] = list(boards)
+        return boards
     seeds = list(src.get("boardUrls", [])) + list(CACHE.get(office, []))
     found = []
     for u in seeds:
@@ -595,7 +605,10 @@ def seoul_title_from_values(vals, fallback=""):
 
 
 def scrape_seoul_office(src):
-    from seoul_support_detail_metadata import exact_registration_from_detail
+    if __package__:
+        from .seoul_support_detail_metadata import exact_registration_from_detail
+    else:
+        from seoul_support_detail_metadata import exact_registration_from_detail
 
     office, board, regions = src["name"], src["boardUrl"], src.get("regions",[])
     print("SEOUL OFFICE", office)

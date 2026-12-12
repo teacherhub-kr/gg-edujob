@@ -5,7 +5,10 @@ cached free/community board and office-internal boards are explicitly excluded
 from the *recruitment* 90-day completeness contract.
 """
 import sys
+import subprocess
 import unittest
+import json
+import tempfile
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -13,6 +16,8 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import complete_support_coverage as c  # noqa: E402
+import scrape_jobs as scraper  # noqa: E402
+import discover_recruitment_boards as discovery  # noqa: E402
 
 
 GURI = "구리남양주교육지원청"
@@ -53,9 +58,50 @@ class GuriMenuContractTests(unittest.TestCase):
         self.assertEqual(len(scoped), 5)
         self.assertFalse(set(stale) & set(scoped))
 
+    def test_collectors_import_in_package_and_script_contexts(self):
+        modules = ("scrape_jobs", "discover_recruitment_boards", "complete_support_coverage")
+        for cwd, prefix in ((ROOT, "scripts."), (ROOT / "scripts", "")):
+            with self.subTest(cwd=str(cwd), prefix=prefix):
+                code = (
+                    "import importlib\n"
+                    + "\n".join(
+                        f"assert callable(importlib.import_module('{prefix}{name}').official_support_board_urls)"
+                        for name in modules
+                    )
+                )
+                result = subprocess.run(
+                    [sys.executable, "-E", "-c", code],
+                    cwd=cwd, capture_output=True, text=True, timeout=60,
+                )
+                self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_live_cache_only_contains_authorized_board_urls(self):
         src = self.get_source()
         self.assertEqual(c.CACHE[GURI], src["boardUrls"])
+
+    def test_primary_scraper_cannot_reintroduce_unrelated_cached_boards(self):
+        src = self.get_source()
+        stale = "https://www.goegn.kr/goegn/na/ntt/selectNttList.do?mi=13581&bbsId=8403"
+        with patch.object(scraper, "CACHE", {GURI: src["boardUrls"] + [stale]}):
+            with patch.object(scraper, "get", side_effect=AssertionError("Guri discovery must be registry-scoped")):
+                boards = scraper.discover_gyeonggi_boards(src)
+            self.assertEqual(boards, src["boardUrls"])
+            self.assertEqual(scraper.CACHE[GURI], src["boardUrls"])
+
+    def test_independent_discovery_cleans_cache_without_promoting_unrelated_boards(self):
+        src = self.get_source()
+        stale = "https://www.goegn.kr/goegn/na/ntt/selectNttList.do?mi=13581&bbsId=8403"
+        result = {"name": GURI, "strong": [{"url": stale, "text": "채용"}], "candidates": []}
+        sources = {"gyeonggi": {"supportOffices": [src]}, "seoul": {"supportOffices": []}}
+        with tempfile.TemporaryDirectory() as tmp:
+            cache_path = Path(tmp) / "cache.json"
+            report_path = Path(tmp) / "report.json"
+            with patch.object(discovery, "SOURCES", sources), patch.object(discovery, "CACHE", {GURI: src["boardUrls"] + [stale]}), patch.object(discovery, "CACHE_PATH", cache_path), patch.object(discovery, "REPORT_PATH", report_path), patch.object(discovery, "scan_office", return_value=result):
+                discovery.main()
+            self.assertEqual(json.loads(cache_path.read_text(encoding="utf-8"))[GURI], src["boardUrls"])
+            report = json.loads(report_path.read_text(encoding="utf-8"))
+            self.assertEqual(report["autoAdded"], [])
+            self.assertEqual(report["gyeonggi"][0]["registryExcluded"], result["strong"])
 
     def test_mismatch_in_official_board_ids_fails_closed(self):
         src = dict(self.get_source())

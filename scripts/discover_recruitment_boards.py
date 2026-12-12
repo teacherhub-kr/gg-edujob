@@ -13,6 +13,10 @@ import requests
 from bs4 import BeautifulSoup
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
+if __package__:
+    from .support_board_scope import GURI, official_support_board_urls
+else:
+    from support_board_scope import GURI, official_support_board_urls
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES_PATH = ROOT / "sources.json"
@@ -112,6 +116,19 @@ def main():
                 continue
             office = src.get("name", "")
             known = list(CACHE.get(office, []))
+            if office == GURI:
+                # Discovery remains evidence for review; only the verified
+                # five-board registry may populate this recruitment cache.
+                scoped = official_support_board_urls(src, known)
+                allowed = {canonical(u) for u in scoped}
+                result["registryExcluded"] = [
+                    item for item in result.get("strong", [])
+                    if canonical(item["url"]) not in allowed
+                ]
+                if known != scoped:
+                    CACHE[office] = list(scoped)
+                    changed = True
+                continue
             known_keys = {canonical(x) for x in known}
             for item in result.get("strong", []):
                 u = item["url"]
