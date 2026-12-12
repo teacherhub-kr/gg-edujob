@@ -32,8 +32,10 @@ class TrialTests(unittest.TestCase):
             self.assertFalse(trial.current_supervisor(dict(STATE, **changed), "fast", NOW))
 
     def invoke(self, state=STATE, selected="fast", repo=trial.REPOSITORY, *,
-               code=True, histories=None, active_pr=False):
+               code=True, histories=None, active_pr=False, active_lane=False):
         def api(_repo, path):
+            if path.startswith("actions/workflows/independent-private-scheduler.yml/"):
+                return {"workflow_runs": [{"status": "in_progress", "event": "schedule"}] if active_lane else []}
             return {"total_count": int(active_pr), "workflow_runs": ([{"event": "pull_request",
                 "path": ".github/workflows/p0-incheon-regression.yml"}] if active_pr else [])}
         with patch.object(trial, "renewed_proof", return_value=(STAMP, "a" * 40, "b" * 40)), \
@@ -49,6 +51,7 @@ class TrialTests(unittest.TestCase):
         self.assertFalse(self.invoke(state=dict(STATE, requiredRegistryComplete=False)))
         self.assertFalse(self.invoke(code=False))
         self.assertFalse(self.invoke(active_pr=True))
+        self.assertFalse(self.invoke(active_lane=True))
         self.assertFalse(self.invoke(histories={"unified-search.yml": [{"status": "queued"}]}))
         self.assertFalse(self.invoke(histories={"update-jobs.yml": [{"event": "workflow_dispatch",
             "head_branch": "main", "status": "completed", "updated_at": NOW.isoformat()}]}))
