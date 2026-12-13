@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-13T12:16:42+09:00",
+  "generatedAt": "2026-12-13T17:35:30+09:00",
   "healthy": true,
-  "total": 8004,
+  "total": 8000,
   "official": 3156,
-  "privateDisplayed": 4848,
+  "privateDisplayed": 4844,
   "enabledPrivateSources": [
     "lessoninfo",
     "cleaneye",
@@ -14,8 +14,8 @@
     "boramyc"
   ],
   "degradedPrivateSources": [],
-  "privateStableIds": 4848,
-  "privateRepresentedDirectly": 4848,
+  "privateStableIds": 4844,
+  "privateRepresentedDirectly": 4844,
   "privateRepresentedByOfficial": 0,
   "missingPrivateIds": 0,
   "missingPrivateBySource": {
@@ -46,8 +46,14 @@
   "futurePrivateDates": 0,
   "nonDirectPrivateLinks": 0,
   "nonDirectPrivateLinkExamples": [],
-  "verifiedLessoninfoCultureLinks": 156,
+  "verifiedLessoninfoCultureLinks": 155,
   "verifiedLessoninfoCultureLinkExamples": [
+    {
+      "source": "lessoninfo",
+      "sourceIdentity": "culture:id:96075",
+      "verifiedUrl": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96075",
+      "resolvedUrlType": "official"
+    },
     {
       "source": "lessoninfo",
       "sourceIdentity": "culture:id:96069",
@@ -93,8 +99,8 @@
     {
       "source": "lessoninfo",
       "sourceIdentity": "culture:id:96062",
-      "verifiedUrl": "https://www.lessoninfo.co.kr/culture-jobs/detail.php?id=96062&ckattempt=1",
-      "resolvedUrlType": "lessoninfo"
+      "verifiedUrl": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96062",
+      "resolvedUrlType": "official"
     },
     {
       "source": "lessoninfo",
@@ -161,16 +167,15 @@
       "sourceIdentity": "culture:id:96043",
       "verifiedUrl": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96043",
       "resolvedUrlType": "official"
-    },
-    {
-      "source": "lessoninfo",
-      "sourceIdentity": "culture:id:96042",
-      "verifiedUrl": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96042",
-      "resolvedUrlType": "official"
     }
   ],
-  "failClosedLessoninfoCultureLinks": 273,
+  "failClosedLessoninfoCultureLinks": 268,
   "failClosedLessoninfoCultureLinkExamples": [
+    {
+      "source": "lessoninfo",
+      "sourceIdentity": "culture:id:96074",
+      "title": "[스테이지엠] 공연사업 운영 사무직 경력 모집"
+    },
     {
       "source": "lessoninfo",
       "sourceIdentity": "culture:id:95958",
@@ -265,15 +270,16 @@
       "source": "lessoninfo",
       "sourceIdentity": "culture:id:95857",
       "title": "스토리랩 파트타이머 채용 (~12/9)"
-    },
-    {
-      "source": "lessoninfo",
-      "sourceIdentity": "culture:id:95854",
-      "title": "(재)논산문화관광재단 대표이사 공개모집 공고"
     }
   ],
-  "projectedVerifiedLessoninfoCultureLinks": 156,
+  "projectedVerifiedLessoninfoCultureLinks": 155,
   "projectedVerifiedLessoninfoCultureLinkExamples": [
+    {
+      "source": "lessoninfo",
+      "sourceIdentity": "culture:id:96075",
+      "verifiedUrl": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96075",
+      "resolvedUrlType": "official"
+    },
     {
       "source": "lessoninfo",
       "sourceIdentity": "culture:id:96069",
@@ -319,8 +325,8 @@
     {
       "source": "lessoninfo",
       "sourceIdentity": "culture:id:96062",
-      "verifiedUrl": "https://www.lessoninfo.co.kr/culture-jobs/detail.php?id=96062&ckattempt=1",
-      "resolvedUrlType": "lessoninfo"
+      "verifiedUrl": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96062",
+      "resolvedUrlType": "official"
     },
     {
       "source": "lessoninfo",
@@ -387,12 +393,6 @@
       "sourceIdentity": "culture:id:96042",
       "verifiedUrl": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96042",
       "resolvedUrlType": "official"
-    },
-    {
-      "source": "lessoninfo",
-      "sourceIdentity": "culture:id:96041",
-      "verifiedUrl": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96041",
-      "resolvedUrlType": "official"
     }
   ],
   "projectedNonDirectPrivateLinks": 0,
@@ -412,8 +412,8 @@
   "badCrossSourceAliasEvidence": 0,
   "sourceValidationPopulations": {
     "lessoninfo": {
-      "rawCount": 736,
-      "currentCount": 439
+      "rawCount": 734,
+      "currentCount": 435
     },
     "cleaneye": {
       "rawCount": 18,
