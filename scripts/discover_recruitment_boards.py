@@ -112,6 +112,22 @@ def main():
                 continue
             office = src.get("name", "")
             known = list(CACHE.get(office, []))
+            if office == "구리남양주교육지원청":
+                # Keep discovery as audit evidence, not an automatic expansion
+                # of the five explicitly verified recruitment boards.
+                from complete_support_coverage import official_support_board_urls
+                if src.get("autoDiscover") is not False:
+                    raise ValueError("Guri recruitment registry must disable auto-discovery")
+                scoped = official_support_board_urls(src, known)
+                allowed = {canonical(u) for u in scoped}
+                result["registryExcluded"] = [
+                    item for item in result.get("strong", [])
+                    if canonical(item["url"]) not in allowed
+                ]
+                if known != scoped:
+                    CACHE[office] = list(scoped)
+                    changed = True
+                continue
             known_keys = {canonical(x) for x in known}
             for item in result.get("strong", []):
                 u = item["url"]

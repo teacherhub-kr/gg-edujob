@@ -5,6 +5,8 @@ cached free/community board and office-internal boards are explicitly excluded
 from the *recruitment* 90-day completeness contract.
 """
 import sys
+import json
+import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
@@ -13,6 +15,8 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import complete_support_coverage as c  # noqa: E402
+import scrape_jobs as scraper  # noqa: E402
+import discover_recruitment_boards as discovery  # noqa: E402
 
 
 GURI = "구리남양주교육지원청"
@@ -56,6 +60,32 @@ class GuriMenuContractTests(unittest.TestCase):
     def test_live_cache_only_contains_authorized_board_urls(self):
         src = self.get_source()
         self.assertEqual(c.CACHE[GURI], src["boardUrls"])
+
+    def test_primary_scraper_uses_only_verified_registry_without_network_discovery(self):
+        src = self.get_source()
+        self.assertIs(src["autoDiscover"], False)
+        with patch.object(scraper, "CACHE", {GURI: list(src["boardUrls"])}):
+            with patch.object(scraper, "get", side_effect=AssertionError("unexpected board discovery")):
+                self.assertEqual(scraper.discover_gyeonggi_boards(src), src["boardUrls"])
+
+    def test_discovery_repairs_cache_and_keeps_new_candidates_as_evidence(self):
+        src = self.get_source()
+        stale = "https://www.goegn.kr/goegn/na/ntt/selectNttList.do?mi=13581&bbsId=8403"
+        result = {"name": GURI, "strong": [{"url": stale, "text": "채용"}], "candidates": []}
+        sources = {"gyeonggi": {"supportOffices": [src]}, "seoul": {"supportOffices": []}}
+        other = ["https://example.org/unchanged"]
+        with tempfile.TemporaryDirectory() as tmp:
+            cache_path = Path(tmp) / "cache.json"
+            report_path = Path(tmp) / "report.json"
+            cache = {GURI: src["boardUrls"] + [stale], "other": other}
+            with patch.object(discovery, "SOURCES", sources), patch.object(discovery, "CACHE", cache), patch.object(discovery, "CACHE_PATH", cache_path), patch.object(discovery, "REPORT_PATH", report_path), patch.object(discovery, "scan_office", return_value=result):
+                discovery.main()
+            persisted = json.loads(cache_path.read_text(encoding="utf-8"))
+            self.assertEqual(persisted[GURI], src["boardUrls"])
+            self.assertEqual(persisted["other"], other)
+            report = json.loads(report_path.read_text(encoding="utf-8"))
+            self.assertEqual(report["autoAdded"], [])
+            self.assertEqual(report["gyeonggi"][0]["registryExcluded"], result["strong"])
 
     def test_mismatch_in_official_board_ids_fails_closed(self):
         src = dict(self.get_source())
