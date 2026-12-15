@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T02:48:22+09:00",
+  "generatedAt": "2026-12-15T15:01:33+09:00",
   "policy": "lessoninfo-active-browser-v1",
   "healthy": true,
   "traversalComplete": true,
@@ -17,28 +17,29 @@
       "listUrl": "https://www.lessoninfo.co.kr/culture-jobs/list.php",
       "complete": true,
       "pagesScanned": 9,
-      "ids": 444,
+      "ids": 446,
       "stopReason": "end_of_pages"
     }
   ],
-  "candidateIdCount": 734,
-  "activeIdCount": 157,
-  "publishedIdCount": 157,
-  "allCandidatePublishedCount": 734,
+  "candidateIdCount": 736,
+  "activeIdCount": 165,
+  "publishedIdCount": 165,
+  "allCandidatePublishedCount": 736,
   "perSurfaceActive": {
     "afterschool-nulbom": 5,
-    "culture-arts": 152
+    "culture-arts": 160
   },
   "missingAfterCount": 0,
   "missingAfterExamples": [],
   "detailErrorCount": 0,
   "detailErrorExamples": [],
   "classificationCounts": {
-    "active": 157,
-    "outside-seoul-gyeonggi": 14,
+    "active": 165,
+    "outside-seoul-gyeonggi": 12,
     "closed-marker": 1,
     "stale-without-deadline": 283,
-    "detail-route-mismatch": 279
+    "non-recruitment": 2,
+    "detail-route-mismatch": 273
   },
   "preservedPreviousDataset": false,
   "errors": []
