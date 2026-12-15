@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-15T02:24:20+09:00",
+  "generatedAt": "2026-12-15T14:37:48+09:00",
   "healthy": true,
-  "total": 7810,
+  "total": 7815,
   "official": 2997,
-  "privateDisplayed": 4813,
+  "privateDisplayed": 4818,
   "enabledPrivateSources": [
     "lessoninfo",
     "cleaneye",
@@ -14,8 +14,8 @@
     "boramyc"
   ],
   "degradedPrivateSources": [],
-  "privateStableIds": 4813,
-  "privateRepresentedDirectly": 4813,
+  "privateStableIds": 4818,
+  "privateRepresentedDirectly": 4818,
   "privateRepresentedByOfficial": 0,
   "missingPrivateIds": 0,
   "missingPrivateBySource": {
@@ -46,7 +46,7 @@
   "futurePrivateDates": 0,
   "nonDirectPrivateLinks": 0,
   "nonDirectPrivateLinkExamples": [],
-  "verifiedLessoninfoCultureLinks": 147,
+  "verifiedLessoninfoCultureLinks": 145,
   "verifiedLessoninfoCultureLinkExamples": [
     {
       "source": "lessoninfo",
@@ -169,8 +169,18 @@
       "resolvedUrlType": "official"
     }
   ],
-  "failClosedLessoninfoCultureLinks": 275,
+  "failClosedLessoninfoCultureLinks": 279,
   "failClosedLessoninfoCultureLinkExamples": [
+    {
+      "source": "lessoninfo",
+      "sourceIdentity": "culture:id:96074",
+      "title": "[스테이지엠] 공연사업 운영 사무직 경력 모집"
+    },
+    {
+      "source": "lessoninfo",
+      "sourceIdentity": "culture:id:96073",
+      "title": "[프란츠클래식] 음악공간 리셉션·운영 신입/경력 단시간 근무자 모집 (주24~32시간)"
+    },
     {
       "source": "lessoninfo",
       "sourceIdentity": "culture:id:95958",
@@ -260,19 +270,9 @@
       "source": "lessoninfo",
       "sourceIdentity": "culture:id:95891",
       "title": "[프란츠클래식] 음악공간 리셉션·운영 담당자 모집(신입·경력)"
-    },
-    {
-      "source": "lessoninfo",
-      "sourceIdentity": "culture:id:95857",
-      "title": "스토리랩 파트타이머 채용 (~12/9)"
-    },
-    {
-      "source": "lessoninfo",
-      "sourceIdentity": "culture:id:95854",
-      "title": "(재)논산문화관광재단 대표이사 공개모집 공고"
     }
   ],
-  "projectedVerifiedLessoninfoCultureLinks": 147,
+  "projectedVerifiedLessoninfoCultureLinks": 145,
   "projectedVerifiedLessoninfoCultureLinkExamples": [
     {
       "source": "lessoninfo",
@@ -413,23 +413,23 @@
   "sourceValidationPopulations": {
     "lessoninfo": {
       "rawCount": 734,
-      "currentCount": 434
+      "currentCount": 437
     },
     "cleaneye": {
       "rawCount": 18,
       "currentCount": 0
     },
     "jobteacher": {
-      "rawCount": 4120,
-      "currentCount": 4120
+      "rawCount": 4118,
+      "currentCount": 4118
     },
     "artmore": {
       "rawCount": 246,
       "currentCount": 223
     },
     "gonggonggangsa": {
-      "rawCount": 48,
-      "currentCount": 35
+      "rawCount": 39,
+      "currentCount": 39
     },
     "seekle": {
       "rawCount": 7,

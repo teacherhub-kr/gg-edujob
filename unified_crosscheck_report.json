@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-15T02:24:21+09:00",
+  "generatedAt": "2026-12-15T14:37:51+09:00",
   "policy": "explicit-url-strong; semantic-review-only; no-title-based-delete; publication-effective-private-only",
-  "privateJobs": 4604,
+  "privateJobs": 4592,
   "officialJobs": 19187,
   "privateSources": {
     "lessoninfo": {
@@ -10,7 +10,7 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "canonicalCount": 158
+      "canonicalCount": 157
     },
     "cleaneye": {
       "name": "클린아이 잡플러스",
@@ -26,7 +26,7 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "canonicalCount": 4120
+      "canonicalCount": 4118
     },
     "artmore": {
       "name": "아트모아",
@@ -42,7 +42,7 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "canonicalCount": 48
+      "canonicalCount": 39
     },
     "seekle": {
       "name": "시립광진청소년센터",
@@ -63,10 +63,10 @@
   },
   "perSource": {
     "lessoninfo": {
-      "jobs": 158,
+      "jobs": 157,
       "strongOfficialMatches": 0,
       "semanticReviewCandidates": 0,
-      "officialGapCandidates": 9
+      "officialGapCandidates": 10
     },
     "cleaneye": {
       "jobs": 18,
@@ -75,7 +75,7 @@
       "officialGapCandidates": 0
     },
     "jobteacher": {
-      "jobs": 4120,
+      "jobs": 4118,
       "strongOfficialMatches": 0,
       "semanticReviewCandidates": 0,
       "officialGapCandidates": 35
@@ -87,10 +87,10 @@
       "officialGapCandidates": 8
     },
     "gonggonggangsa": {
-      "jobs": 48,
+      "jobs": 39,
       "strongOfficialMatches": 0,
       "semanticReviewCandidates": 0,
-      "officialGapCandidates": 6
+      "officialGapCandidates": 5
     },
     "seekle": {
       "jobs": 7,
@@ -111,6 +111,18 @@
   "strongMatches": [],
   "reviewCandidates": [],
   "gapCandidates": [
+    {
+      "privateSource": "lessoninfo",
+      "privateSourceName": "레슨인포",
+      "privateId": "board:20170316171033_6494:7685",
+      "privateTitle": "[성남 상원초 방학특강 뮤지컬 강사구인] N",
+      "provinces": [
+        "경기"
+      ],
+      "registered": "2026-12-14",
+      "url": "https://www.lessoninfo.co.kr/board/board.php?bo_table=20170316171033_6494&board_code=20130529164321_7227&code=&wr_no=7685",
+      "reason": "school-or-afterschool-private-post-with-no-official-candidate"
+    },
     {
       "privateSource": "lessoninfo",
       "privateSourceName": "레슨인포",
@@ -739,6 +751,18 @@
     {
       "privateSource": "gonggonggangsa",
       "privateSourceName": "공공강사",
+      "privateId": "gonggonggangsa:25777",
+      "privateTitle": "N 2027학년도 늘봄학교 프로그램 강사 채용 공고 - 방송댄스, 보드게임, 바이올린 외 9건",
+      "provinces": [
+        "경기"
+      ],
+      "registered": "2026-12-14",
+      "url": "https://00gangsa.com/recruitments/25777",
+      "reason": "school-or-afterschool-private-post-with-no-official-candidate"
+    },
+    {
+      "privateSource": "gonggonggangsa",
+      "privateSourceName": "공공강사",
       "privateId": "gonggonggangsa:25195",
       "privateTitle": "2027 명지초 방과후학교 영어강사 채용 공고 - 영어",
       "provinces": [
@@ -758,30 +782,6 @@
       ],
       "registered": "2026-12-04",
       "url": "https://00gangsa.com/recruitments/25571",
-      "reason": "school-or-afterschool-private-post-with-no-official-candidate"
-    },
-    {
-      "privateSource": "gonggonggangsa",
-      "privateSourceName": "공공강사",
-      "privateId": "gonggonggangsa:25324",
-      "privateTitle": "2026년 12월 성북강북교육지원청 관내 학교 교원결원 대체 시간강사 인력풀 모집공고 - 교과목/학업",
-      "provinces": [
-        "서울"
-      ],
-      "registered": "2026-12-01",
-      "url": "https://00gangsa.com/recruitments/25324",
-      "reason": "school-or-afterschool-private-post-with-no-official-candidate"
-    },
-    {
-      "privateSource": "gonggonggangsa",
-      "privateSourceName": "공공강사",
-      "privateId": "gonggonggangsa:25312",
-      "privateTitle": "2026 YDP창의예술교육센터 <예술놀이터> 예술교육가(강사) 공개모집(~12/14) - 문화예술교양",
-      "provinces": [
-        "서울"
-      ],
-      "registered": "2026-12-01",
-      "url": "https://00gangsa.com/recruitments/25312",
       "reason": "school-or-afterschool-private-post-with-no-official-candidate"
     },
     {
