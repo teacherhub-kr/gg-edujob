@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-16T15:33:40+09:00",
+  "generatedAt": "2026-12-16T21:53:27+09:00",
   "policy": "explicit-url-strong; semantic-review-only; no-title-based-delete; publication-effective-private-only",
-  "privateJobs": 4595,
+  "privateJobs": 4598,
   "officialJobs": 19187,
   "privateSources": {
     "lessoninfo": {
@@ -10,7 +10,7 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "canonicalCount": 164
+      "canonicalCount": 166
     },
     "cleaneye": {
       "name": "클린아이 잡플러스",
@@ -26,7 +26,7 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "canonicalCount": 4120
+      "canonicalCount": 4121
     },
     "artmore": {
       "name": "아트모아",
@@ -63,10 +63,10 @@
   },
   "perSource": {
     "lessoninfo": {
-      "jobs": 164,
+      "jobs": 166,
       "strongOfficialMatches": 0,
       "semanticReviewCandidates": 0,
-      "officialGapCandidates": 10
+      "officialGapCandidates": 12
     },
     "cleaneye": {
       "jobs": 18,
@@ -75,7 +75,7 @@
       "officialGapCandidates": 0
     },
     "jobteacher": {
-      "jobs": 4120,
+      "jobs": 4121,
       "strongOfficialMatches": 0,
       "semanticReviewCandidates": 0,
       "officialGapCandidates": 35
@@ -107,15 +107,39 @@
   },
   "strongOfficialMatches": 0,
   "semanticReviewCandidates": 0,
-  "officialGapCandidates": 58,
+  "officialGapCandidates": 60,
   "strongMatches": [],
   "reviewCandidates": [],
   "gapCandidates": [
     {
       "privateSource": "lessoninfo",
       "privateSourceName": "레슨인포",
+      "privateId": "board:20170316171033_6494:7687",
+      "privateTitle": "2027년 안산시 초등학교 방과후 피아노교실 강사 구인합니다. N",
+      "provinces": [
+        "경기"
+      ],
+      "registered": "2026-12-16",
+      "url": "https://www.lessoninfo.co.kr/board/board.php?bo_table=20170316171033_6494&board_code=20130529164321_7227&code=&wr_no=7687",
+      "reason": "school-or-afterschool-private-post-with-no-official-candidate"
+    },
+    {
+      "privateSource": "lessoninfo",
+      "privateSourceName": "레슨인포",
+      "privateId": "board:20170316171033_6494:7686",
+      "privateTitle": "2027년 서울시 초등학교 방과후 피아노교실 강사 구인합니다. (강동,노원,성동 포함) N",
+      "provinces": [
+        "서울"
+      ],
+      "registered": "2026-12-16",
+      "url": "https://www.lessoninfo.co.kr/board/board.php?bo_table=20170316171033_6494&board_code=20130529164321_7227&code=&wr_no=7686",
+      "reason": "school-or-afterschool-private-post-with-no-official-candidate"
+    },
+    {
+      "privateSource": "lessoninfo",
+      "privateSourceName": "레슨인포",
       "privateId": "board:20170316171033_6494:7685",
-      "privateTitle": "[성남 상원초 방학특강 뮤지컬 강사구인] N",
+      "privateTitle": "성남 상원초 방학특강 뮤지컬 강사구인 N",
       "provinces": [
         "경기"
       ],
@@ -132,7 +156,7 @@
         "경기"
       ],
       "registered": "2026-12-10",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96041",
+      "url": "https://www.lessoninfo.co.kr/culture-jobs/detail.php?id=96041&ckattempt=1",
       "reason": "school-or-afterschool-private-post-with-no-official-candidate"
     },
     {
@@ -156,7 +180,7 @@
         "경기"
       ],
       "registered": "2026-12-05",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95979",
+      "url": "",
       "reason": "school-or-afterschool-private-post-with-no-official-candidate"
     },
     {
@@ -204,7 +228,7 @@
         "서울"
       ],
       "registered": "2026-11-25",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95834",
+      "url": "",
       "reason": "school-or-afterschool-private-post-with-no-official-candidate"
     },
     {
@@ -216,7 +240,7 @@
         "서울"
       ],
       "registered": "2026-11-23",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95794",
+      "url": "",
       "reason": "school-or-afterschool-private-post-with-no-official-candidate"
     },
     {
@@ -228,7 +252,7 @@
         "서울"
       ],
       "registered": "2026-11-17",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95742",
+      "url": "",
       "reason": "school-or-afterschool-private-post-with-no-official-candidate"
     },
     {
