@@ -1,15 +1,21 @@
 {
-  "generatedAt": "2026-12-15T15:14:04+09:00",
-  "startedAt": "2026-12-15T15:04:18+09:00",
+  "generatedAt": "2026-12-16T11:06:48+09:00",
+  "startedAt": "2026-12-16T10:57:09+09:00",
   "policy": "lessoninfo-culture-cold-link-v2",
   "healthy": true,
   "totalInputJobs": 165,
-  "expiredCultureRemoved": 0,
-  "expiredCultureExamples": [],
-  "eligibleCultureRows": 160,
-  "verifiedCultureRows": 153,
-  "verifiedOfficialRows": 143,
-  "verifiedLessoninfoRows": 10,
+  "expiredCultureRemoved": 1,
+  "expiredCultureExamples": [
+    {
+      "sourceIdentity": "culture:id:96043",
+      "title": "성남아트센터 공연장 안내원 모집공고(~12/15)",
+      "applyEnd": "2026-12-15"
+    }
+  ],
+  "eligibleCultureRows": 159,
+  "verifiedCultureRows": 152,
+  "verifiedOfficialRows": 141,
+  "verifiedLessoninfoRows": 11,
   "unverifiedCultureRows": 7,
   "verificationMissingCount": 0,
   "verificationMissingExamples": [],
@@ -17,8 +23,8 @@
     "culture:id:94673"
   ],
   "reasonCounts": {
-    "cold-browser-official-title-match": 47,
-    "cold-browser-id-title-match": 10,
+    "cold-browser-official-title-match": 45,
+    "cold-browser-id-title-match": 11,
     "cold-browser-artmore-id-title-match": 96,
     "cold-browser-route-mismatch": 7
   },
