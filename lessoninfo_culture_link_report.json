@@ -1,38 +1,43 @@
 {
-  "generatedAt": "2026-12-16T22:28:04+09:00",
-  "startedAt": "2026-12-16T22:20:41+09:00",
+  "generatedAt": "2026-12-17T03:31:26+09:00",
+  "startedAt": "2026-12-17T03:23:21+09:00",
   "policy": "lessoninfo-culture-cold-link-v2",
   "healthy": true,
-  "totalInputJobs": 167,
-  "expiredCultureRemoved": 1,
+  "totalInputJobs": 172,
+  "expiredCultureRemoved": 2,
   "expiredCultureExamples": [
+    {
+      "sourceIdentity": "culture:id:96123",
+      "title": "[하우스어셔] 2027 The UniverSE 콘서트홀 공연장 안내원 모집 (~1/8)",
+      "applyEnd": "2026-01-08"
+    },
     {
       "sourceIdentity": "culture:id:96043",
       "title": "성남아트센터 공연장 안내원 모집공고(~12/15)",
       "applyEnd": "2026-12-15"
     }
   ],
-  "eligibleCultureRows": 159,
+  "eligibleCultureRows": 163,
   "verifiedCultureRows": 152,
-  "verifiedOfficialRows": 138,
-  "verifiedLessoninfoRows": 14,
-  "unverifiedCultureRows": 7,
+  "verifiedOfficialRows": 143,
+  "verifiedLessoninfoRows": 9,
+  "unverifiedCultureRows": 11,
   "verificationMissingCount": 0,
   "verificationMissingExamples": [],
   "knownBadSentinels": [
     "culture:id:94673"
   ],
   "reasonCounts": {
-    "cold-browser-official-title-match": 42,
-    "cold-browser-id-title-match": 14,
-    "cold-browser-artmore-id-title-match": 96,
-    "cold-browser-route-mismatch": 7
+    "cold-browser-official-title-match": 48,
+    "cold-browser-id-title-match": 9,
+    "cold-browser-artmore-id-title-match": 95,
+    "cold-browser-route-mismatch": 11
   },
-  "artmoreFallbackAttemptedRows": 103,
-  "artmoreFallbackRecoveredRows": 96,
+  "artmoreFallbackAttemptedRows": 106,
+  "artmoreFallbackRecoveredRows": 95,
   "artmoreFallbackOutcomeCounts": {
-    "recovered": 96,
-    "artmore-title-mismatch": 7
+    "recovered": 95,
+    "artmore-title-mismatch": 11
   },
   "artmoreFallbackPolicy": "exact-rec-idx+detail-route+title+cold-mobile-v1"
 }
