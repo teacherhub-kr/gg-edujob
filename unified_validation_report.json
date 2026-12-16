@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-16T10:32:48+09:00",
+  "generatedAt": "2026-12-16T15:33:39+09:00",
   "healthy": true,
-  "total": 7790,
+  "total": 7796,
   "official": 2985,
-  "privateDisplayed": 4805,
+  "privateDisplayed": 4811,
   "enabledPrivateSources": [
     "lessoninfo",
     "cleaneye",
@@ -14,8 +14,8 @@
     "boramyc"
   ],
   "degradedPrivateSources": [],
-  "privateStableIds": 4805,
-  "privateRepresentedDirectly": 4805,
+  "privateStableIds": 4811,
+  "privateRepresentedDirectly": 4811,
   "privateRepresentedByOfficial": 0,
   "missingPrivateIds": 0,
   "missingPrivateBySource": {
@@ -57,8 +57,8 @@
     {
       "source": "lessoninfo",
       "sourceIdentity": "culture:id:96084",
-      "verifiedUrl": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96084",
-      "resolvedUrlType": "official"
+      "verifiedUrl": "https://www.lessoninfo.co.kr/culture-jobs/detail.php?id=96084&ckattempt=1",
+      "resolvedUrlType": "lessoninfo"
     },
     {
       "source": "lessoninfo",
@@ -283,8 +283,8 @@
     {
       "source": "lessoninfo",
       "sourceIdentity": "culture:id:96084",
-      "verifiedUrl": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96084",
-      "resolvedUrlType": "official"
+      "verifiedUrl": "https://www.lessoninfo.co.kr/culture-jobs/detail.php?id=96084&ckattempt=1",
+      "resolvedUrlType": "lessoninfo"
     },
     {
       "source": "lessoninfo",
@@ -397,8 +397,14 @@
   ],
   "projectedNonDirectPrivateLinks": 0,
   "projectedNonDirectPrivateLinkExamples": [],
-  "projectedFailClosedLessoninfoCultureLinks": 0,
-  "projectedFailClosedLessoninfoCultureLinkExamples": [],
+  "projectedFailClosedLessoninfoCultureLinks": 1,
+  "projectedFailClosedLessoninfoCultureLinkExamples": [
+    {
+      "source": "lessoninfo",
+      "sourceIdentity": "culture:id:96043",
+      "title": "성남아트센터 공연장 안내원 모집공고(~12/15)"
+    }
+  ],
   "projectedUnknownPrivateSources": 0,
   "projectedUnknownPrivateSourceExamples": [],
   "duplicateStableIds": 0,
@@ -407,23 +413,23 @@
   "sourceValidationPopulations": {
     "lessoninfo": {
       "rawCount": 736,
-      "currentCount": 437
+      "currentCount": 438
     },
     "cleaneye": {
       "rawCount": 18,
       "currentCount": 0
     },
     "jobteacher": {
-      "rawCount": 4119,
-      "currentCount": 4119
+      "rawCount": 4120,
+      "currentCount": 4120
     },
     "artmore": {
       "rawCount": 246,
       "currentCount": 219
     },
     "gonggonggangsa": {
-      "rawCount": 39,
-      "currentCount": 29
+      "rawCount": 33,
+      "currentCount": 33
     },
     "seekle": {
       "rawCount": 7,

@@ -1,13 +1,22 @@
 {
   "policy": "search-result-card-exact-detail-or-nonclickable-v2",
-  "totalRows": 7790,
-  "nonDirectBeforeRepair": 280,
+  "totalRows": 7796,
+  "nonDirectBeforeRepair": 281,
   "recoveredRows": 0,
-  "nonDirectAfterRepair": 280,
+  "nonDirectAfterRepair": 281,
   "cultureFoundationRows": 88,
   "cultureFoundationNonDirectRows": 45,
   "recoveredExamples": [],
   "nonDirectExamples": [
+    {
+      "sourceIdentity": "culture:id:96043",
+      "source": "레슨인포",
+      "title": "성남아트센터 공연장 안내원 모집공고(~12/15)",
+      "school": "성남아트센터",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
     {
       "sourceIdentity": "culture:id:95984",
       "source": "레슨인포",
@@ -898,15 +907,6 @@
       "url": "",
       "reason": "lessoninfo-generic-or-missing-id",
       "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95639",
-      "source": "레슨인포",
-      "title": "[스테이지엠] 공연사업 운영 사무직 경력 모집",
-      "school": "스테이지엠",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
     }
   ],
   "cultureFoundationExamples": [
@@ -924,7 +924,7 @@
       "source": "레슨인포",
       "title": "2026년 제9차 종로문화재단 직원 공개모집 공고(문화예술행정2)",
       "school": "종로문화재단",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96084",
+      "url": "https://www.lessoninfo.co.kr/culture-jobs/detail.php?id=96084&ckattempt=1",
       "reason": "cold-browser-verified-url",
       "direct": true
     },

@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-16T10:32:50+09:00",
+  "generatedAt": "2026-12-16T15:33:40+09:00",
   "policy": "explicit-url-strong; semantic-review-only; no-title-based-delete; publication-effective-private-only",
-  "privateJobs": 4601,
+  "privateJobs": 4595,
   "officialJobs": 19187,
   "privateSources": {
     "lessoninfo": {
@@ -10,7 +10,7 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "canonicalCount": 165
+      "canonicalCount": 164
     },
     "cleaneye": {
       "name": "클린아이 잡플러스",
@@ -26,7 +26,7 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "canonicalCount": 4119
+      "canonicalCount": 4120
     },
     "artmore": {
       "name": "아트모아",
@@ -42,7 +42,7 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "canonicalCount": 39
+      "canonicalCount": 33
     },
     "seekle": {
       "name": "시립광진청소년센터",
@@ -63,7 +63,7 @@
   },
   "perSource": {
     "lessoninfo": {
-      "jobs": 165,
+      "jobs": 164,
       "strongOfficialMatches": 0,
       "semanticReviewCandidates": 0,
       "officialGapCandidates": 10
@@ -75,7 +75,7 @@
       "officialGapCandidates": 0
     },
     "jobteacher": {
-      "jobs": 4119,
+      "jobs": 4120,
       "strongOfficialMatches": 0,
       "semanticReviewCandidates": 0,
       "officialGapCandidates": 35
@@ -87,7 +87,7 @@
       "officialGapCandidates": 8
     },
     "gonggonggangsa": {
-      "jobs": 39,
+      "jobs": 33,
       "strongOfficialMatches": 0,
       "semanticReviewCandidates": 0,
       "officialGapCandidates": 5
@@ -763,6 +763,18 @@
     {
       "privateSource": "gonggonggangsa",
       "privateSourceName": "공공강사",
+      "privateId": "gonggonggangsa:25899",
+      "privateTitle": "[모집] [학교밖청소년지원센터]2027년 꿈드림 강사 공개모집 - 교과목/학업 (국어, 영어, 수학, 사회, 과학, 한국사), 언어 (영어회화, 수어, JLPT, HSK), 악기 (피아노, 밴드) 외 4건",
+      "provinces": [
+        "경기"
+      ],
+      "registered": "2026-12-10",
+      "url": "https://00gangsa.com/recruitments/25899",
+      "reason": "school-or-afterschool-private-post-with-no-official-candidate"
+    },
+    {
+      "privateSource": "gonggonggangsa",
+      "privateSourceName": "공공강사",
       "privateId": "gonggonggangsa:25195",
       "privateTitle": "2027 명지초 방과후학교 영어강사 채용 공고 - 영어",
       "provinces": [
@@ -782,18 +794,6 @@
       ],
       "registered": "2026-12-04",
       "url": "https://00gangsa.com/recruitments/25571",
-      "reason": "school-or-afterschool-private-post-with-no-official-candidate"
-    },
-    {
-      "privateSource": "gonggonggangsa",
-      "privateSourceName": "공공강사",
-      "privateId": "gonggonggangsa:25172",
-      "privateTitle": "[채용공고]2027 청소년 발달장애인 방과후활동서비스 프로그램 강사 채용공고 첨부파일 다운 - 도예/도자기, 체육, 요리/커피 외 3건",
-      "provinces": [
-        "경기"
-      ],
-      "registered": "2026-12-01",
-      "url": "https://00gangsa.com/recruitments/25172",
       "reason": "school-or-afterschool-private-post-with-no-official-candidate"
     },
     {
