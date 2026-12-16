@@ -1,36 +1,45 @@
 {
   "policy": "search-result-card-exact-detail-or-nonclickable-v2",
-  "totalRows": 7815,
-  "nonDirectBeforeRepair": 287,
+  "totalRows": 7790,
+  "nonDirectBeforeRepair": 280,
   "recoveredRows": 0,
-  "nonDirectAfterRepair": 287,
-  "cultureFoundationRows": 86,
+  "nonDirectAfterRepair": 280,
+  "cultureFoundationRows": 88,
   "cultureFoundationNonDirectRows": 45,
   "recoveredExamples": [],
   "nonDirectExamples": [
-    {
-      "sourceIdentity": "culture:id:96074",
-      "source": "레슨인포",
-      "title": "[스테이지엠] 공연사업 운영 사무직 경력 모집",
-      "school": "스테이지엠",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:96073",
-      "source": "레슨인포",
-      "title": "[프란츠클래식] 음악공간 리셉션·운영 신입/경력 단시간 근무자 모집 (주24~32시간)",
-      "school": "프란츠클래식",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
     {
       "sourceIdentity": "culture:id:95984",
       "source": "레슨인포",
       "title": "2026년 제2회 연수문화원 직원 채용 공고 (초단기 근로자)",
       "school": "연수문화원",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95983",
+      "source": "레슨인포",
+      "title": "2027 통영국제음악재단 교육사업 지도자 및 강사 모집 공고(통영시립소년소녀합창단 지휘자/합창지도자)",
+      "school": "통영국제음악재단",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95982",
+      "source": "레슨인포",
+      "title": "2027 통영국제음악재단 교육사업 지도자 및 강사 모집 공고(통영시민합창단 지휘자, 반주자, 합창지도자)",
+      "school": "통영국제음악재단",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95980",
+      "source": "레슨인포",
+      "title": "2027 통영국제음악재단 교육사업 지도자 및 강사 모집 공고(통영시민오케스트라 음악감독/교육강사)",
+      "school": "통영국제음악재단",
       "url": "",
       "reason": "lessoninfo-generic-or-missing-id",
       "direct": false
@@ -704,7 +713,7 @@
     {
       "sourceIdentity": "culture:id:95678",
       "source": "레슨인포",
-      "title": "[월간사진] 부사장 수행비서 및 비즈니스 운영 담당자 채용",
+      "title": "[월간사진] 비즈니스 운영 및 Executive Assistant 채용",
       "school": "월간사진",
       "url": "",
       "reason": "lessoninfo-generic-or-missing-id",
@@ -898,18 +907,36 @@
       "url": "",
       "reason": "lessoninfo-generic-or-missing-id",
       "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95627",
-      "source": "레슨인포",
-      "title": "롯데뮤지엄 “사랑을 담아, 미셸 들라크루아 드림” 전시 티켓 스태프/운영 스태프 모집공고",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
     }
   ],
   "cultureFoundationExamples": [
+    {
+      "sourceIdentity": "culture:id:96085",
+      "source": "레슨인포",
+      "title": "2026년 제2차 종로문화재단 고령친화직 제한경쟁 직원 공개모집 공고(환경미화)",
+      "school": "종로문화재단",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96085",
+      "reason": "cold-browser-verified-url",
+      "direct": true
+    },
+    {
+      "sourceIdentity": "culture:id:96084",
+      "source": "레슨인포",
+      "title": "2026년 제9차 종로문화재단 직원 공개모집 공고(문화예술행정2)",
+      "school": "종로문화재단",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96084",
+      "reason": "cold-browser-verified-url",
+      "direct": true
+    },
+    {
+      "sourceIdentity": "culture:id:96083",
+      "source": "레슨인포",
+      "title": "2026년 제9차 종로문화재단 직원 공개모집 공고(문화예술행정1)",
+      "school": "종로문화재단",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96083",
+      "reason": "cold-browser-verified-url",
+      "direct": true
+    },
     {
       "sourceIdentity": "culture:id:96061",
       "source": "레슨인포",
@@ -1062,15 +1089,6 @@
       "url": "",
       "reason": "lessoninfo-generic-or-missing-id",
       "direct": false
-    },
-    {
-      "sourceIdentity": "artmore:95934",
-      "source": "아트모아",
-      "title": "진행중 노원문화재단 2026년 제10차 공개채용 공고",
-      "school": "노원문화재단",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95934",
-      "reason": "artmore-rec-idx",
-      "direct": true
     },
     {
       "sourceIdentity": "culture:id:95912",
