@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-17T19:03:31+09:00",
+  "generatedAt": "2026-12-18T01:42:57+09:00",
   "policy": "explicit-url-strong; semantic-review-only; no-title-based-delete; publication-effective-private-only",
-  "privateJobs": 4597,
+  "privateJobs": 4589,
   "officialJobs": 19187,
   "privateSources": {
     "lessoninfo": {
@@ -10,7 +10,7 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "canonicalCount": 170
+      "canonicalCount": 166
     },
     "cleaneye": {
       "name": "클린아이 잡플러스",
@@ -42,7 +42,7 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "canonicalCount": 23
+      "canonicalCount": 19
     },
     "seekle": {
       "name": "시립광진청소년센터",
@@ -63,10 +63,10 @@
   },
   "perSource": {
     "lessoninfo": {
-      "jobs": 170,
+      "jobs": 166,
       "strongOfficialMatches": 0,
       "semanticReviewCandidates": 0,
-      "officialGapCandidates": 12
+      "officialGapCandidates": 11
     },
     "cleaneye": {
       "jobs": 18,
@@ -87,10 +87,10 @@
       "officialGapCandidates": 8
     },
     "gonggonggangsa": {
-      "jobs": 23,
+      "jobs": 19,
       "strongOfficialMatches": 0,
       "semanticReviewCandidates": 0,
-      "officialGapCandidates": 4
+      "officialGapCandidates": 3
     },
     "seekle": {
       "jobs": 7,
@@ -107,7 +107,7 @@
   },
   "strongOfficialMatches": 0,
   "semanticReviewCandidates": 0,
-  "officialGapCandidates": 59,
+  "officialGapCandidates": 57,
   "strongMatches": [],
   "reviewCandidates": [],
   "gapCandidates": [
@@ -241,18 +241,6 @@
       ],
       "registered": "2026-11-23",
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95794",
-      "reason": "school-or-afterschool-private-post-with-no-official-candidate"
-    },
-    {
-      "privateSource": "lessoninfo",
-      "privateSourceName": "레슨인포",
-      "privateId": "culture:id:95742",
-      "privateTitle": "[국민대학교] 학생지원팀 계약직원 모집",
-      "provinces": [
-        "서울"
-      ],
-      "registered": "2026-11-17",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95742",
       "reason": "school-or-afterschool-private-post-with-no-official-candidate"
     },
     {
@@ -806,18 +794,6 @@
       ],
       "registered": "2026-12-09",
       "url": "https://00gangsa.com/recruitments/25195",
-      "reason": "school-or-afterschool-private-post-with-no-official-candidate"
-    },
-    {
-      "privateSource": "gonggonggangsa",
-      "privateSourceName": "공공강사",
-      "privateId": "gonggonggangsa:25571",
-      "privateTitle": "[채용공고] 2027년 하남시장애인복지관 청소년방과후활동서비스 프로그램 강사모집 공고 - 공예, 미술, 체육 외 2건",
-      "provinces": [
-        "경기"
-      ],
-      "registered": "2026-12-04",
-      "url": "https://00gangsa.com/recruitments/25571",
       "reason": "school-or-afterschool-private-post-with-no-official-candidate"
     }
   ]

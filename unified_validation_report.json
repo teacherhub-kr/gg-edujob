@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-17T19:03:29+09:00",
+  "generatedAt": "2026-12-18T01:42:55+09:00",
   "healthy": true,
-  "total": 7732,
-  "official": 2963,
-  "privateDisplayed": 4769,
+  "total": 7533,
+  "official": 2769,
+  "privateDisplayed": 4764,
   "enabledPrivateSources": [
     "lessoninfo",
     "cleaneye",
@@ -14,8 +14,8 @@
     "boramyc"
   ],
   "degradedPrivateSources": [],
-  "privateStableIds": 4769,
-  "privateRepresentedDirectly": 4769,
+  "privateStableIds": 4764,
+  "privateRepresentedDirectly": 4764,
   "privateRepresentedByOfficial": 0,
   "missingPrivateIds": 0,
   "missingPrivateBySource": {
@@ -46,7 +46,7 @@
   "futurePrivateDates": 0,
   "nonDirectPrivateLinks": 0,
   "nonDirectPrivateLinkExamples": [],
-  "verifiedLessoninfoCultureLinks": 152,
+  "verifiedLessoninfoCultureLinks": 148,
   "verifiedLessoninfoCultureLinkExamples": [
     {
       "source": "lessoninfo",
@@ -169,13 +169,8 @@
       "resolvedUrlType": "lessoninfo"
     }
   ],
-  "failClosedLessoninfoCultureLinks": 230,
+  "failClosedLessoninfoCultureLinks": 239,
   "failClosedLessoninfoCultureLinkExamples": [
-    {
-      "source": "lessoninfo",
-      "sourceIdentity": "culture:id:96123",
-      "title": "[하우스어셔] 2027 The UniverSE 콘서트홀 공연장 안내원 모집 (~1/8)"
-    },
     {
       "source": "lessoninfo",
       "sourceIdentity": "culture:id:96010",
@@ -270,9 +265,14 @@
       "source": "lessoninfo",
       "sourceIdentity": "culture:id:95914",
       "title": "글로벌 No.1 공연예술 플랫폼을 함께 만들어갈 동료를 찾습니다.(공연예술 해외마케팅/그로스매니저)"
+    },
+    {
+      "source": "lessoninfo",
+      "sourceIdentity": "culture:id:95912",
+      "title": "2027년 (재)수성문화재단 문화도시본부 꿈꾸는 예술터 문화도시 조성 전문인력 공개채용 공고"
     }
   ],
-  "projectedVerifiedLessoninfoCultureLinks": 152,
+  "projectedVerifiedLessoninfoCultureLinks": 148,
   "projectedVerifiedLessoninfoCultureLinkExamples": [
     {
       "source": "lessoninfo",
@@ -397,8 +397,13 @@
   ],
   "projectedNonDirectPrivateLinks": 0,
   "projectedNonDirectPrivateLinkExamples": [],
-  "projectedFailClosedLessoninfoCultureLinks": 1,
+  "projectedFailClosedLessoninfoCultureLinks": 2,
   "projectedFailClosedLessoninfoCultureLinkExamples": [
+    {
+      "source": "lessoninfo",
+      "sourceIdentity": "culture:id:96123",
+      "title": "[하우스어셔] 2027 The UniverSE 콘서트홀 공연장 안내원 모집 (~1/8)"
+    },
     {
       "source": "lessoninfo",
       "sourceIdentity": "culture:id:96043",
@@ -412,8 +417,8 @@
   "badCrossSourceAliasEvidence": 0,
   "sourceValidationPopulations": {
     "lessoninfo": {
-      "rawCount": 695,
-      "currentCount": 401
+      "rawCount": 701,
+      "currentCount": 407
     },
     "cleaneye": {
       "rawCount": 18,
@@ -425,11 +430,11 @@
     },
     "artmore": {
       "rawCount": 246,
-      "currentCount": 218
+      "currentCount": 211
     },
     "gonggonggangsa": {
-      "rawCount": 23,
-      "currentCount": 23
+      "rawCount": 19,
+      "currentCount": 19
     },
     "seekle": {
       "rawCount": 7,

@@ -1,11 +1,11 @@
 {
   "policy": "search-result-card-exact-detail-or-nonclickable-v2",
-  "totalRows": 7732,
-  "nonDirectBeforeRepair": 242,
+  "totalRows": 7533,
+  "nonDirectBeforeRepair": 252,
   "recoveredRows": 0,
-  "nonDirectAfterRepair": 242,
-  "cultureFoundationRows": 81,
-  "cultureFoundationNonDirectRows": 42,
+  "nonDirectAfterRepair": 252,
+  "cultureFoundationRows": 75,
+  "cultureFoundationNonDirectRows": 39,
   "recoveredExamples": [],
   "nonDirectExamples": [
     {
@@ -495,10 +495,37 @@
       "direct": false
     },
     {
+      "sourceIdentity": "culture:id:95750",
+      "source": "레슨인포",
+      "title": "[한국사립박물관협회] 2026년 사립 및 사립대학박물관 예비 학예인력 지원사업 11차 인력 모집 공고",
+      "school": "한국사립박물관협회",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95749",
+      "source": "레슨인포",
+      "title": "[케이옥션] 신입·경력 경매스페셜리스트 양성과정 채용 (11월)",
+      "school": "케이옥션",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
       "sourceIdentity": "culture:id:95746",
       "source": "레슨인포",
       "title": "아르코·대학로예술극장 고객지원센터 안내원(파트타이머) 모집공고(~11.18)",
       "school": "고객지원센터",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95745",
+      "source": "레슨인포",
+      "title": "(주)출판사 시공사에서 전시기획자를 채용합니다.",
+      "school": "레슨인포 구인",
       "url": "",
       "reason": "lessoninfo-generic-or-missing-id",
       "direct": false
@@ -517,6 +544,15 @@
       "source": "레슨인포",
       "title": "춘천시립교향악단 상임단원 선발 전형(정정) 공고",
       "school": "레슨인포 구인",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:95742",
+      "source": "레슨인포",
+      "title": "[국민대학교] 학생지원팀 계약직원 모집",
+      "school": "국민대학교",
       "url": "",
       "reason": "lessoninfo-generic-or-missing-id",
       "direct": false
@@ -871,42 +907,6 @@
       "url": "",
       "reason": "lessoninfo-generic-or-missing-id",
       "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95678",
-      "source": "레슨인포",
-      "title": "[월간사진] 비즈니스 운영 및 Executive Assistant 채용",
-      "school": "월간사진",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95674",
-      "source": "레슨인포",
-      "title": "주3일 급여 400이상 스타덤엔터테인먼트 주식회사 조명감독 및 아레나 장비 가능자 구인",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95673",
-      "source": "레슨인포",
-      "title": "(재)여주세종문화관광재단 임원(비상임 이사) 공개모집 공고",
-      "school": "여주세종문화관광재단",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95672",
-      "source": "레슨인포",
-      "title": "국립극장 공연기획부 공연기획팀 공무직 및 기간제 근로자(휴직 대체) 채용 공고",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
     }
   ],
   "cultureFoundationExamples": [
@@ -1043,24 +1043,6 @@
       "school": "파주문화재단",
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95986",
       "reason": "cold-browser-verified-url",
-      "direct": true
-    },
-    {
-      "sourceIdentity": "artmore:95988",
-      "source": "아트모아",
-      "title": "진행중 2026년 제5회 (재)광명문화재단 직원 공개채용(정규직 및 기간제근로자)",
-      "school": "광명문화재단",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95988",
-      "reason": "artmore-rec-idx",
-      "direct": true
-    },
-    {
-      "sourceIdentity": "artmore:95986",
-      "source": "아트모아",
-      "title": "진행중 2026년 제5차 파주문화재단 직원채용 공고",
-      "school": "파주문화재단",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95986",
-      "reason": "artmore-rec-idx",
       "direct": true
     },
     {
@@ -1388,6 +1370,15 @@
       "direct": false
     },
     {
+      "sourceIdentity": "culture:id:95588",
+      "source": "레슨인포",
+      "title": "송은문화재단에서 《제26회 송은미술대상전》 도슨트/지킴이를 모집합니다.",
+      "school": "송은문화재단",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
       "sourceIdentity": "culture:id:95552",
       "source": "레슨인포",
       "title": "[송파문화재단] 11월 24일 롯데콘서트홀 공연 티켓 운영 아르바이트 모집",
@@ -1401,42 +1392,6 @@
       "source": "레슨인포",
       "title": "2026년 안산문화재단 기간제근로자 모집 공고(대표이사 비서)",
       "school": "안산문화재단",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95505",
-      "source": "레슨인포",
-      "title": "삼성문화재단 경력직 채용 (대외협력 1, 홍보 1)",
-      "school": "삼성문화재단",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95504",
-      "source": "레슨인포",
-      "title": "2026년 제3차 (재)생거진천 문화재단 직원채용",
-      "school": "문화재단",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95479",
-      "source": "레슨인포",
-      "title": "2026-08차 서초문화재단 직원 채용 공고",
-      "school": "서초문화재단",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95453",
-      "source": "레슨인포",
-      "title": "재단법인 관악문화재단 2026년 제4차 직원 채용공고",
-      "school": "관악문화재단",
       "url": "",
       "reason": "lessoninfo-generic-or-missing-id",
       "direct": false
@@ -1619,15 +1574,6 @@
       "school": "성동문화재단",
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95297",
       "reason": "artmore-rec-idx",
-      "direct": true
-    },
-    {
-      "sourceIdentity": "official-foundation:gyeonggi:suwon:fc9c307f63b789a0439b",
-      "source": "수원문화재단",
-      "title": "2026년 하반기 수원문화재단 직원 채용 공고",
-      "school": "수원문화재단",
-      "url": "https://www.swcf.or.kr/?p=116&page=1&viewMode=view&idx=113884",
-      "reason": "unclassified-nongeneric-url",
       "direct": true
     },
     {
