@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-17T06:57:09+09:00",
+  "generatedAt": "2026-12-17T09:02:09+09:00",
   "healthy": true,
-  "total": 7760,
+  "total": 7758,
   "official": 2963,
-  "privateDisplayed": 4797,
+  "privateDisplayed": 4795,
   "enabledPrivateSources": [
     "lessoninfo",
     "cleaneye",
@@ -14,8 +14,8 @@
     "boramyc"
   ],
   "degradedPrivateSources": [],
-  "privateStableIds": 4797,
-  "privateRepresentedDirectly": 4797,
+  "privateStableIds": 4795,
+  "privateRepresentedDirectly": 4795,
   "privateRepresentedByOfficial": 0,
   "missingPrivateIds": 0,
   "missingPrivateBySource": {
@@ -169,8 +169,13 @@
       "resolvedUrlType": "lessoninfo"
     }
   ],
-  "failClosedLessoninfoCultureLinks": 255,
+  "failClosedLessoninfoCultureLinks": 254,
   "failClosedLessoninfoCultureLinkExamples": [
+    {
+      "source": "lessoninfo",
+      "sourceIdentity": "culture:id:96123",
+      "title": "[하우스어셔] 2027 The UniverSE 콘서트홀 공연장 안내원 모집 (~1/8)"
+    },
     {
       "source": "lessoninfo",
       "sourceIdentity": "culture:id:96010",
@@ -265,11 +270,6 @@
       "source": "lessoninfo",
       "sourceIdentity": "culture:id:95914",
       "title": "글로벌 No.1 공연예술 플랫폼을 함께 만들어갈 동료를 찾습니다.(공연예술 해외마케팅/그로스매니저)"
-    },
-    {
-      "source": "lessoninfo",
-      "sourceIdentity": "culture:id:95912",
-      "title": "2027년 (재)수성문화재단 문화도시본부 꿈꾸는 예술터 문화도시 조성 전문인력 공개채용 공고"
     }
   ],
   "projectedVerifiedLessoninfoCultureLinks": 152,
@@ -397,13 +397,8 @@
   ],
   "projectedNonDirectPrivateLinks": 0,
   "projectedNonDirectPrivateLinkExamples": [],
-  "projectedFailClosedLessoninfoCultureLinks": 2,
+  "projectedFailClosedLessoninfoCultureLinks": 1,
   "projectedFailClosedLessoninfoCultureLinkExamples": [
-    {
-      "source": "lessoninfo",
-      "sourceIdentity": "culture:id:96123",
-      "title": "[하우스어셔] 2027 The UniverSE 콘서트홀 공연장 안내원 모집 (~1/8)"
-    },
     {
       "source": "lessoninfo",
       "sourceIdentity": "culture:id:96043",
@@ -417,8 +412,8 @@
   "badCrossSourceAliasEvidence": 0,
   "sourceValidationPopulations": {
     "lessoninfo": {
-      "rawCount": 721,
-      "currentCount": 427
+      "rawCount": 719,
+      "currentCount": 425
     },
     "cleaneye": {
       "rawCount": 18,
