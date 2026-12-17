@@ -3,6 +3,10 @@ name: P0 Incheon official source regression
 on:
   pull_request:
     paths:
+      - 'scripts/metro_trial_evidence.py'
+      - 'scripts/full_metro_trial.py'
+      - 'tests/test_metro_trial_evidence.py'
+      - 'tests/test_full_metro_trial.py'
       - 'scripts/merge_incheon_official.py'
       - 'scripts/collect_incheon_support.py'
       - 'scripts/ice_transport_evidence.py'
@@ -55,6 +59,10 @@ jobs:
       - name: Static compile
         run: |
           python -m py_compile scripts/merge_incheon_official.py scripts/collect_incheon_support.py scripts/ice_transport_evidence.py scripts/ensure_incheon_registry.py scripts/verify_required_regions.py scripts/stable_source_identity.py scripts/reconcile_source_ids.py scripts/update_collector_status.py scripts/verify_central_reconciliation_consistency.py scripts/verify_support_completeness.py scripts/validate_reconciliation_policy_v3.py scripts/verify_jobs.py
+      - name: Verify proof renewal and one-shot reservation contracts
+        env:
+          PYTHONPATH: scripts
+        run: python -m unittest tests.test_metro_trial_evidence tests.test_full_metro_trial
       - name: Verify narrow Incheon transient retry contract
         env:
           PYTHONPATH: scripts
