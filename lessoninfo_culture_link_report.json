@@ -1,20 +1,25 @@
 {
-  "generatedAt": "2026-12-17T18:19:16+09:00",
-  "startedAt": "2026-12-17T18:11:08+09:00",
+  "generatedAt": "2026-12-18T01:22:30+09:00",
+  "startedAt": "2026-12-18T01:14:41+09:00",
   "policy": "lessoninfo-culture-cold-link-v2",
   "healthy": true,
-  "totalInputJobs": 171,
-  "expiredCultureRemoved": 1,
+  "totalInputJobs": 168,
+  "expiredCultureRemoved": 2,
   "expiredCultureExamples": [
+    {
+      "sourceIdentity": "culture:id:96123",
+      "title": "[하우스어셔] 2027 The UniverSE 콘서트홀 공연장 안내원 모집 (~1/8)",
+      "applyEnd": "2026-01-08"
+    },
     {
       "sourceIdentity": "culture:id:96043",
       "title": "성남아트센터 공연장 안내원 모집공고(~12/15)",
       "applyEnd": "2026-12-15"
     }
   ],
-  "eligibleCultureRows": 163,
-  "verifiedCultureRows": 152,
-  "verifiedOfficialRows": 143,
+  "eligibleCultureRows": 159,
+  "verifiedCultureRows": 148,
+  "verifiedOfficialRows": 139,
   "verifiedLessoninfoRows": 9,
   "unverifiedCultureRows": 11,
   "verificationMissingCount": 0,
@@ -25,13 +30,13 @@
   "reasonCounts": {
     "cold-browser-official-title-match": 48,
     "cold-browser-id-title-match": 9,
-    "cold-browser-artmore-id-title-match": 95,
+    "cold-browser-artmore-id-title-match": 91,
     "cold-browser-route-mismatch": 11
   },
-  "artmoreFallbackAttemptedRows": 106,
-  "artmoreFallbackRecoveredRows": 95,
+  "artmoreFallbackAttemptedRows": 102,
+  "artmoreFallbackRecoveredRows": 91,
   "artmoreFallbackOutcomeCounts": {
-    "recovered": 95,
+    "recovered": 91,
     "artmore-title-mismatch": 11
   },
   "artmoreFallbackPolicy": "exact-rec-idx+detail-route+title+cold-mobile-v1"
