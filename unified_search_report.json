@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-18T16:09:53+09:00",
+  "generatedAt": "2026-12-18T23:02:07+09:00",
   "policy": "unified-search-v3-private-source-labelled-user-judgment",
   "canonicalOfficialJobs": 14952,
   "canonicalFoundationOfficialJobs": 9,
-  "canonicalPrivateJobs": 5136,
+  "canonicalPrivateJobs": 5138,
   "selectedCanonicalOfficialJobs": 2769,
   "selectedFoundationOfficialJobs": 0,
   "selectedOfficialJobs": 2769,
-  "selectedPrivateJobs": 4775,
-  "publishedJobs": 7544,
+  "selectedPrivateJobs": 4777,
+  "publishedJobs": 7546,
   "perFeed": {
     "official": 2769,
-    "private": 4775
+    "private": 4777
   },
   "privateSources": {
     "lessoninfo": {
@@ -24,17 +24,17 @@
       "count": 416,
       "rawCandidateCount": 711,
       "excludedFromUnifiedCount": 295,
-      "lastVerifiedAt": "2026-12-18T14:30:34+09:00",
+      "lastVerifiedAt": "2026-12-18T20:25:14+09:00",
       "verificationFreshness": {
         "state": "fresh",
-        "ageHours": 1.66,
+        "ageHours": 2.61,
         "maxAgeHours": 6,
-        "evidenceAt": "2026-12-18T14:30:34+09:00"
+        "evidenceAt": "2026-12-18T20:25:14+09:00"
       },
       "missingAfterCount": 0,
       "detailErrorCount": 0,
       "publicationPolicy": "live-only-closed-excluded-14d-unknown-window",
-      "unverifiedLinkCount": 256,
+      "unverifiedLinkCount": 355,
       "displayedAsPrivate": 416
     },
     "cleaneye": {
@@ -50,7 +50,7 @@
       "lastVerifiedAt": "2026-10-13T18:36:07+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1581.56,
+        "ageHours": 1588.43,
         "maxAgeHours": 24,
         "evidenceAt": "2026-10-13T18:36:07+09:00"
       },
@@ -66,22 +66,22 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "candidateCount": 4128,
-      "count": 4128,
-      "rawCandidateCount": 4128,
+      "candidateCount": 4130,
+      "count": 4130,
+      "rawCandidateCount": 4130,
       "excludedFromUnifiedCount": 0,
-      "lastVerifiedAt": "2026-12-18T14:23:27+09:00",
+      "lastVerifiedAt": "2026-12-18T18:38:50+09:00",
       "verificationFreshness": {
         "state": "fresh",
-        "ageHours": 1.78,
+        "ageHours": 4.39,
         "maxAgeHours": 6,
-        "evidenceAt": "2026-12-18T14:23:13+09:00"
+        "evidenceAt": "2026-12-18T18:38:38+09:00"
       },
       "missingAfterCount": 0,
       "detailErrorCount": 0,
       "publicationPolicy": "verified-source",
       "unverifiedLinkCount": 0,
-      "displayedAsPrivate": 4128
+      "displayedAsPrivate": 4130
     },
     "artmore": {
       "name": "아트모아",
@@ -96,7 +96,7 @@
       "lastVerifiedAt": "2026-12-10T12:02:49+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 196.12,
+        "ageHours": 202.99,
         "maxAgeHours": 6,
         "evidenceAt": "2026-12-10T12:02:49+09:00"
       },
@@ -118,8 +118,8 @@
       "excludedFromUnifiedCount": 0,
       "lastVerifiedAt": "2026-12-18T15:49:35+09:00",
       "verificationFreshness": {
-        "state": "fresh",
-        "ageHours": 0.34,
+        "state": "stale",
+        "ageHours": 7.21,
         "maxAgeHours": 6,
         "evidenceAt": "2026-12-18T15:49:35+09:00"
       },
@@ -142,7 +142,7 @@
       "lastVerifiedAt": "2026-10-12T18:48:38+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1605.35,
+        "ageHours": 1612.22,
         "maxAgeHours": 12,
         "evidenceAt": "2026-10-12T18:48:38+09:00"
       },
@@ -165,7 +165,7 @@
       "lastVerifiedAt": "2026-10-12T02:45:15+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1621.41,
+        "ageHours": 1628.28,
         "maxAgeHours": 12,
         "evidenceAt": "2026-10-12T02:45:15+09:00"
       },
@@ -187,6 +187,7 @@
   "stalePrivateSources": [
     "cleaneye",
     "artmore",
+    "gonggonggangsa",
     "seekle",
     "boramyc"
   ],
@@ -217,8 +218,8 @@
       "excluded": 3,
       "out-of-scope": 10
     },
-    "selectedWithVerifiedDirectUrl": 153,
-    "selectedWithoutVerifiedDirectUrl": 263,
+    "selectedWithVerifiedDirectUrl": 54,
+    "selectedWithoutVerifiedDirectUrl": 362,
     "sourceLabeledCurrentSelected": 176,
     "unknownDeadlineExcluded": 281,
     "unverifiedLinkSelected": 240,
