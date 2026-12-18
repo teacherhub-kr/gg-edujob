@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-18T21:00:51+09:00",
-  "startedAt": "2026-12-18T20:28:08+09:00",
+  "generatedAt": "2026-12-19T02:06:55+09:00",
+  "startedAt": "2026-12-19T01:58:08+09:00",
   "policy": "lessoninfo-culture-cold-link-v2",
   "healthy": true,
-  "totalInputJobs": 176,
-  "expiredCultureRemoved": 2,
+  "totalInputJobs": 166,
+  "expiredCultureRemoved": 3,
   "expiredCultureExamples": [
     {
       "sourceIdentity": "culture:id:96123",
@@ -12,30 +12,37 @@
       "applyEnd": "2026-01-08"
     },
     {
+      "sourceIdentity": "culture:id:96095",
+      "title": "2026 서울아트쇼 스태프를 모집합니다 ( ~ 12월 18일까지)",
+      "applyEnd": "2026-12-18"
+    },
+    {
       "sourceIdentity": "culture:id:96043",
       "title": "성남아트센터 공연장 안내원 모집공고(~12/15)",
       "applyEnd": "2026-12-15"
     }
   ],
-  "eligibleCultureRows": 167,
-  "verifiedCultureRows": 54,
-  "verifiedOfficialRows": 0,
-  "verifiedLessoninfoRows": 54,
-  "unverifiedCultureRows": 113,
+  "eligibleCultureRows": 156,
+  "verifiedCultureRows": 143,
+  "verifiedOfficialRows": 135,
+  "verifiedLessoninfoRows": 8,
+  "unverifiedCultureRows": 13,
   "verificationMissingCount": 0,
   "verificationMissingExamples": [],
   "knownBadSentinels": [
     "culture:id:94673"
   ],
   "reasonCounts": {
-    "cold-browser-id-title-match": 54,
-    "cold-browser-route-mismatch": 113
+    "cold-browser-official-title-match": 45,
+    "cold-browser-id-title-match": 8,
+    "cold-browser-artmore-id-title-match": 90,
+    "cold-browser-route-mismatch": 13
   },
-  "artmoreFallbackAttemptedRows": 113,
-  "artmoreFallbackRecoveredRows": 0,
+  "artmoreFallbackAttemptedRows": 103,
+  "artmoreFallbackRecoveredRows": 90,
   "artmoreFallbackOutcomeCounts": {
-    "artmore-navigation:TimeoutError": 98,
-    "artmore-title-mismatch": 15
+    "recovered": 90,
+    "artmore-title-mismatch": 13
   },
   "artmoreFallbackPolicy": "exact-rec-idx+detail-route+title+cold-mobile-v1"
 }
