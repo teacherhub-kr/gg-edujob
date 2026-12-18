@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-19T03:29:14+09:00",
+  "generatedAt": "2026-12-19T04:03:04+09:00",
   "policy": "unified-search-v3-private-source-labelled-user-judgment",
   "canonicalOfficialJobs": 14952,
   "canonicalFoundationOfficialJobs": 9,
-  "canonicalPrivateJobs": 5145,
+  "canonicalPrivateJobs": 5162,
   "selectedCanonicalOfficialJobs": 2599,
   "selectedFoundationOfficialJobs": 0,
   "selectedOfficialJobs": 2599,
-  "selectedPrivateJobs": 4775,
-  "publishedJobs": 7374,
+  "selectedPrivateJobs": 4834,
+  "publishedJobs": 7433,
   "perFeed": {
     "official": 2599,
-    "private": 4775
+    "private": 4834
   },
   "privateSources": {
     "lessoninfo": {
@@ -27,7 +27,7 @@
       "lastVerifiedAt": "2026-12-19T01:21:16+09:00",
       "verificationFreshness": {
         "state": "fresh",
-        "ageHours": 2.13,
+        "ageHours": 2.7,
         "maxAgeHours": 6,
         "evidenceAt": "2026-12-19T01:21:16+09:00"
       },
@@ -50,7 +50,7 @@
       "lastVerifiedAt": "2026-10-13T18:36:07+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1592.89,
+        "ageHours": 1593.45,
         "maxAgeHours": 24,
         "evidenceAt": "2026-10-13T18:36:07+09:00"
       },
@@ -70,12 +70,12 @@
       "count": 4129,
       "rawCandidateCount": 4129,
       "excludedFromUnifiedCount": 0,
-      "lastVerifiedAt": "2026-12-18T23:18:55+09:00",
+      "lastVerifiedAt": "2026-12-19T03:54:40+09:00",
       "verificationFreshness": {
         "state": "fresh",
-        "ageHours": 4.18,
+        "ageHours": 0.14,
         "maxAgeHours": 6,
-        "evidenceAt": "2026-12-18T23:18:43+09:00"
+        "evidenceAt": "2026-12-19T03:54:29+09:00"
       },
       "missingAfterCount": 0,
       "detailErrorCount": 0,
@@ -89,22 +89,22 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "candidateCount": 207,
-      "count": 207,
-      "rawCandidateCount": 246,
-      "excludedFromUnifiedCount": 39,
-      "lastVerifiedAt": "2026-12-10T12:02:49+09:00",
+      "candidateCount": 266,
+      "count": 266,
+      "rawCandidateCount": 267,
+      "excludedFromUnifiedCount": 1,
+      "lastVerifiedAt": "2026-12-19T03:33:54+09:00",
       "verificationFreshness": {
-        "state": "stale",
-        "ageHours": 207.44,
+        "state": "fresh",
+        "ageHours": 0.49,
         "maxAgeHours": 6,
-        "evidenceAt": "2026-12-10T12:02:49+09:00"
+        "evidenceAt": "2026-12-19T03:33:54+09:00"
       },
       "missingAfterCount": 0,
       "detailErrorCount": 0,
       "publicationPolicy": "verified-source",
       "unverifiedLinkCount": 0,
-      "displayedAsPrivate": 207
+      "displayedAsPrivate": 266
     },
     "gonggonggangsa": {
       "name": "공공강사",
@@ -114,14 +114,14 @@
       "ok": true,
       "candidateCount": 23,
       "count": 23,
-      "rawCandidateCount": 27,
-      "excludedFromUnifiedCount": 4,
-      "lastVerifiedAt": "2026-12-18T23:05:21+09:00",
+      "rawCandidateCount": 23,
+      "excludedFromUnifiedCount": 0,
+      "lastVerifiedAt": "2026-12-19T03:41:42+09:00",
       "verificationFreshness": {
         "state": "fresh",
-        "ageHours": 4.4,
+        "ageHours": 0.36,
         "maxAgeHours": 6,
-        "evidenceAt": "2026-12-18T23:05:21+09:00"
+        "evidenceAt": "2026-12-19T03:41:42+09:00"
       },
       "missingAfterCount": 0,
       "detailErrorCount": 0,
@@ -142,7 +142,7 @@
       "lastVerifiedAt": "2026-10-12T18:48:38+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1616.68,
+        "ageHours": 1617.24,
         "maxAgeHours": 12,
         "evidenceAt": "2026-10-12T18:48:38+09:00"
       },
@@ -165,7 +165,7 @@
       "lastVerifiedAt": "2026-10-12T02:45:15+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1632.73,
+        "ageHours": 1633.3,
         "maxAgeHours": 12,
         "evidenceAt": "2026-10-12T02:45:15+09:00"
       },
@@ -186,7 +186,6 @@
   "allPublicationEnabledSourcesFresh": false,
   "stalePrivateSources": [
     "cleaneye",
-    "artmore",
     "seekle",
     "boramyc"
   ],
