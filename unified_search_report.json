@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T10:46:30+09:00",
+  "generatedAt": "2026-12-19T15:11:12+09:00",
   "policy": "unified-search-v3-private-source-labelled-user-judgment",
   "canonicalOfficialJobs": 14952,
   "canonicalFoundationOfficialJobs": 9,
@@ -24,12 +24,12 @@
       "count": 418,
       "rawCandidateCount": 715,
       "excludedFromUnifiedCount": 297,
-      "lastVerifiedAt": "2026-12-19T06:14:54+09:00",
+      "lastVerifiedAt": "2026-12-19T11:24:32+09:00",
       "verificationFreshness": {
         "state": "fresh",
-        "ageHours": 4.53,
+        "ageHours": 3.78,
         "maxAgeHours": 6,
-        "evidenceAt": "2026-12-19T06:14:54+09:00"
+        "evidenceAt": "2026-12-19T11:24:32+09:00"
       },
       "missingAfterCount": 0,
       "detailErrorCount": 0,
@@ -50,7 +50,7 @@
       "lastVerifiedAt": "2026-10-13T18:36:07+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1600.17,
+        "ageHours": 1604.58,
         "maxAgeHours": 24,
         "evidenceAt": "2026-10-13T18:36:07+09:00"
       },
@@ -73,7 +73,7 @@
       "lastVerifiedAt": "2026-12-19T09:44:38+09:00",
       "verificationFreshness": {
         "state": "fresh",
-        "ageHours": 1.03,
+        "ageHours": 5.45,
         "maxAgeHours": 6,
         "evidenceAt": "2026-12-19T09:44:27+09:00"
       },
@@ -95,8 +95,8 @@
       "excludedFromUnifiedCount": 1,
       "lastVerifiedAt": "2026-12-19T08:05:53+09:00",
       "verificationFreshness": {
-        "state": "fresh",
-        "ageHours": 2.68,
+        "state": "stale",
+        "ageHours": 7.09,
         "maxAgeHours": 6,
         "evidenceAt": "2026-12-19T08:05:53+09:00"
       },
@@ -119,7 +119,7 @@
       "lastVerifiedAt": "2026-12-19T09:28:30+09:00",
       "verificationFreshness": {
         "state": "fresh",
-        "ageHours": 1.3,
+        "ageHours": 5.71,
         "maxAgeHours": 6,
         "evidenceAt": "2026-12-19T09:28:30+09:00"
       },
@@ -142,7 +142,7 @@
       "lastVerifiedAt": "2026-10-12T18:48:38+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1623.96,
+        "ageHours": 1628.38,
         "maxAgeHours": 12,
         "evidenceAt": "2026-10-12T18:48:38+09:00"
       },
@@ -165,7 +165,7 @@
       "lastVerifiedAt": "2026-10-12T02:45:15+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1640.02,
+        "ageHours": 1644.43,
         "maxAgeHours": 12,
         "evidenceAt": "2026-10-12T02:45:15+09:00"
       },
@@ -186,6 +186,7 @@
   "allPublicationEnabledSourcesFresh": false,
   "stalePrivateSources": [
     "cleaneye",
+    "artmore",
     "seekle",
     "boramyc"
   ],
