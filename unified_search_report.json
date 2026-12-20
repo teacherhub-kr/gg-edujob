@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-20T23:26:31+09:00",
+  "generatedAt": "2026-12-21T01:24:56+09:00",
   "policy": "unified-search-v3-private-source-labelled-user-judgment",
   "canonicalOfficialJobs": 15260,
   "canonicalFoundationOfficialJobs": 9,
-  "canonicalPrivateJobs": 5181,
-  "selectedCanonicalOfficialJobs": 4124,
+  "canonicalPrivateJobs": 5176,
+  "selectedCanonicalOfficialJobs": 3982,
   "selectedFoundationOfficialJobs": 0,
-  "selectedOfficialJobs": 4124,
-  "selectedPrivateJobs": 4852,
-  "publishedJobs": 8976,
+  "selectedOfficialJobs": 3982,
+  "selectedPrivateJobs": 4846,
+  "publishedJobs": 8828,
   "perFeed": {
-    "official": 4124,
-    "private": 4852
+    "official": 3982,
+    "private": 4846
   },
   "privateSources": {
     "lessoninfo": {
@@ -27,7 +27,7 @@
       "lastVerifiedAt": "2026-12-20T20:29:54+09:00",
       "verificationFreshness": {
         "state": "fresh",
-        "ageHours": 2.94,
+        "ageHours": 4.92,
         "maxAgeHours": 6,
         "evidenceAt": "2026-12-20T20:29:54+09:00"
       },
@@ -50,7 +50,7 @@
       "lastVerifiedAt": "2026-10-13T18:36:07+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1636.84,
+        "ageHours": 1638.81,
         "maxAgeHours": 24,
         "evidenceAt": "2026-10-13T18:36:07+09:00"
       },
@@ -73,7 +73,7 @@
       "lastVerifiedAt": "2026-12-20T20:51:16+09:00",
       "verificationFreshness": {
         "state": "fresh",
-        "ageHours": 2.59,
+        "ageHours": 4.56,
         "maxAgeHours": 6,
         "evidenceAt": "2026-12-20T20:51:05+09:00"
       },
@@ -89,22 +89,22 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "candidateCount": 266,
-      "count": 266,
-      "rawCandidateCount": 267,
+      "candidateCount": 261,
+      "count": 261,
+      "rawCandidateCount": 262,
       "excludedFromUnifiedCount": 1,
-      "lastVerifiedAt": "2026-12-19T08:05:53+09:00",
+      "lastVerifiedAt": "2026-12-20T23:30:52+09:00",
       "verificationFreshness": {
-        "state": "stale",
-        "ageHours": 39.34,
+        "state": "fresh",
+        "ageHours": 1.9,
         "maxAgeHours": 6,
-        "evidenceAt": "2026-12-19T08:05:53+09:00"
+        "evidenceAt": "2026-12-20T23:30:52+09:00"
       },
       "missingAfterCount": 0,
       "detailErrorCount": 0,
       "publicationPolicy": "verified-source",
       "unverifiedLinkCount": 0,
-      "displayedAsPrivate": 266
+      "displayedAsPrivate": 261
     },
     "gonggonggangsa": {
       "name": "공공강사",
@@ -112,14 +112,14 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "candidateCount": 21,
-      "count": 21,
+      "candidateCount": 20,
+      "count": 20,
       "rawCandidateCount": 21,
-      "excludedFromUnifiedCount": 0,
+      "excludedFromUnifiedCount": 1,
       "lastVerifiedAt": "2026-12-20T20:20:01+09:00",
       "verificationFreshness": {
         "state": "fresh",
-        "ageHours": 3.11,
+        "ageHours": 5.08,
         "maxAgeHours": 6,
         "evidenceAt": "2026-12-20T20:20:01+09:00"
       },
@@ -127,7 +127,7 @@
       "detailErrorCount": 0,
       "publicationPolicy": "verified-source",
       "unverifiedLinkCount": 0,
-      "displayedAsPrivate": 21
+      "displayedAsPrivate": 20
     },
     "seekle": {
       "name": "시립광진청소년센터",
@@ -142,7 +142,7 @@
       "lastVerifiedAt": "2026-10-12T18:48:38+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1660.63,
+        "ageHours": 1662.61,
         "maxAgeHours": 12,
         "evidenceAt": "2026-10-12T18:48:38+09:00"
       },
@@ -165,7 +165,7 @@
       "lastVerifiedAt": "2026-10-12T02:45:15+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1676.69,
+        "ageHours": 1678.66,
         "maxAgeHours": 12,
         "evidenceAt": "2026-10-12T02:45:15+09:00"
       },
@@ -186,7 +186,6 @@
   "allPublicationEnabledSourcesFresh": false,
   "stalePrivateSources": [
     "cleaneye",
-    "artmore",
     "seekle",
     "boramyc"
   ],
