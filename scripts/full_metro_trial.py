@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """One controlled post-merge production trial, not a release of the ICE hold.
 
-The approved stage-budget repair branch must supply a fresh merged-head
+The explicitly reviewed renewal branch must supply a fresh merged-head
 read-only 90-day proof before at most one new production Fast attempt. The ordinary supervisor still owns
 circuit/backoff, and existing production guards still own publication.
 A failed/aborted attempt consumes this evidence; obtain a new reviewed proof
@@ -90,8 +90,24 @@ def matching_collector_code(proof_head, proof_merge):
                    ".github/workflows/p0-incheon-regression.yml",
                    ".github/workflows/reconciliation-population-preflight.yml",
                    ".github/workflows/production-operations-watchdog.yml",
-                   ".github/workflows/seoul-gyeonggi-official.yml").strip()
+                   ".github/workflows/seoul-gyeonggi-official.yml",
+                   ".github/workflows/independent-private-scheduler.yml",
+                   ".github/workflows/unified-search.yml").strip()
     return not changed
+
+
+def unconsumed_reviewed_proof(repo, now):
+    """Read-only bounded reservation: no TTL extension or dispatch authority."""
+    if repo != REPOSITORY:
+        return False
+    evidence = renewed_proof(_api, repo, now, timestamp)
+    if evidence is None:
+        return False
+    stamp, proof_head, proof_merge = evidence
+    if not matching_collector_code(proof_head, proof_merge):
+        return False
+    histories = {name: _runs(repo, name) for name in FULL_WRITERS}
+    return no_attempt_since_proof(histories, stamp, now)
 
 
 def trial_available(state, selected, now, repo=None):
@@ -104,14 +120,15 @@ def trial_available(state, selected, now, repo=None):
     if repo != REPOSITORY:
         return False
     try:
-        evidence = renewed_proof(_api, repo, now, timestamp)
-        if evidence is None:
+        if not unconsumed_reviewed_proof(repo, now):
             return False
-        stamp, proof_head, proof_merge = evidence
-        if not matching_collector_code(proof_head, proof_merge):
+        # The private drain may be between child dispatches. Wait for its
+        # scheduler itself (schedule OR dispatch) to finish, not just children.
+        lane = _api(repo, "actions/workflows/independent-private-scheduler.yml/runs?branch=main&per_page=100")
+        lane_runs = lane.get("workflow_runs")
+        if not isinstance(lane_runs, list):
             return False
-        histories = {name: _runs(repo, name) for name in FULL_WRITERS}
-        if not no_attempt_since_proof(histories, stamp, now):
+        if any(r.get("status") in ACTIVE for r in lane_runs):
             return False
         # Fresh per-target reads protect the shared publication slot.
         for name in OTHER_WRITERS:

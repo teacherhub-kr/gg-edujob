@@ -535,17 +535,58 @@ def scrape_board(board: dict, lookback_days: int, max_pages: int, check_only: bo
         if page == 1 or page % 10 == 0:
             print(f"ICE_PAGE_PROGRESS board={board['bbsId']} next_page={page} scanned={pages_scanned}", flush=True)
         page_url = with_page(board["url"], page)
+        paging_form_fallback_evidence = {}
         try:
             if page == 1 or previous_response is None:
                 response = fetch_with_one_explicit_retry(page_url)
             else:
                 response = fetch_paging_form(previous_response, page, board)
+        except ValueError as exc:
+            # A valid ICE list page can occasionally expose a pagingForm for a
+            # different embedded board. Never submit that mismatched form. Make
+            # one bounded GET to the canonical board+currPage URL and accept it
+            # only after the normal parser proves a non-replayed ID population.
+            if page <= 1 or str(exc) != "ICE official pagingForm board identity mismatch":
+                access_error = f"{type(exc).__name__}: {str(exc)[:160]}"
+                break
+            paging_form_fallback_evidence = {
+                "attempted": True,
+                "reason": "board-identity-mismatch",
+                "success": False,
+            }
+            reset_session()
+            try:
+                response = fetch_with_one_explicit_retry(page_url)
+            except Exception as fallback_exc:
+                access_error = (
+                    "ValueError: ICE official pagingForm board identity mismatch; "
+                    f"bounded GET failed: {type(fallback_exc).__name__}"
+                )
+                break
         except Exception as exc:
             access_error = f"{type(exc).__name__}: {str(exc)[:160]}"
             break
 
         pages_scanned += 1
         rows, meta = parse_table_rows(response.text, response.url, lookback_days, board)
+        if paging_form_fallback_evidence:
+            fallback_signature = tuple(meta.get("pageIds") or [])
+            paging_form_fallback_evidence.update({
+                "httpStatus": int(response.status_code),
+                "responseBytes": len(response.content or b""),
+                "rawRows": int(meta.get("rawRows") or 0),
+                "distinct": bool(
+                    fallback_signature
+                    and fallback_signature not in seen_page_signatures
+                ),
+            })
+            if not fallback_signature or fallback_signature in seen_page_signatures:
+                access_error = (
+                    "ValueError: ICE official pagingForm board identity mismatch; "
+                    "bounded GET did not prove distinct official IDs"
+                )
+                break
+            paging_form_fallback_evidence["success"] = True
         # ICE intermittently returns a tiny HTTP-200 body (~77 bytes) on the
         # first list page. Only for that narrow signature, reset the session,
         # visit the matching official landing page once, then retry the exact
@@ -612,6 +653,7 @@ def scrape_board(board: dict, lookback_days: int, max_pages: int, check_only: bo
                 "|".join(meta.get("pageIds") or []).encode("utf-8")
             ).hexdigest()[:16],
             "getFallback": get_fallback_evidence,
+            "pagingFormFallback": paging_form_fallback_evidence,
         })
         if len(response.content or b"") <= MAX_EXCERPT_SOURCE_BYTES:
             # Identify whether the small body is a redirect, block notice, or template.
