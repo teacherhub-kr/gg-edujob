@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-22T01:15:50+09:00",
+  "generatedAt": "2026-12-22T03:56:11+09:00",
   "policy": "unified-search-v3-private-source-labelled-user-judgment",
   "canonicalOfficialJobs": 14973,
   "canonicalFoundationOfficialJobs": 9,
-  "canonicalPrivateJobs": 5075,
+  "canonicalPrivateJobs": 5101,
   "selectedCanonicalOfficialJobs": 3807,
   "selectedFoundationOfficialJobs": 0,
   "selectedOfficialJobs": 3807,
-  "selectedPrivateJobs": 4744,
-  "publishedJobs": 8551,
+  "selectedPrivateJobs": 4773,
+  "publishedJobs": 8580,
   "perFeed": {
     "official": 3807,
-    "private": 4744
+    "private": 4773
   },
   "privateSources": {
     "lessoninfo": {
@@ -24,12 +24,12 @@
       "count": 346,
       "rawCandidateCount": 642,
       "excludedFromUnifiedCount": 296,
-      "lastVerifiedAt": "2026-12-21T15:54:42+09:00",
+      "lastVerifiedAt": "2026-12-22T01:32:51+09:00",
       "verificationFreshness": {
-        "state": "stale",
-        "ageHours": 9.35,
+        "state": "fresh",
+        "ageHours": 2.39,
         "maxAgeHours": 6,
-        "evidenceAt": "2026-12-21T15:54:42+09:00"
+        "evidenceAt": "2026-12-22T01:32:51+09:00"
       },
       "missingAfterCount": 0,
       "detailErrorCount": 0,
@@ -50,7 +50,7 @@
       "lastVerifiedAt": "2026-10-13T18:36:07+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1662.66,
+        "ageHours": 1665.33,
         "maxAgeHours": 24,
         "evidenceAt": "2026-10-13T18:36:07+09:00"
       },
@@ -66,22 +66,22 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "candidateCount": 4131,
-      "count": 4131,
-      "rawCandidateCount": 4131,
+      "candidateCount": 4135,
+      "count": 4135,
+      "rawCandidateCount": 4135,
       "excludedFromUnifiedCount": 0,
-      "lastVerifiedAt": "2026-12-21T16:17:38+09:00",
+      "lastVerifiedAt": "2026-12-22T01:54:58+09:00",
       "verificationFreshness": {
-        "state": "stale",
-        "ageHours": 8.97,
+        "state": "fresh",
+        "ageHours": 2.02,
         "maxAgeHours": 6,
-        "evidenceAt": "2026-12-21T16:17:25+09:00"
+        "evidenceAt": "2026-12-22T01:54:47+09:00"
       },
       "missingAfterCount": 0,
       "detailErrorCount": 0,
       "publicationPolicy": "verified-source",
       "unverifiedLinkCount": 0,
-      "displayedAsPrivate": 4131
+      "displayedAsPrivate": 4135
     },
     "artmore": {
       "name": "아트모아",
@@ -96,7 +96,7 @@
       "lastVerifiedAt": "2026-12-21T15:37:40+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 9.64,
+        "ageHours": 12.31,
         "maxAgeHours": 6,
         "evidenceAt": "2026-12-21T15:37:40+09:00"
       },
@@ -112,22 +112,22 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "candidateCount": 17,
-      "count": 17,
-      "rawCandidateCount": 20,
-      "excludedFromUnifiedCount": 3,
-      "lastVerifiedAt": "2026-12-21T15:45:59+09:00",
+      "candidateCount": 42,
+      "count": 42,
+      "rawCandidateCount": 42,
+      "excludedFromUnifiedCount": 0,
+      "lastVerifiedAt": "2026-12-22T01:20:05+09:00",
       "verificationFreshness": {
-        "state": "stale",
-        "ageHours": 9.5,
+        "state": "fresh",
+        "ageHours": 2.6,
         "maxAgeHours": 6,
-        "evidenceAt": "2026-12-21T15:45:59+09:00"
+        "evidenceAt": "2026-12-22T01:20:05+09:00"
       },
       "missingAfterCount": 0,
       "detailErrorCount": 0,
       "publicationPolicy": "verified-source",
       "unverifiedLinkCount": 0,
-      "displayedAsPrivate": 17
+      "displayedAsPrivate": 42
     },
     "seekle": {
       "name": "시립광진청소년센터",
@@ -142,7 +142,7 @@
       "lastVerifiedAt": "2026-10-12T18:48:38+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1686.45,
+        "ageHours": 1689.13,
         "maxAgeHours": 12,
         "evidenceAt": "2026-10-12T18:48:38+09:00"
       },
@@ -165,7 +165,7 @@
       "lastVerifiedAt": "2026-10-12T02:45:15+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1702.51,
+        "ageHours": 1705.18,
         "maxAgeHours": 12,
         "evidenceAt": "2026-10-12T02:45:15+09:00"
       },
@@ -185,11 +185,8 @@
   "allPublicationEnabledSourcesHealthy": true,
   "allPublicationEnabledSourcesFresh": false,
   "stalePrivateSources": [
-    "lessoninfo",
     "cleaneye",
-    "jobteacher",
     "artmore",
-    "gonggonggangsa",
     "seekle",
     "boramyc"
   ],
