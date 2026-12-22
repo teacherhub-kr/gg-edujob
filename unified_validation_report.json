@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-22T14:06:18+09:00",
+  "generatedAt": "2026-12-22T17:50:20+09:00",
   "healthy": true,
-  "total": 8800,
+  "total": 8796,
   "official": 4017,
-  "privateDisplayed": 4783,
+  "privateDisplayed": 4779,
   "enabledPrivateSources": [
     "lessoninfo",
     "cleaneye",
@@ -14,8 +14,8 @@
     "boramyc"
   ],
   "degradedPrivateSources": [],
-  "privateStableIds": 4783,
-  "privateRepresentedDirectly": 4783,
+  "privateStableIds": 4779,
+  "privateRepresentedDirectly": 4779,
   "privateRepresentedByOfficial": 0,
   "missingPrivateIds": 0,
   "missingPrivateBySource": {
@@ -57,14 +57,14 @@
     {
       "source": "lessoninfo",
       "sourceIdentity": "culture:id:96198",
-      "verifiedUrl": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96198",
-      "resolvedUrlType": "official"
+      "verifiedUrl": "https://www.lessoninfo.co.kr/culture-jobs/detail.php?id=96198&ckattempt=1",
+      "resolvedUrlType": "lessoninfo"
     },
     {
       "source": "lessoninfo",
       "sourceIdentity": "culture:id:96197",
-      "verifiedUrl": "https://www.lessoninfo.co.kr/culture-jobs/detail.php?id=96197&ckattempt=1",
-      "resolvedUrlType": "lessoninfo"
+      "verifiedUrl": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96197",
+      "resolvedUrlType": "official"
     },
     {
       "source": "lessoninfo",
@@ -169,7 +169,7 @@
       "resolvedUrlType": "official"
     }
   ],
-  "failClosedLessoninfoCultureLinks": 172,
+  "failClosedLessoninfoCultureLinks": 168,
   "failClosedLessoninfoCultureLinkExamples": [
     {
       "source": "lessoninfo",
@@ -283,14 +283,14 @@
     {
       "source": "lessoninfo",
       "sourceIdentity": "culture:id:96198",
-      "verifiedUrl": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96198",
-      "resolvedUrlType": "official"
+      "verifiedUrl": "https://www.lessoninfo.co.kr/culture-jobs/detail.php?id=96198&ckattempt=1",
+      "resolvedUrlType": "lessoninfo"
     },
     {
       "source": "lessoninfo",
       "sourceIdentity": "culture:id:96197",
-      "verifiedUrl": "https://www.lessoninfo.co.kr/culture-jobs/detail.php?id=96197&ckattempt=1",
-      "resolvedUrlType": "lessoninfo"
+      "verifiedUrl": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96197",
+      "resolvedUrlType": "official"
     },
     {
       "source": "lessoninfo",
@@ -422,8 +422,8 @@
   "badCrossSourceAliasEvidence": 0,
   "sourceValidationPopulations": {
     "lessoninfo": {
-      "rawCount": 650,
-      "currentCount": 356
+      "rawCount": 646,
+      "currentCount": 352
     },
     "cleaneye": {
       "rawCount": 18,
