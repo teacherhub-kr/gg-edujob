@@ -1,11 +1,16 @@
 {
-  "generatedAt": "2026-12-22T21:42:50+09:00",
-  "startedAt": "2026-12-22T21:31:48+09:00",
+  "generatedAt": "2026-12-23T03:18:40+09:00",
+  "startedAt": "2026-12-23T03:07:54+09:00",
   "policy": "lessoninfo-culture-cold-link-v2",
   "healthy": true,
-  "totalInputJobs": 183,
-  "expiredCultureRemoved": 2,
+  "totalInputJobs": 184,
+  "expiredCultureRemoved": 3,
   "expiredCultureExamples": [
+    {
+      "sourceIdentity": "culture:id:96159",
+      "title": "(사)한국사립미술관협회 지원사업 실무담당자 채용 공고(~12.22까지 서류접수)",
+      "applyEnd": "2026-12-22"
+    },
     {
       "sourceIdentity": "culture:id:96123",
       "title": "[하우스어셔] 2027 The UniverSE 콘서트홀 공연장 안내원 모집 (~1/8)",
@@ -17,10 +22,10 @@
       "applyEnd": "2026-12-18"
     }
   ],
-  "eligibleCultureRows": 174,
-  "verifiedCultureRows": 158,
+  "eligibleCultureRows": 173,
+  "verifiedCultureRows": 157,
   "verifiedOfficialRows": 147,
-  "verifiedLessoninfoRows": 11,
+  "verifiedLessoninfoRows": 10,
   "unverifiedCultureRows": 16,
   "verificationMissingCount": 0,
   "verificationMissingExamples": [],
@@ -29,7 +34,7 @@
   ],
   "reasonCounts": {
     "cold-browser-official-title-match": 45,
-    "cold-browser-id-title-match": 11,
+    "cold-browser-id-title-match": 10,
     "cold-browser-artmore-id-title-match": 102,
     "cold-browser-route-mismatch": 16
   },
