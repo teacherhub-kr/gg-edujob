@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-23T02:52:38+09:00",
+  "generatedAt": "2026-12-23T04:20:40+09:00",
   "policy": "explicit-url-strong; semantic-review-only; no-title-based-delete; publication-effective-private-only",
-  "privateJobs": 4663,
+  "privateJobs": 4659,
   "officialJobs": 19187,
   "privateSources": {
     "lessoninfo": {
@@ -42,7 +42,7 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "canonicalCount": 47
+      "canonicalCount": 43
     },
     "seekle": {
       "name": "시립광진청소년센터",
@@ -66,7 +66,7 @@
       "jobs": 181,
       "strongOfficialMatches": 0,
       "semanticReviewCandidates": 0,
-      "officialGapCandidates": 11
+      "officialGapCandidates": 12
     },
     "cleaneye": {
       "jobs": 18,
@@ -87,10 +87,10 @@
       "officialGapCandidates": 7
     },
     "gonggonggangsa": {
-      "jobs": 47,
+      "jobs": 43,
       "strongOfficialMatches": 0,
       "semanticReviewCandidates": 0,
-      "officialGapCandidates": 7
+      "officialGapCandidates": 6
     },
     "seekle": {
       "jobs": 7,
@@ -111,6 +111,18 @@
   "strongMatches": [],
   "reviewCandidates": [],
   "gapCandidates": [
+    {
+      "privateSource": "lessoninfo",
+      "privateSourceName": "레슨인포",
+      "privateId": "board:20170316171033_6494:7688",
+      "privateTitle": "오케스트라 지휘자 구인 N",
+      "provinces": [
+        "경기"
+      ],
+      "registered": "2026-12-23",
+      "url": "https://www.lessoninfo.co.kr/board/board.php?bo_table=20170316171033_6494&board_code=20130529164321_7227&code=&wr_no=7688",
+      "reason": "school-or-afterschool-private-post-with-no-official-candidate"
+    },
     {
       "privateSource": "lessoninfo",
       "privateSourceName": "레슨인포",
@@ -818,18 +830,6 @@
       ],
       "registered": "2026-12-10",
       "url": "https://00gangsa.com/recruitments/25899",
-      "reason": "school-or-afterschool-private-post-with-no-official-candidate"
-    },
-    {
-      "privateSource": "gonggonggangsa",
-      "privateSourceName": "공공강사",
-      "privateId": "gonggonggangsa:25195",
-      "privateTitle": "2027 명지초 방과후학교 영어강사 채용 공고 - 영어",
-      "provinces": [
-        "서울"
-      ],
-      "registered": "2026-12-09",
-      "url": "https://00gangsa.com/recruitments/25195",
       "reason": "school-or-afterschool-private-post-with-no-official-candidate"
     }
   ]

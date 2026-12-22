@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-23T02:52:36+09:00",
+  "generatedAt": "2026-12-23T04:20:38+09:00",
   "healthy": true,
-  "total": 8493,
+  "total": 8496,
   "official": 3697,
-  "privateDisplayed": 4796,
+  "privateDisplayed": 4799,
   "enabledPrivateSources": [
     "lessoninfo",
     "cleaneye",
@@ -14,8 +14,8 @@
     "boramyc"
   ],
   "degradedPrivateSources": [],
-  "privateStableIds": 4796,
-  "privateRepresentedDirectly": 4796,
+  "privateStableIds": 4799,
+  "privateRepresentedDirectly": 4799,
   "privateRepresentedByOfficial": 0,
   "missingPrivateIds": 0,
   "missingPrivateBySource": {
@@ -63,8 +63,8 @@
     {
       "source": "lessoninfo",
       "sourceIdentity": "culture:id:96197",
-      "verifiedUrl": "https://www.lessoninfo.co.kr/culture-jobs/detail.php?id=96197&ckattempt=1",
-      "resolvedUrlType": "lessoninfo"
+      "verifiedUrl": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96197",
+      "resolvedUrlType": "official"
     },
     {
       "source": "lessoninfo",
@@ -289,8 +289,8 @@
     {
       "source": "lessoninfo",
       "sourceIdentity": "culture:id:96197",
-      "verifiedUrl": "https://www.lessoninfo.co.kr/culture-jobs/detail.php?id=96197&ckattempt=1",
-      "resolvedUrlType": "lessoninfo"
+      "verifiedUrl": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96197",
+      "resolvedUrlType": "official"
     },
     {
       "source": "lessoninfo",
@@ -397,12 +397,17 @@
   ],
   "projectedNonDirectPrivateLinks": 0,
   "projectedNonDirectPrivateLinkExamples": [],
-  "projectedFailClosedLessoninfoCultureLinks": 3,
+  "projectedFailClosedLessoninfoCultureLinks": 4,
   "projectedFailClosedLessoninfoCultureLinkExamples": [
     {
       "source": "lessoninfo",
       "sourceIdentity": "culture:id:96193",
       "title": "브랜드 커뮤니케이션 전문 기업 <플라잉웨일> 경력직원 채용"
+    },
+    {
+      "source": "lessoninfo",
+      "sourceIdentity": "culture:id:96159",
+      "title": "(사)한국사립미술관협회 지원사업 실무담당자 채용 공고(~12.22까지 서류접수)"
     },
     {
       "source": "lessoninfo",
@@ -423,7 +428,7 @@
   "sourceValidationPopulations": {
     "lessoninfo": {
       "rawCount": 646,
-      "currentCount": 351
+      "currentCount": 353
     },
     "cleaneye": {
       "rawCount": 18,
@@ -438,8 +443,8 @@
       "currentCount": 268
     },
     "gonggonggangsa": {
-      "rawCount": 47,
-      "currentCount": 42
+      "rawCount": 43,
+      "currentCount": 43
     },
     "seekle": {
       "rawCount": 7,
