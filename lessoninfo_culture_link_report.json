@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-22T01:44:09+09:00",
-  "startedAt": "2026-12-22T01:36:10+09:00",
+  "generatedAt": "2026-12-22T09:05:24+09:00",
+  "startedAt": "2026-12-22T08:56:11+09:00",
   "policy": "lessoninfo-culture-cold-link-v2",
   "healthy": true,
-  "totalInputJobs": 171,
+  "totalInputJobs": 183,
   "expiredCultureRemoved": 2,
   "expiredCultureExamples": [
     {
@@ -13,31 +13,31 @@
     },
     {
       "sourceIdentity": "culture:id:96095",
-      "title": "2026 서울아트쇼 스태프를 모집합니다 ( ~ 12월 20일까지)",
-      "applyEnd": "2026-12-20"
+      "title": "2026 서울아트쇼 스태프를 모집합니다 ( ~ 12월 18일까지)",
+      "applyEnd": "2026-12-18"
     }
   ],
-  "eligibleCultureRows": 162,
-  "verifiedCultureRows": 149,
-  "verifiedOfficialRows": 136,
-  "verifiedLessoninfoRows": 13,
-  "unverifiedCultureRows": 13,
+  "eligibleCultureRows": 174,
+  "verifiedCultureRows": 158,
+  "verifiedOfficialRows": 147,
+  "verifiedLessoninfoRows": 11,
+  "unverifiedCultureRows": 16,
   "verificationMissingCount": 0,
   "verificationMissingExamples": [],
   "knownBadSentinels": [
     "culture:id:94673"
   ],
   "reasonCounts": {
-    "cold-browser-official-title-match": 42,
-    "cold-browser-id-title-match": 13,
-    "cold-browser-artmore-id-title-match": 94,
-    "cold-browser-route-mismatch": 13
+    "cold-browser-official-title-match": 45,
+    "cold-browser-id-title-match": 11,
+    "cold-browser-artmore-id-title-match": 102,
+    "cold-browser-route-mismatch": 16
   },
-  "artmoreFallbackAttemptedRows": 107,
-  "artmoreFallbackRecoveredRows": 94,
+  "artmoreFallbackAttemptedRows": 118,
+  "artmoreFallbackRecoveredRows": 102,
   "artmoreFallbackOutcomeCounts": {
-    "recovered": 94,
-    "artmore-title-mismatch": 13
+    "recovered": 102,
+    "artmore-title-mismatch": 16
   },
   "artmoreFallbackPolicy": "exact-rec-idx+detail-route+title+cold-mobile-v1"
 }
