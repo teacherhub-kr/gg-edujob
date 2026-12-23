@@ -1,10 +1,10 @@
 {
   "policy": "search-result-card-exact-detail-or-nonclickable-v2",
-  "totalRows": 8503,
-  "nonDirectBeforeRepair": 188,
+  "totalRows": 8501,
+  "nonDirectBeforeRepair": 180,
   "recoveredRows": 0,
-  "nonDirectAfterRepair": 188,
-  "cultureFoundationRows": 72,
+  "nonDirectAfterRepair": 180,
+  "cultureFoundationRows": 75,
   "cultureFoundationNonDirectRows": 27,
   "recoveredExamples": [],
   "nonDirectExamples": [
@@ -38,8 +38,44 @@
     {
       "sourceIdentity": "culture:id:96095",
       "source": "레슨인포",
-      "title": "2026 서울아트쇼 스태프를 모집합니다 ( ~ 12월 18일까지)",
+      "title": "2026 서울아트쇼 스태프를 모집합니다 ( ~ 12월 20일까지)",
       "school": "레슨인포 구인",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:96081",
+      "source": "레슨인포",
+      "title": "[오픈갤러리] 미술 작품 물류팀 채용",
+      "school": "오픈갤러리",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:96080",
+      "source": "레슨인포",
+      "title": "[오픈갤러리] 마케팅팀 신입 채용",
+      "school": "오픈갤러리",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:96079",
+      "source": "레슨인포",
+      "title": "[오픈갤러리] 고객관리팀 신입 채용",
+      "school": "오픈갤러리",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:96078",
+      "source": "레슨인포",
+      "title": "한화문화재단, 퐁피두센터 한화 아트상품 AMD",
+      "school": "한화문화재단",
       "url": "",
       "reason": "lessoninfo-generic-or-missing-id",
       "direct": false
@@ -871,45 +907,45 @@
       "url": "",
       "reason": "lessoninfo-generic-or-missing-id",
       "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95736",
-      "source": "레슨인포",
-      "title": "온느뮤지엄 미술전시 도슨트 모집",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95735",
-      "source": "레슨인포",
-      "title": "2026년 서울문화재단 제3차 직원 공개채용",
-      "school": "서울문화재단",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95733",
-      "source": "레슨인포",
-      "title": "2026년 제4차 용산문화재단 직원 공개경쟁채용",
-      "school": "용산문화재단",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95731",
-      "source": "레슨인포",
-      "title": "[관악문화재단] 2027년 싱글벙글교육센터 평생학습 교육프로그램 강사 공개 모집",
-      "school": "관악문화재단",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
     }
   ],
   "cultureFoundationExamples": [
+    {
+      "sourceIdentity": "culture:id:96215",
+      "source": "레슨인포",
+      "title": "(재)용인문화재단 사업기간제 근로자 채용 공고",
+      "school": "용인문화재단",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96215",
+      "reason": "cold-browser-verified-url",
+      "direct": true
+    },
+    {
+      "sourceIdentity": "culture:id:96213",
+      "source": "레슨인포",
+      "title": "[삼성문화재단] 음악 지원사업 코디네이터 채용",
+      "school": "삼성문화재단",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96213",
+      "reason": "cold-browser-verified-url",
+      "direct": true
+    },
+    {
+      "sourceIdentity": "culture:id:96208",
+      "source": "레슨인포",
+      "title": "고양문화재단(고양아람누리) 공연장 안내원 모집 공고",
+      "school": "고양문화재단",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96208",
+      "reason": "cold-browser-verified-url",
+      "direct": true
+    },
+    {
+      "sourceIdentity": "culture:id:96206",
+      "source": "레슨인포",
+      "title": "[대림문화재단] 디뮤지엄 크루 채용(취향가옥 3)",
+      "school": "대림문화재단",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96206",
+      "reason": "cold-browser-verified-url",
+      "direct": true
+    },
     {
       "sourceIdentity": "artmore:96215",
       "source": "아트모아",
@@ -1041,9 +1077,9 @@
       "source": "레슨인포",
       "title": "한화문화재단, 퐁피두센터 한화 아트상품 AMD",
       "school": "한화문화재단",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96078",
-      "reason": "cold-browser-verified-url",
-      "direct": true
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
     },
     {
       "sourceIdentity": "artmore:96085",
@@ -1455,15 +1491,6 @@
       "source": "레슨인포",
       "title": "2026-09차 서초문화재단 직원 채용 공고",
       "school": "서초문화재단",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95707",
-      "source": "레슨인포",
-      "title": "[대림문화재단] 디뮤지엄 크루 모집(전시/인포/뮤지엄샵)",
-      "school": "대림문화재단",
       "url": "",
       "reason": "lessoninfo-generic-or-missing-id",
       "direct": false
