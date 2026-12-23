@@ -55,5 +55,44 @@ class WatchdogWakeTest(unittest.TestCase):
         self.check([run(181), run(91), run(30)], False)
 
 
+    def test_superseded_ghost_queue_no_longer_blocks_overdue_wake(self):
+        ghost = run(45 * 24 * 60, status="queued")
+        ghost["updated_at"] = ghost["created_at"]
+        successor = run(180)
+        successor["conclusion"] = "success"
+        self.check([ghost, successor], True)
+
+    def test_superseded_ghost_with_recent_success_does_not_duplicate(self):
+        ghost = run(45 * 24 * 60, status="queued")
+        ghost["updated_at"] = ghost["created_at"]
+        successor = run(25)
+        successor["conclusion"] = "success"
+        self.check([ghost, successor], False)
+
+    def test_ancient_queue_without_successor_remains_blocked(self):
+        ghost = run(45 * 24 * 60, status="queued")
+        ghost["updated_at"] = ghost["created_at"]
+        self.check([ghost, run(180)], False)
+
+    def test_recently_updated_or_recent_queue_is_never_ignored(self):
+        successor = run(180)
+        successor["conclusion"] = "success"
+        ghost = run(45 * 24 * 60, status="queued")
+        ghost["updated_at"] = (NOW - timedelta(minutes=5)).isoformat()
+        self.check([ghost, successor], False)
+        recent = run(30, status="pending")
+        recent["updated_at"] = recent["created_at"]
+        self.check([recent, successor], False)
+
+    def test_old_in_progress_and_missing_queue_evidence_remain_blocked(self):
+        successor = run(180)
+        successor["conclusion"] = "success"
+        old_active = run(45 * 24 * 60, status="in_progress")
+        old_active["updated_at"] = old_active["created_at"]
+        self.check([old_active, successor], False)
+        missing_updated = run(45 * 24 * 60, status="queued")
+        self.check([missing_updated, successor], False)
+
+
 if __name__ == "__main__":
     unittest.main()
