@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-24T00:22:39+09:00",
-  "startedAt": "2026-12-24T00:14:10+09:00",
+  "generatedAt": "2026-12-24T06:27:35+09:00",
+  "startedAt": "2026-12-24T06:18:40+09:00",
   "policy": "lessoninfo-culture-cold-link-v2",
   "healthy": true,
-  "totalInputJobs": 188,
-  "expiredCultureRemoved": 3,
+  "totalInputJobs": 186,
+  "expiredCultureRemoved": 2,
   "expiredCultureExamples": [
     {
       "sourceIdentity": "culture:id:96159",
@@ -12,37 +12,32 @@
       "applyEnd": "2026-12-22"
     },
     {
-      "sourceIdentity": "culture:id:96123",
-      "title": "[하우스어셔] 2027 The UniverSE 콘서트홀 공연장 안내원 모집 (~1/8)",
-      "applyEnd": "2026-01-08"
-    },
-    {
       "sourceIdentity": "culture:id:96095",
       "title": "2026 서울아트쇼 스태프를 모집합니다 ( ~ 12월 20일까지)",
       "applyEnd": "2026-12-20"
     }
   ],
-  "eligibleCultureRows": 177,
-  "verifiedCultureRows": 158,
+  "eligibleCultureRows": 176,
+  "verifiedCultureRows": 155,
   "verifiedOfficialRows": 145,
-  "verifiedLessoninfoRows": 13,
-  "unverifiedCultureRows": 19,
+  "verifiedLessoninfoRows": 10,
+  "unverifiedCultureRows": 21,
   "verificationMissingCount": 0,
   "verificationMissingExamples": [],
   "knownBadSentinels": [
     "culture:id:94673"
   ],
   "reasonCounts": {
-    "cold-browser-official-title-match": 41,
-    "cold-browser-id-title-match": 13,
-    "cold-browser-artmore-id-title-match": 104,
-    "cold-browser-route-mismatch": 19
+    "cold-browser-official-title-match": 45,
+    "cold-browser-id-title-match": 10,
+    "cold-browser-artmore-id-title-match": 100,
+    "cold-browser-route-mismatch": 21
   },
-  "artmoreFallbackAttemptedRows": 123,
-  "artmoreFallbackRecoveredRows": 104,
+  "artmoreFallbackAttemptedRows": 121,
+  "artmoreFallbackRecoveredRows": 100,
   "artmoreFallbackOutcomeCounts": {
-    "recovered": 104,
-    "artmore-title-mismatch": 19
+    "recovered": 100,
+    "artmore-title-mismatch": 21
   },
   "artmoreFallbackPolicy": "exact-rec-idx+detail-route+title+cold-mobile-v1"
 }
