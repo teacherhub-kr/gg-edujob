@@ -1,13 +1,22 @@
 {
   "policy": "search-result-card-exact-detail-or-nonclickable-v2",
-  "totalRows": 8965,
-  "nonDirectBeforeRepair": 180,
+  "totalRows": 8966,
+  "nonDirectBeforeRepair": 181,
   "recoveredRows": 0,
-  "nonDirectAfterRepair": 180,
+  "nonDirectAfterRepair": 181,
   "cultureFoundationRows": 75,
   "cultureFoundationNonDirectRows": 27,
   "recoveredExamples": [],
   "nonDirectExamples": [
+    {
+      "sourceIdentity": "culture:id:96218",
+      "source": "레슨인포",
+      "title": "2027 KNCO(국립심포니콘서트오케스트라) 단원 모집",
+      "school": "국립심포니콘서트오케스트라",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
     {
       "sourceIdentity": "culture:id:96193",
       "source": "레슨인포",
@@ -895,15 +904,6 @@
       "source": "레슨인포",
       "title": "[브러쉬씨어터] 공연 티켓 매니저 채용",
       "school": "브러쉬씨어터",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95738",
-      "source": "레슨인포",
-      "title": "박서보미술관 전시장 스태프 채용",
-      "school": "박서보미술관",
       "url": "",
       "reason": "lessoninfo-generic-or-missing-id",
       "direct": false

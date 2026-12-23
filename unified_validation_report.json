@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-23T16:01:17+09:00",
+  "generatedAt": "2026-12-23T18:54:36+09:00",
   "healthy": true,
-  "total": 8965,
+  "total": 8966,
   "official": 4168,
-  "privateDisplayed": 4797,
+  "privateDisplayed": 4798,
   "enabledPrivateSources": [
     "lessoninfo",
     "cleaneye",
@@ -14,8 +14,8 @@
     "boramyc"
   ],
   "degradedPrivateSources": [],
-  "privateStableIds": 4797,
-  "privateRepresentedDirectly": 4797,
+  "privateStableIds": 4798,
+  "privateRepresentedDirectly": 4798,
   "privateRepresentedByOfficial": 0,
   "missingPrivateIds": 0,
   "missingPrivateBySource": {
@@ -51,8 +51,8 @@
     {
       "source": "lessoninfo",
       "sourceIdentity": "culture:id:96220",
-      "verifiedUrl": "https://www.lessoninfo.co.kr/culture-jobs/detail.php?id=96220&ckattempt=1",
-      "resolvedUrlType": "lessoninfo"
+      "verifiedUrl": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96220",
+      "resolvedUrlType": "official"
     },
     {
       "source": "lessoninfo",
@@ -63,8 +63,8 @@
     {
       "source": "lessoninfo",
       "sourceIdentity": "culture:id:96217",
-      "verifiedUrl": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96217",
-      "resolvedUrlType": "official"
+      "verifiedUrl": "https://www.lessoninfo.co.kr/culture-jobs/detail.php?id=96217&ckattempt=1",
+      "resolvedUrlType": "lessoninfo"
     },
     {
       "source": "lessoninfo",
@@ -169,8 +169,13 @@
       "resolvedUrlType": "official"
     }
   ],
-  "failClosedLessoninfoCultureLinks": 157,
+  "failClosedLessoninfoCultureLinks": 158,
   "failClosedLessoninfoCultureLinkExamples": [
+    {
+      "source": "lessoninfo",
+      "sourceIdentity": "culture:id:96218",
+      "title": "2027 KNCO(국립심포니콘서트오케스트라) 단원 모집"
+    },
     {
       "source": "lessoninfo",
       "sourceIdentity": "culture:id:96078",
@@ -265,11 +270,6 @@
       "source": "lessoninfo",
       "sourceIdentity": "culture:id:95957",
       "title": "[(재)구정문화재단 온양민속박물관] 학예사 채용 공고"
-    },
-    {
-      "source": "lessoninfo",
-      "sourceIdentity": "culture:id:95956",
-      "title": "(재)섬비엔날레조직위원회 큐레이터 채용(재공고)"
     }
   ],
   "projectedVerifiedLessoninfoCultureLinks": 163,
@@ -277,8 +277,8 @@
     {
       "source": "lessoninfo",
       "sourceIdentity": "culture:id:96220",
-      "verifiedUrl": "https://www.lessoninfo.co.kr/culture-jobs/detail.php?id=96220&ckattempt=1",
-      "resolvedUrlType": "lessoninfo"
+      "verifiedUrl": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96220",
+      "resolvedUrlType": "official"
     },
     {
       "source": "lessoninfo",
@@ -289,8 +289,8 @@
     {
       "source": "lessoninfo",
       "sourceIdentity": "culture:id:96217",
-      "verifiedUrl": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96217",
-      "resolvedUrlType": "official"
+      "verifiedUrl": "https://www.lessoninfo.co.kr/culture-jobs/detail.php?id=96217&ckattempt=1",
+      "resolvedUrlType": "lessoninfo"
     },
     {
       "source": "lessoninfo",
@@ -428,7 +428,7 @@
   "sourceValidationPopulations": {
     "lessoninfo": {
       "rawCount": 645,
-      "currentCount": 351
+      "currentCount": 352
     },
     "cleaneye": {
       "rawCount": 18,
