@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-23T23:51:14+09:00",
+  "generatedAt": "2026-12-24T02:16:17+09:00",
   "policy": "explicit-url-strong; semantic-review-only; no-title-based-delete; publication-effective-private-only",
-  "privateJobs": 4669,
+  "privateJobs": 4666,
   "officialJobs": 19187,
   "privateSources": {
     "lessoninfo": {
@@ -10,7 +10,7 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "canonicalCount": 190
+      "canonicalCount": 185
     },
     "cleaneye": {
       "name": "클린아이 잡플러스",
@@ -42,7 +42,7 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "canonicalCount": 43
+      "canonicalCount": 45
     },
     "seekle": {
       "name": "시립광진청소년센터",
@@ -63,10 +63,10 @@
   },
   "perSource": {
     "lessoninfo": {
-      "jobs": 190,
+      "jobs": 185,
       "strongOfficialMatches": 0,
       "semanticReviewCandidates": 0,
-      "officialGapCandidates": 12
+      "officialGapCandidates": 11
     },
     "cleaneye": {
       "jobs": 18,
@@ -87,10 +87,10 @@
       "officialGapCandidates": 7
     },
     "gonggonggangsa": {
-      "jobs": 43,
+      "jobs": 45,
       "strongOfficialMatches": 0,
       "semanticReviewCandidates": 0,
-      "officialGapCandidates": 6
+      "officialGapCandidates": 7
     },
     "seekle": {
       "jobs": 7,
@@ -115,7 +115,7 @@
       "privateSource": "lessoninfo",
       "privateSourceName": "레슨인포",
       "privateId": "board:20170316171033_6494:7688",
-      "privateTitle": "오케스트라 지휘자 구인 N",
+      "privateTitle": "김포심포니오케스트라 지휘자 구인 N",
       "provinces": [
         "경기"
       ],
@@ -241,18 +241,6 @@
       ],
       "registered": "2026-11-25",
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95834",
-      "reason": "school-or-afterschool-private-post-with-no-official-candidate"
-    },
-    {
-      "privateSource": "lessoninfo",
-      "privateSourceName": "레슨인포",
-      "privateId": "culture:id:95794",
-      "privateTitle": "[국민대학교] 학생지원팀 계약직원 모집",
-      "provinces": [
-        "서울"
-      ],
-      "registered": "2026-11-23",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95794",
       "reason": "school-or-afterschool-private-post-with-no-official-candidate"
     },
     {
@@ -758,6 +746,18 @@
       ],
       "registered": "2026-08-14",
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=94583",
+      "reason": "school-or-afterschool-private-post-with-no-official-candidate"
+    },
+    {
+      "privateSource": "gonggonggangsa",
+      "privateSourceName": "공공강사",
+      "privateId": "gonggonggangsa:26318",
+      "privateTitle": "[모집] 2027년 방과후아카데미 청아한 영어 전임강사 제3차 모집 공고(안) 공고 - 영어",
+      "provinces": [
+        "경기"
+      ],
+      "registered": "2026-12-23",
+      "url": "https://00gangsa.com/recruitments/26318",
       "reason": "school-or-afterschool-private-post-with-no-official-candidate"
     },
     {
