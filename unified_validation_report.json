@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-24T16:57:42+09:00",
+  "generatedAt": "2026-12-24T21:33:48+09:00",
   "healthy": true,
-  "total": 9047,
-  "official": 4272,
-  "privateDisplayed": 4775,
+  "total": 9251,
+  "official": 4474,
+  "privateDisplayed": 4777,
   "enabledPrivateSources": [
     "lessoninfo",
     "cleaneye",
@@ -14,9 +14,9 @@
     "boramyc"
   ],
   "degradedPrivateSources": [],
-  "privateStableIds": 4775,
-  "privateRepresentedDirectly": 4775,
-  "privateRepresentedByOfficial": 0,
+  "privateStableIds": 4812,
+  "privateRepresentedDirectly": 4777,
+  "privateRepresentedByOfficial": 35,
   "missingPrivateIds": 0,
   "missingPrivateBySource": {
     "lessoninfo": 0,
@@ -46,7 +46,7 @@
   "futurePrivateDates": 0,
   "nonDirectPrivateLinks": 0,
   "nonDirectPrivateLinkExamples": [],
-  "verifiedLessoninfoCultureLinks": 155,
+  "verifiedLessoninfoCultureLinks": 164,
   "verifiedLessoninfoCultureLinkExamples": [
     {
       "source": "lessoninfo",
@@ -123,8 +123,8 @@
     {
       "source": "lessoninfo",
       "sourceIdentity": "culture:id:96219",
-      "verifiedUrl": "https://www.lessoninfo.co.kr/culture-jobs/detail.php?id=96219&ckattempt=1",
-      "resolvedUrlType": "lessoninfo"
+      "verifiedUrl": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96219",
+      "resolvedUrlType": "official"
     },
     {
       "source": "lessoninfo",
@@ -169,7 +169,7 @@
       "resolvedUrlType": "official"
     }
   ],
-  "failClosedLessoninfoCultureLinks": 162,
+  "failClosedLessoninfoCultureLinks": 151,
   "failClosedLessoninfoCultureLinkExamples": [
     {
       "source": "lessoninfo",
@@ -272,7 +272,7 @@
       "title": "2027 통영국제음악재단 교육사업 지도자 및 강사 모집 공고(통영시민합창단 지휘자, 반주자, 합창지도자)"
     }
   ],
-  "projectedVerifiedLessoninfoCultureLinks": 155,
+  "projectedVerifiedLessoninfoCultureLinks": 164,
   "projectedVerifiedLessoninfoCultureLinkExamples": [
     {
       "source": "lessoninfo",
@@ -349,8 +349,8 @@
     {
       "source": "lessoninfo",
       "sourceIdentity": "culture:id:96219",
-      "verifiedUrl": "https://www.lessoninfo.co.kr/culture-jobs/detail.php?id=96219&ckattempt=1",
-      "resolvedUrlType": "lessoninfo"
+      "verifiedUrl": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96219",
+      "resolvedUrlType": "official"
     },
     {
       "source": "lessoninfo",
@@ -417,16 +417,16 @@
   "badCrossSourceAliasEvidence": 0,
   "sourceValidationPopulations": {
     "lessoninfo": {
-      "rawCount": 643,
-      "currentCount": 348
+      "rawCount": 641,
+      "currentCount": 384
     },
     "cleaneye": {
       "rawCount": 18,
       "currentCount": 0
     },
     "jobteacher": {
-      "rawCount": 4136,
-      "currentCount": 4136
+      "rawCount": 4137,
+      "currentCount": 4137
     },
     "artmore": {
       "rawCount": 269,
