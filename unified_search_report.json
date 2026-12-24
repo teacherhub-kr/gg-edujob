@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-25T04:59:20+09:00",
+  "generatedAt": "2026-12-25T06:41:00+09:00",
   "policy": "unified-search-v3-private-source-labelled-user-judgment",
   "canonicalOfficialJobs": 16034,
   "canonicalFoundationOfficialJobs": 9,
-  "canonicalPrivateJobs": 5115,
+  "canonicalPrivateJobs": 5116,
   "selectedCanonicalOfficialJobs": 4133,
   "selectedFoundationOfficialJobs": 0,
   "selectedOfficialJobs": 4133,
-  "selectedPrivateJobs": 4794,
-  "publishedJobs": 8892,
+  "selectedPrivateJobs": 4805,
+  "publishedJobs": 8903,
   "perFeed": {
     "official": 4133,
-    "private": 4759
+    "private": 4770
   },
   "privateSources": {
     "lessoninfo": {
@@ -20,22 +20,22 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "candidateCount": 384,
-      "count": 384,
+      "candidateCount": 385,
+      "count": 385,
       "rawCandidateCount": 641,
-      "excludedFromUnifiedCount": 257,
-      "lastVerifiedAt": "2026-12-24T21:46:42+09:00",
+      "excludedFromUnifiedCount": 256,
+      "lastVerifiedAt": "2026-12-25T05:12:35+09:00",
       "verificationFreshness": {
-        "state": "stale",
-        "ageHours": 7.21,
+        "state": "fresh",
+        "ageHours": 1.47,
         "maxAgeHours": 6,
-        "evidenceAt": "2026-12-24T21:46:42+09:00"
+        "evidenceAt": "2026-12-25T05:12:35+09:00"
       },
       "missingAfterCount": 0,
       "detailErrorCount": 0,
       "publicationPolicy": "live-only-closed-excluded-14d-unknown-window",
-      "unverifiedLinkCount": 174,
-      "displayedAsPrivate": 349
+      "unverifiedLinkCount": 176,
+      "displayedAsPrivate": 350
     },
     "cleaneye": {
       "name": "클린아이 잡플러스",
@@ -50,7 +50,7 @@
       "lastVerifiedAt": "2026-10-13T18:36:07+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1738.39,
+        "ageHours": 1740.08,
         "maxAgeHours": 24,
         "evidenceAt": "2026-10-13T18:36:07+09:00"
       },
@@ -70,12 +70,12 @@
       "count": 4138,
       "rawCandidateCount": 4138,
       "excludedFromUnifiedCount": 0,
-      "lastVerifiedAt": "2026-12-24T22:12:38+09:00",
+      "lastVerifiedAt": "2026-12-25T05:40:27+09:00",
       "verificationFreshness": {
-        "state": "stale",
-        "ageHours": 6.78,
+        "state": "fresh",
+        "ageHours": 1.01,
         "maxAgeHours": 6,
-        "evidenceAt": "2026-12-24T22:12:24+09:00"
+        "evidenceAt": "2026-12-25T05:40:16+09:00"
       },
       "missingAfterCount": 0,
       "detailErrorCount": 0,
@@ -96,7 +96,7 @@
       "lastVerifiedAt": "2026-12-23T00:00:09+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 52.99,
+        "ageHours": 54.68,
         "maxAgeHours": 6,
         "evidenceAt": "2026-12-23T00:00:09+09:00"
       },
@@ -112,22 +112,22 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "candidateCount": 26,
-      "count": 26,
-      "rawCandidateCount": 35,
-      "excludedFromUnifiedCount": 9,
-      "lastVerifiedAt": "2026-12-24T21:37:26+09:00",
+      "candidateCount": 36,
+      "count": 36,
+      "rawCandidateCount": 36,
+      "excludedFromUnifiedCount": 0,
+      "lastVerifiedAt": "2026-12-25T05:03:58+09:00",
       "verificationFreshness": {
-        "state": "stale",
-        "ageHours": 7.37,
+        "state": "fresh",
+        "ageHours": 1.62,
         "maxAgeHours": 6,
-        "evidenceAt": "2026-12-24T21:37:26+09:00"
+        "evidenceAt": "2026-12-25T05:03:58+09:00"
       },
       "missingAfterCount": 0,
       "detailErrorCount": 0,
       "publicationPolicy": "verified-source",
       "unverifiedLinkCount": 0,
-      "displayedAsPrivate": 26
+      "displayedAsPrivate": 36
     },
     "seekle": {
       "name": "시립광진청소년센터",
@@ -142,7 +142,7 @@
       "lastVerifiedAt": "2026-10-12T18:48:38+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1762.18,
+        "ageHours": 1763.87,
         "maxAgeHours": 12,
         "evidenceAt": "2026-10-12T18:48:38+09:00"
       },
@@ -165,7 +165,7 @@
       "lastVerifiedAt": "2026-10-12T02:45:15+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1778.23,
+        "ageHours": 1779.93,
         "maxAgeHours": 12,
         "evidenceAt": "2026-10-12T02:45:15+09:00"
       },
@@ -185,11 +185,8 @@
   "allPublicationEnabledSourcesHealthy": true,
   "allPublicationEnabledSourcesFresh": false,
   "stalePrivateSources": [
-    "lessoninfo",
     "cleaneye",
-    "jobteacher",
     "artmore",
-    "gonggonggangsa",
     "seekle",
     "boramyc"
   ],
@@ -198,37 +195,37 @@
     "scope": "lessoninfo-candidate-selection-pre-dedup",
     "policy": "keep-14d-unknown-deadline-safety; no-automatic-relisting",
     "rawCandidates": 641,
-    "selectedCandidates": 384,
-    "excludedCandidates": 257,
+    "selectedCandidates": 385,
+    "excludedCandidates": 256,
     "publicationEnabled": true,
-    "publishedSourceOccurrencesBeforeDedup": 384,
+    "publishedSourceOccurrencesBeforeDedup": 385,
     "sourceStatusCounts": {
       "closed": 1,
-      "current": 231,
+      "current": 230,
       "deadline-unknown": 242,
-      "excluded": 4,
-      "out-of-scope": 12,
+      "excluded": 3,
+      "out-of-scope": 13,
       "review": 1,
-      "unverified-link": 150
+      "unverified-link": 151
     },
     "selectedStatusCounts": {
-      "current": 231,
-      "out-of-scope": 2,
+      "current": 230,
+      "out-of-scope": 3,
       "review": 1,
-      "unverified-link": 150
+      "unverified-link": 151
     },
     "excludedStatusCounts": {
       "closed": 1,
       "deadline-unknown": 242,
-      "excluded": 4,
+      "excluded": 3,
       "out-of-scope": 10
     },
-    "selectedWithVerifiedDirectUrl": 164,
-    "selectedWithoutVerifiedDirectUrl": 220,
-    "sourceLabeledCurrentSelected": 231,
+    "selectedWithVerifiedDirectUrl": 163,
+    "selectedWithoutVerifiedDirectUrl": 222,
+    "sourceLabeledCurrentSelected": 230,
     "unknownDeadlineExcluded": 242,
-    "unverifiedLinkSelected": 150,
+    "unverifiedLinkSelected": 151,
     "notice": "Source status/current and selected counts do not prove an open vacancy or clickable application destination.",
-    "displayedAsPrivateAfterDedup": 349
+    "displayedAsPrivateAfterDedup": 350
   }
 }
