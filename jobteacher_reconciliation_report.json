@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T00:03:34+09:00",
+  "generatedAt": "2026-12-26T06:10:52+09:00",
   "source": "잡티처",
   "policy": "jobteacher-active-browser-v2",
   "healthy": true,
@@ -42,12 +42,12 @@
   "nextGate": "unified candidate + validator + regression",
   "currentPostingSemantics": {
     "policy": "source-visible-open-row-v1",
-    "verifiedAt": "2026-12-26T00:03:48+09:00",
+    "verifiedAt": "2026-12-26T06:11:03+09:00",
     "rule": "public listing row must have no closed marker and deadline must be indefinite, nonnegative D-day, or nonexpired MM.DD; year rollover is allowed only when viewed in Nov/Dec for a Jan/Feb deadline",
     "counts": {
       "indefinite": 4119,
-      "dday": 7,
-      "dated": 12
+      "dday": 9,
+      "dated": 10
     },
     "rejectedCount": 0
   }
