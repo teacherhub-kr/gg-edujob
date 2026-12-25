@@ -16,6 +16,10 @@ ACTIVE = {"queued", "in_progress", "waiting", "requested", "pending"}
 ELIGIBLE_EVENTS = {"schedule", "workflow_dispatch"}
 STALE_AFTER = timedelta(minutes=90)
 CLOCK_SKEW = timedelta(minutes=5)
+# A queued run older than a day can be a GitHub scheduling ghost, but only
+# a newer successful run of this SAME workflow can prove it was superseded.
+SUPERSEDED_QUEUE_AFTER = timedelta(hours=24)
+SUPERSEDED_QUEUE_STATES = {"queued", "pending"}
 
 
 def parse_time(value: object) -> datetime | None:
@@ -42,18 +46,38 @@ def should_wake(data: object, now: datetime) -> tuple[bool, str]:
     ]
     if not relevant:
         return False, "no previous main watchdog run to anchor freshness"
-    if any(run.get("status") in ACTIVE for run in relevant):
-        return False, "watchdog already active or queued"
     observed = []
     for run in relevant:
         when = parse_time(run.get("created_at"))
         if when is None:
             return False, "watchdog run lacks a valid created_at"
-        observed.append(when)
-    latest = max(observed)
+        observed.append((run, when))
     current = now.astimezone(timezone.utc)
+    latest = max(when for _, when in observed)
     if latest > current + CLOCK_SKEW:
         return False, "GitHub and runner clock disagree"
+    # An ancient queued/pending entry may remain forever even after newer
+    # successful watchdog runs. It must not permanently disable the approved
+    # overdue wake path. Fail closed unless newer same-workflow success and an
+    # unchanged >24h queue timestamp independently prove supersession.
+    successors = [
+        when for run, when in observed
+        if run.get("status") == "completed" and run.get("conclusion") == "success"
+    ]
+    newest_success = max(successors) if successors else None
+    for run, created in observed:
+        if run.get("status") not in ACTIVE:
+            continue
+        if run.get("status") not in SUPERSEDED_QUEUE_STATES:
+            return False, "watchdog already active or queued"
+        updated = parse_time(run.get("updated_at"))
+        if (updated is None or
+                updated > current + CLOCK_SKEW or
+                newest_success is None or
+                newest_success <= max(created, updated) or
+                current - created <= SUPERSEDED_QUEUE_AFTER or
+                current - updated <= SUPERSEDED_QUEUE_AFTER):
+            return False, "watchdog queued/pending run is not proven superseded"
     age = current - latest
     if age <= STALE_AFTER:
         return False, f"recent watchdog run {int(age.total_seconds() // 60)}m ago"
