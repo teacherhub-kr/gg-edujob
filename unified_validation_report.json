@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-26T06:44:07+09:00",
+  "generatedAt": "2026-12-26T11:44:54+09:00",
   "healthy": true,
-  "total": 8817,
-  "official": 4051,
-  "privateDisplayed": 4766,
+  "total": 8827,
+  "official": 4056,
+  "privateDisplayed": 4771,
   "enabledPrivateSources": [
     "lessoninfo",
     "cleaneye",
@@ -14,8 +14,8 @@
     "boramyc"
   ],
   "degradedPrivateSources": [],
-  "privateStableIds": 4800,
-  "privateRepresentedDirectly": 4766,
+  "privateStableIds": 4805,
+  "privateRepresentedDirectly": 4771,
   "privateRepresentedByOfficial": 34,
   "missingPrivateIds": 0,
   "missingPrivateBySource": {
@@ -46,8 +46,14 @@
   "futurePrivateDates": 0,
   "nonDirectPrivateLinks": 0,
   "nonDirectPrivateLinkExamples": [],
-  "verifiedLessoninfoCultureLinks": 154,
+  "verifiedLessoninfoCultureLinks": 155,
   "verifiedLessoninfoCultureLinkExamples": [
+    {
+      "source": "lessoninfo",
+      "sourceIdentity": "culture:id:96266",
+      "verifiedUrl": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96266",
+      "resolvedUrlType": "official"
+    },
     {
       "source": "lessoninfo",
       "sourceIdentity": "culture:id:96261",
@@ -161,15 +167,9 @@
       "sourceIdentity": "culture:id:96230",
       "verifiedUrl": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96230",
       "resolvedUrlType": "official"
-    },
-    {
-      "source": "lessoninfo",
-      "sourceIdentity": "culture:id:96229",
-      "verifiedUrl": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96229",
-      "resolvedUrlType": "official"
     }
   ],
-  "failClosedLessoninfoCultureLinks": 161,
+  "failClosedLessoninfoCultureLinks": 160,
   "failClosedLessoninfoCultureLinkExamples": [
     {
       "source": "lessoninfo",
@@ -272,8 +272,14 @@
       "title": "2027 통영국제음악재단 교육사업 지도자 및 강사 모집 공고(통영시립소년소녀합창단 지휘자/합창지도자)"
     }
   ],
-  "projectedVerifiedLessoninfoCultureLinks": 154,
+  "projectedVerifiedLessoninfoCultureLinks": 155,
   "projectedVerifiedLessoninfoCultureLinkExamples": [
+    {
+      "source": "lessoninfo",
+      "sourceIdentity": "culture:id:96266",
+      "verifiedUrl": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96266",
+      "resolvedUrlType": "official"
+    },
     {
       "source": "lessoninfo",
       "sourceIdentity": "culture:id:96261",
@@ -387,12 +393,6 @@
       "sourceIdentity": "culture:id:96230",
       "verifiedUrl": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96230",
       "resolvedUrlType": "official"
-    },
-    {
-      "source": "lessoninfo",
-      "sourceIdentity": "culture:id:96229",
-      "verifiedUrl": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96229",
-      "resolvedUrlType": "official"
     }
   ],
   "projectedNonDirectPrivateLinks": 0,
@@ -423,7 +423,7 @@
   "sourceValidationPopulations": {
     "lessoninfo": {
       "rawCount": 641,
-      "currentCount": 385
+      "currentCount": 390
     },
     "cleaneye": {
       "rawCount": 18,
