@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-26T23:39:47+09:00",
+  "generatedAt": "2026-12-27T03:05:03+09:00",
   "policy": "unified-search-v3-private-source-labelled-user-judgment",
   "canonicalOfficialJobs": 16035,
   "canonicalFoundationOfficialJobs": 9,
-  "canonicalPrivateJobs": 5115,
-  "selectedCanonicalOfficialJobs": 4058,
+  "canonicalPrivateJobs": 5114,
+  "selectedCanonicalOfficialJobs": 3955,
   "selectedFoundationOfficialJobs": 0,
-  "selectedOfficialJobs": 4058,
-  "selectedPrivateJobs": 4805,
-  "publishedJobs": 8829,
+  "selectedOfficialJobs": 3955,
+  "selectedPrivateJobs": 4804,
+  "publishedJobs": 8727,
   "perFeed": {
-    "official": 4058,
-    "private": 4771
+    "official": 3955,
+    "private": 4772
   },
   "privateSources": {
     "lessoninfo": {
@@ -27,7 +27,7 @@
       "lastVerifiedAt": "2026-12-26T22:04:34+09:00",
       "verificationFreshness": {
         "state": "fresh",
-        "ageHours": 1.59,
+        "ageHours": 5.01,
         "maxAgeHours": 6,
         "evidenceAt": "2026-12-26T22:04:34+09:00"
       },
@@ -35,7 +35,7 @@
       "detailErrorCount": 0,
       "publicationPolicy": "live-only-closed-excluded-14d-unknown-window",
       "unverifiedLinkCount": 184,
-      "displayedAsPrivate": 356
+      "displayedAsPrivate": 358
     },
     "cleaneye": {
       "name": "클린아이 잡플러스",
@@ -50,7 +50,7 @@
       "lastVerifiedAt": "2026-10-13T18:36:07+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1781.06,
+        "ageHours": 1784.48,
         "maxAgeHours": 24,
         "evidenceAt": "2026-10-13T18:36:07+09:00"
       },
@@ -66,22 +66,22 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "candidateCount": 4138,
-      "count": 4138,
-      "rawCandidateCount": 4138,
+      "candidateCount": 4137,
+      "count": 4137,
+      "rawCandidateCount": 4137,
       "excludedFromUnifiedCount": 0,
-      "lastVerifiedAt": "2026-12-26T15:16:28+09:00",
+      "lastVerifiedAt": "2026-12-27T00:28:48+09:00",
       "verificationFreshness": {
-        "state": "stale",
-        "ageHours": 8.39,
+        "state": "fresh",
+        "ageHours": 2.61,
         "maxAgeHours": 6,
-        "evidenceAt": "2026-12-26T15:16:14+09:00"
+        "evidenceAt": "2026-12-27T00:28:35+09:00"
       },
       "missingAfterCount": 0,
       "detailErrorCount": 0,
       "publicationPolicy": "verified-source",
       "unverifiedLinkCount": 0,
-      "displayedAsPrivate": 4138
+      "displayedAsPrivate": 4137
     },
     "artmore": {
       "name": "아트모아",
@@ -96,7 +96,7 @@
       "lastVerifiedAt": "2026-12-23T00:00:09+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 95.66,
+        "ageHours": 99.08,
         "maxAgeHours": 6,
         "evidenceAt": "2026-12-23T00:00:09+09:00"
       },
@@ -116,12 +116,12 @@
       "count": 35,
       "rawCandidateCount": 35,
       "excludedFromUnifiedCount": 0,
-      "lastVerifiedAt": "2026-12-26T18:04:04+09:00",
+      "lastVerifiedAt": "2026-12-27T00:14:54+09:00",
       "verificationFreshness": {
         "state": "fresh",
-        "ageHours": 5.6,
+        "ageHours": 2.84,
         "maxAgeHours": 6,
-        "evidenceAt": "2026-12-26T18:04:04+09:00"
+        "evidenceAt": "2026-12-27T00:14:54+09:00"
       },
       "missingAfterCount": 0,
       "detailErrorCount": 0,
@@ -142,7 +142,7 @@
       "lastVerifiedAt": "2026-10-12T18:48:38+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1804.85,
+        "ageHours": 1808.27,
         "maxAgeHours": 12,
         "evidenceAt": "2026-10-12T18:48:38+09:00"
       },
@@ -165,7 +165,7 @@
       "lastVerifiedAt": "2026-10-12T02:45:15+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1820.91,
+        "ageHours": 1824.33,
         "maxAgeHours": 12,
         "evidenceAt": "2026-10-12T02:45:15+09:00"
       },
@@ -177,7 +177,7 @@
     }
   },
   "protectedOfficialIds": 17829,
-  "explicitOfficialAliasGroupsMerged": 34,
+  "explicitOfficialAliasGroupsMerged": 32,
   "exactUrlAliasGroupsMerged": 0,
   "ambiguousExplicitOfficialLinks": 0,
   "semanticDuplicatePolicy": "same-source/exact-official aliases only; preserve cross-private identities",
@@ -186,7 +186,6 @@
   "allPublicationEnabledSourcesFresh": false,
   "stalePrivateSources": [
     "cleaneye",
-    "jobteacher",
     "artmore",
     "seekle",
     "boramyc"
@@ -227,6 +226,6 @@
     "unknownDeadlineExcluded": 225,
     "unverifiedLinkSelected": 159,
     "notice": "Source status/current and selected counts do not prove an open vacancy or clickable application destination.",
-    "displayedAsPrivateAfterDedup": 356
+    "displayedAsPrivateAfterDedup": 358
   }
 }
