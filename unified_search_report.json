@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T05:13:46+09:00",
+  "generatedAt": "2026-12-28T05:40:42+09:00",
   "policy": "unified-search-v3-private-source-labelled-user-judgment",
   "canonicalOfficialJobs": 15460,
   "canonicalFoundationOfficialJobs": 9,
@@ -24,17 +24,17 @@
       "count": 391,
       "rawCandidateCount": 641,
       "excludedFromUnifiedCount": 250,
-      "lastVerifiedAt": "2026-12-28T00:05:51+09:00",
+      "lastVerifiedAt": "2026-12-28T05:22:17+09:00",
       "verificationFreshness": {
         "state": "fresh",
-        "ageHours": 5.13,
+        "ageHours": 0.31,
         "maxAgeHours": 6,
-        "evidenceAt": "2026-12-28T00:05:51+09:00"
+        "evidenceAt": "2026-12-28T05:22:17+09:00"
       },
       "missingAfterCount": 0,
       "detailErrorCount": 0,
       "publicationPolicy": "live-only-closed-excluded-14d-unknown-window",
-      "unverifiedLinkCount": 341,
+      "unverifiedLinkCount": 195,
       "displayedAsPrivate": 360
     },
     "cleaneye": {
@@ -50,7 +50,7 @@
       "lastVerifiedAt": "2026-10-13T18:36:07+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1810.63,
+        "ageHours": 1811.08,
         "maxAgeHours": 24,
         "evidenceAt": "2026-10-13T18:36:07+09:00"
       },
@@ -73,7 +73,7 @@
       "lastVerifiedAt": "2026-12-28T01:48:27+09:00",
       "verificationFreshness": {
         "state": "fresh",
-        "ageHours": 3.42,
+        "ageHours": 3.87,
         "maxAgeHours": 6,
         "evidenceAt": "2026-12-28T01:48:17+09:00"
       },
@@ -96,7 +96,7 @@
       "lastVerifiedAt": "2026-12-23T00:00:09+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 125.23,
+        "ageHours": 125.68,
         "maxAgeHours": 6,
         "evidenceAt": "2026-12-23T00:00:09+09:00"
       },
@@ -116,12 +116,12 @@
       "count": 31,
       "rawCandidateCount": 31,
       "excludedFromUnifiedCount": 0,
-      "lastVerifiedAt": "2026-12-28T00:25:50+09:00",
+      "lastVerifiedAt": "2026-12-28T05:34:30+09:00",
       "verificationFreshness": {
         "state": "fresh",
-        "ageHours": 4.8,
+        "ageHours": 0.1,
         "maxAgeHours": 6,
-        "evidenceAt": "2026-12-28T00:25:50+09:00"
+        "evidenceAt": "2026-12-28T05:34:30+09:00"
       },
       "missingAfterCount": 0,
       "detailErrorCount": 0,
@@ -142,7 +142,7 @@
       "lastVerifiedAt": "2026-10-12T18:48:38+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1834.42,
+        "ageHours": 1834.87,
         "maxAgeHours": 12,
         "evidenceAt": "2026-10-12T18:48:38+09:00"
       },
@@ -165,7 +165,7 @@
       "lastVerifiedAt": "2026-10-12T02:45:15+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1850.48,
+        "ageHours": 1850.92,
         "maxAgeHours": 12,
         "evidenceAt": "2026-10-12T02:45:15+09:00"
       },
@@ -220,8 +220,8 @@
       "excluded": 2,
       "out-of-scope": 21
     },
-    "selectedWithVerifiedDirectUrl": 0,
-    "selectedWithoutVerifiedDirectUrl": 391,
+    "selectedWithVerifiedDirectUrl": 146,
+    "selectedWithoutVerifiedDirectUrl": 245,
     "sourceLabeledCurrentSelected": 213,
     "unknownDeadlineExcluded": 226,
     "unverifiedLinkSelected": 169,
