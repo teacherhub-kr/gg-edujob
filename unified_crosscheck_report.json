@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-28T11:17:10+09:00",
+  "generatedAt": "2026-12-28T12:15:43+09:00",
   "policy": "explicit-url-strong; semantic-review-only; no-title-based-delete; publication-effective-private-only",
-  "privateJobs": 4678,
+  "privateJobs": 4681,
   "officialJobs": 19187,
   "privateSources": {
     "lessoninfo": {
@@ -10,7 +10,7 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "canonicalCount": 211
+      "canonicalCount": 214
     },
     "cleaneye": {
       "name": "클린아이 잡플러스",
@@ -63,10 +63,10 @@
   },
   "perSource": {
     "lessoninfo": {
-      "jobs": 211,
+      "jobs": 214,
       "strongOfficialMatches": 0,
       "semanticReviewCandidates": 0,
-      "officialGapCandidates": 45
+      "officialGapCandidates": 48
     },
     "cleaneye": {
       "jobs": 18,
@@ -107,10 +107,46 @@
   },
   "strongOfficialMatches": 0,
   "semanticReviewCandidates": 0,
-  "officialGapCandidates": 93,
+  "officialGapCandidates": 96,
   "strongMatches": [],
   "reviewCandidates": [],
   "gapCandidates": [
+    {
+      "privateSource": "lessoninfo",
+      "privateSourceName": "레슨인포",
+      "privateId": "board:20170316171033_6494:7746",
+      "privateTitle": "[수원] 음악 1학기 교내방과후 강사 채용 공고 N",
+      "provinces": [
+        "경기"
+      ],
+      "registered": "2026-12-28",
+      "url": "https://www.lessoninfo.co.kr/board/board.php?bo_table=20170316171033_6494&board_code=20130529164321_7227&code=&wr_no=7746",
+      "reason": "school-or-afterschool-private-post-with-no-official-candidate"
+    },
+    {
+      "privateSource": "lessoninfo",
+      "privateSourceName": "레슨인포",
+      "privateId": "board:20170316171033_6494:7745",
+      "privateTitle": "용인시 초등학교 초1.2맞춤형 프로그램 개인위탁 외부강사 모집공고(난타) (~12/31) N",
+      "provinces": [
+        "경기"
+      ],
+      "registered": "2026-12-28",
+      "url": "https://www.lessoninfo.co.kr/board/board.php?bo_table=20170316171033_6494&board_code=20130529164321_7227&code=&wr_no=7745",
+      "reason": "school-or-afterschool-private-post-with-no-official-candidate"
+    },
+    {
+      "privateSource": "lessoninfo",
+      "privateSourceName": "레슨인포",
+      "privateId": "board:20170316171033_6494:7744",
+      "privateTitle": "음악 기간제교원 채용 공고문 - 안성시 중학교 N",
+      "provinces": [
+        "경기"
+      ],
+      "registered": "2026-12-28",
+      "url": "https://www.lessoninfo.co.kr/board/board.php?bo_table=20170316171033_6494&board_code=20130529164321_7227&code=&wr_no=7744",
+      "reason": "school-or-afterschool-private-post-with-no-official-candidate"
+    },
     {
       "privateSource": "lessoninfo",
       "privateSourceName": "레슨인포",
