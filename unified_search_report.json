@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-28T18:07:53+09:00",
+  "generatedAt": "2026-12-28T21:21:29+09:00",
   "policy": "unified-search-v3-private-source-labelled-user-judgment",
   "canonicalOfficialJobs": 15686,
   "canonicalFoundationOfficialJobs": 9,
-  "canonicalPrivateJobs": 5108,
+  "canonicalPrivateJobs": 5109,
   "selectedCanonicalOfficialJobs": 3935,
   "selectedFoundationOfficialJobs": 0,
   "selectedOfficialJobs": 3935,
-  "selectedPrivateJobs": 4797,
-  "publishedJobs": 8698,
+  "selectedPrivateJobs": 4798,
+  "publishedJobs": 8699,
   "perFeed": {
     "official": 3935,
-    "private": 4763
+    "private": 4764
   },
   "privateSources": {
     "lessoninfo": {
@@ -27,14 +27,14 @@
       "lastVerifiedAt": "2026-12-28T17:09:11+09:00",
       "verificationFreshness": {
         "state": "fresh",
-        "ageHours": 0.98,
+        "ageHours": 4.21,
         "maxAgeHours": 6,
         "evidenceAt": "2026-12-28T17:09:11+09:00"
       },
       "missingAfterCount": 0,
       "detailErrorCount": 0,
       "publicationPolicy": "live-only-closed-excluded-14d-unknown-window",
-      "unverifiedLinkCount": 341,
+      "unverifiedLinkCount": 195,
       "displayedAsPrivate": 361
     },
     "cleaneye": {
@@ -50,7 +50,7 @@
       "lastVerifiedAt": "2026-10-13T18:36:07+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1823.53,
+        "ageHours": 1826.76,
         "maxAgeHours": 24,
         "evidenceAt": "2026-10-13T18:36:07+09:00"
       },
@@ -66,22 +66,22 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "candidateCount": 4135,
-      "count": 4135,
-      "rawCandidateCount": 4135,
+      "candidateCount": 4136,
+      "count": 4136,
+      "rawCandidateCount": 4136,
       "excludedFromUnifiedCount": 0,
-      "lastVerifiedAt": "2026-12-28T11:53:56+09:00",
+      "lastVerifiedAt": "2026-12-28T18:38:24+09:00",
       "verificationFreshness": {
-        "state": "stale",
-        "ageHours": 6.24,
+        "state": "fresh",
+        "ageHours": 2.72,
         "maxAgeHours": 6,
-        "evidenceAt": "2026-12-28T11:53:43+09:00"
+        "evidenceAt": "2026-12-28T18:38:10+09:00"
       },
       "missingAfterCount": 0,
       "detailErrorCount": 0,
       "publicationPolicy": "verified-source",
       "unverifiedLinkCount": 0,
-      "displayedAsPrivate": 4135
+      "displayedAsPrivate": 4136
     },
     "artmore": {
       "name": "아트모아",
@@ -96,7 +96,7 @@
       "lastVerifiedAt": "2026-12-23T00:00:09+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 138.13,
+        "ageHours": 141.36,
         "maxAgeHours": 6,
         "evidenceAt": "2026-12-23T00:00:09+09:00"
       },
@@ -116,12 +116,12 @@
       "count": 31,
       "rawCandidateCount": 31,
       "excludedFromUnifiedCount": 0,
-      "lastVerifiedAt": "2026-12-28T11:40:03+09:00",
+      "lastVerifiedAt": "2026-12-28T18:24:29+09:00",
       "verificationFreshness": {
-        "state": "stale",
-        "ageHours": 6.46,
+        "state": "fresh",
+        "ageHours": 2.95,
         "maxAgeHours": 6,
-        "evidenceAt": "2026-12-28T11:40:03+09:00"
+        "evidenceAt": "2026-12-28T18:24:29+09:00"
       },
       "missingAfterCount": 0,
       "detailErrorCount": 0,
@@ -142,7 +142,7 @@
       "lastVerifiedAt": "2026-10-12T18:48:38+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1847.32,
+        "ageHours": 1850.55,
         "maxAgeHours": 12,
         "evidenceAt": "2026-10-12T18:48:38+09:00"
       },
@@ -165,7 +165,7 @@
       "lastVerifiedAt": "2026-10-12T02:45:15+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1863.38,
+        "ageHours": 1866.6,
         "maxAgeHours": 12,
         "evidenceAt": "2026-10-12T02:45:15+09:00"
       },
@@ -186,9 +186,7 @@
   "allPublicationEnabledSourcesFresh": false,
   "stalePrivateSources": [
     "cleaneye",
-    "jobteacher",
     "artmore",
-    "gonggonggangsa",
     "seekle",
     "boramyc"
   ],
@@ -222,8 +220,8 @@
       "excluded": 2,
       "out-of-scope": 21
     },
-    "selectedWithVerifiedDirectUrl": 0,
-    "selectedWithoutVerifiedDirectUrl": 395,
+    "selectedWithVerifiedDirectUrl": 146,
+    "selectedWithoutVerifiedDirectUrl": 249,
     "sourceLabeledCurrentSelected": 217,
     "unknownDeadlineExcluded": 222,
     "unverifiedLinkSelected": 169,
