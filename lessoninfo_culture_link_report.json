@@ -1,43 +1,32 @@
 {
-  "generatedAt": "2026-12-28T21:41:58+09:00",
-  "startedAt": "2026-12-28T21:31:30+09:00",
+  "generatedAt": "2026-12-29T13:06:57+09:00",
+  "startedAt": "2026-12-29T12:56:47+09:00",
   "policy": "lessoninfo-culture-cold-link-v2",
   "healthy": true,
-  "totalInputJobs": 217,
-  "expiredCultureRemoved": 2,
-  "expiredCultureExamples": [
-    {
-      "sourceIdentity": "culture:id:96159",
-      "title": "(사)한국사립미술관협회 지원사업 실무담당자 채용 공고(~12.22까지 서류접수)",
-      "applyEnd": "2026-12-22"
-    },
-    {
-      "sourceIdentity": "culture:id:96095",
-      "title": "2026 서울아트쇼 스태프를 모집합니다 ( ~ 12월 20일까지)",
-      "applyEnd": "2026-12-20"
-    }
-  ],
+  "totalInputJobs": 215,
+  "expiredCultureRemoved": 0,
+  "expiredCultureExamples": [],
   "eligibleCultureRows": 168,
-  "verifiedCultureRows": 146,
+  "verifiedCultureRows": 144,
   "verifiedOfficialRows": 130,
-  "verifiedLessoninfoRows": 16,
-  "unverifiedCultureRows": 22,
+  "verifiedLessoninfoRows": 14,
+  "unverifiedCultureRows": 24,
   "verificationMissingCount": 0,
   "verificationMissingExamples": [],
   "knownBadSentinels": [
     "culture:id:94673"
   ],
   "reasonCounts": {
-    "cold-browser-official-title-match": 41,
-    "cold-browser-id-title-match": 16,
-    "cold-browser-artmore-id-title-match": 89,
-    "cold-browser-route-mismatch": 22
+    "cold-browser-official-title-match": 36,
+    "cold-browser-id-title-match": 14,
+    "cold-browser-route-mismatch": 24,
+    "cold-browser-artmore-id-title-match": 94
   },
-  "artmoreFallbackAttemptedRows": 111,
-  "artmoreFallbackRecoveredRows": 89,
+  "artmoreFallbackAttemptedRows": 118,
+  "artmoreFallbackRecoveredRows": 94,
   "artmoreFallbackOutcomeCounts": {
-    "recovered": 89,
-    "artmore-title-mismatch": 22
+    "artmore-title-mismatch": 24,
+    "recovered": 94
   },
   "artmoreFallbackPolicy": "exact-rec-idx+detail-route+title+cold-mobile-v1"
 }
