@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-30T18:51:29+09:00",
+  "generatedAt": "2026-12-31T01:58:49+09:00",
   "policy": "unified-search-v3-private-source-labelled-user-judgment",
-  "canonicalOfficialJobs": 15793,
+  "canonicalOfficialJobs": 15539,
   "canonicalFoundationOfficialJobs": 9,
-  "canonicalPrivateJobs": 5076,
-  "selectedCanonicalOfficialJobs": 3256,
+  "canonicalPrivateJobs": 5086,
+  "selectedCanonicalOfficialJobs": 3071,
   "selectedFoundationOfficialJobs": 0,
-  "selectedOfficialJobs": 3256,
-  "selectedPrivateJobs": 4798,
-  "publishedJobs": 8039,
+  "selectedOfficialJobs": 3071,
+  "selectedPrivateJobs": 4802,
+  "publishedJobs": 7862,
   "perFeed": {
-    "official": 3256,
-    "private": 4783
+    "official": 3071,
+    "private": 4791
   },
   "privateSources": {
     "lessoninfo": {
@@ -27,7 +27,7 @@
       "lastVerifiedAt": "2026-12-28T21:28:52+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 45.38,
+        "ageHours": 52.5,
         "maxAgeHours": 6,
         "evidenceAt": "2026-12-28T21:28:52+09:00"
       },
@@ -35,7 +35,7 @@
       "detailErrorCount": 0,
       "publicationPolicy": "live-only-closed-excluded-14d-unknown-window",
       "unverifiedLinkCount": 200,
-      "displayedAsPrivate": 380
+      "displayedAsPrivate": 384
     },
     "cleaneye": {
       "name": "클린아이 잡플러스",
@@ -50,7 +50,7 @@
       "lastVerifiedAt": "2026-10-13T18:36:07+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1872.26,
+        "ageHours": 1879.38,
         "maxAgeHours": 24,
         "evidenceAt": "2026-10-13T18:36:07+09:00"
       },
@@ -72,8 +72,8 @@
       "excludedFromUnifiedCount": 0,
       "lastVerifiedAt": "2026-12-30T17:55:45+09:00",
       "verificationFreshness": {
-        "state": "fresh",
-        "ageHours": 0.93,
+        "state": "stale",
+        "ageHours": 8.05,
         "maxAgeHours": 6,
         "evidenceAt": "2026-12-30T17:55:34+09:00"
       },
@@ -96,7 +96,7 @@
       "lastVerifiedAt": "2026-12-30T11:15:54+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 7.59,
+        "ageHours": 14.72,
         "maxAgeHours": 6,
         "evidenceAt": "2026-12-30T11:15:54+09:00"
       },
@@ -112,22 +112,22 @@
       "publicationEnabled": true,
       "degraded": false,
       "ok": true,
-      "candidateCount": 22,
-      "count": 22,
-      "rawCandidateCount": 22,
-      "excludedFromUnifiedCount": 0,
-      "lastVerifiedAt": "2026-12-30T11:26:33+09:00",
+      "candidateCount": 26,
+      "count": 26,
+      "rawCandidateCount": 32,
+      "excludedFromUnifiedCount": 6,
+      "lastVerifiedAt": "2026-12-30T20:20:48+09:00",
       "verificationFreshness": {
-        "state": "stale",
-        "ageHours": 7.42,
+        "state": "fresh",
+        "ageHours": 5.63,
         "maxAgeHours": 6,
-        "evidenceAt": "2026-12-30T11:26:33+09:00"
+        "evidenceAt": "2026-12-30T20:20:48+09:00"
       },
       "missingAfterCount": 0,
       "detailErrorCount": 0,
       "publicationPolicy": "verified-source",
       "unverifiedLinkCount": 0,
-      "displayedAsPrivate": 22
+      "displayedAsPrivate": 26
     },
     "seekle": {
       "name": "시립광진청소년센터",
@@ -142,7 +142,7 @@
       "lastVerifiedAt": "2026-10-12T18:48:38+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1896.05,
+        "ageHours": 1903.17,
         "maxAgeHours": 12,
         "evidenceAt": "2026-10-12T18:48:38+09:00"
       },
@@ -165,7 +165,7 @@
       "lastVerifiedAt": "2026-10-12T02:45:15+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1912.1,
+        "ageHours": 1919.23,
         "maxAgeHours": 12,
         "evidenceAt": "2026-10-12T02:45:15+09:00"
       },
@@ -177,7 +177,7 @@
     }
   },
   "protectedOfficialIds": 17829,
-  "explicitOfficialAliasGroupsMerged": 15,
+  "explicitOfficialAliasGroupsMerged": 11,
   "exactUrlAliasGroupsMerged": 0,
   "ambiguousExplicitOfficialLinks": 0,
   "semanticDuplicatePolicy": "same-source/exact-official aliases only; preserve cross-private identities",
@@ -187,8 +187,8 @@
   "stalePrivateSources": [
     "lessoninfo",
     "cleaneye",
+    "jobteacher",
     "artmore",
-    "gonggonggangsa",
     "seekle",
     "boramyc"
   ],
@@ -228,6 +228,6 @@
     "unknownDeadlineExcluded": 222,
     "unverifiedLinkSelected": 169,
     "notice": "Source status/current and selected counts do not prove an open vacancy or clickable application destination.",
-    "displayedAsPrivateAfterDedup": 380
+    "displayedAsPrivateAfterDedup": 384
   }
 }
