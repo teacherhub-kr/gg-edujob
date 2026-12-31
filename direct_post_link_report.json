@@ -1,9 +1,9 @@
 {
   "policy": "search-result-card-exact-detail-or-nonclickable-v2",
   "totalRows": 7861,
-  "nonDirectBeforeRepair": 200,
+  "nonDirectBeforeRepair": 205,
   "recoveredRows": 0,
-  "nonDirectAfterRepair": 200,
+  "nonDirectAfterRepair": 205,
   "cultureFoundationRows": 65,
   "cultureFoundationNonDirectRows": 30,
   "recoveredExamples": [],
@@ -13,6 +13,51 @@
       "source": "레슨인포",
       "title": "(재)연수문화재단 2026년 제7차 직원(기간제근로자) 공개채용 공고",
       "school": "연수문화재단",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:96199",
+      "source": "레슨인포",
+      "title": "[오픈갤러리] AX 개발자-산업기능요원 채용(12월 즉시 병특 시작)",
+      "school": "오픈갤러리",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:96198",
+      "source": "레슨인포",
+      "title": "[오픈갤러리] 미술 작품 물류팀 채용",
+      "school": "오픈갤러리",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:96197",
+      "source": "레슨인포",
+      "title": "[오픈갤러리] 마케팅팀 채용",
+      "school": "오픈갤러리",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:96196",
+      "source": "레슨인포",
+      "title": "[오픈갤러리] 고객관리팀 채용",
+      "school": "오픈갤러리",
+      "url": "",
+      "reason": "lessoninfo-generic-or-missing-id",
+      "direct": false
+    },
+    {
+      "sourceIdentity": "culture:id:96195",
+      "source": "레슨인포",
+      "title": "[오픈갤러리] 학예팀 채용",
+      "school": "오픈갤러리",
       "url": "",
       "reason": "lessoninfo-generic-or-missing-id",
       "direct": false
@@ -862,51 +907,6 @@
       "url": "",
       "reason": "lessoninfo-generic-or-missing-id",
       "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95833",
-      "source": "레슨인포",
-      "title": "[놀씨어터] 블루스퀘어 Audience Officer 모집",
-      "school": "놀씨어터",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95832",
-      "source": "레슨인포",
-      "title": "[피크닉 piknic] 전시 주중 / 주말 운영 스태프 모집",
-      "school": "피크닉 piknic",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95831",
-      "source": "레슨인포",
-      "title": "국립합창단 1차 채용 공고(홍보마케팅, 합창단 악보관리)",
-      "school": "레슨인포 구인",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95830",
-      "source": "레슨인포",
-      "title": "공연 [점프] 국내 단체 세일즈 마케팅 담당자 모집",
-      "school": "점프",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
-    },
-    {
-      "sourceIdentity": "culture:id:95829",
-      "source": "레슨인포",
-      "title": "[라인문화재단] 미술관 공간기획, 운영기획, 운영관리, 상업시설 판매운영/공익재단 관리팀",
-      "school": "라인문화재단",
-      "url": "",
-      "reason": "lessoninfo-generic-or-missing-id",
-      "direct": false
     }
   ],
   "cultureFoundationExamples": [
@@ -951,7 +951,7 @@
       "source": "레슨인포",
       "title": "[서울문화재단] 문화예술지원사업 사무보조",
       "school": "서울문화재단",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96235",
+      "url": "https://www.lessoninfo.co.kr/culture-jobs/detail.php?id=96235",
       "reason": "cold-browser-verified-url",
       "direct": true
     },
