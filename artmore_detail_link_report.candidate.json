@@ -1,20 +1,51 @@
 {
-  "generatedAt": "2027-01-02T12:00:33+09:00",
+  "generatedAt": "2027-01-02T21:59:39+09:00",
   "source": "아트모아",
-  "healthy": true,
-  "detailCoverageComplete": true,
-  "candidateCount": 245,
-  "verifiedCount": 245,
-  "detailErrorCount": 0,
+  "healthy": false,
+  "detailCoverageComplete": false,
+  "candidateCount": 247,
+  "verifiedCount": 243,
+  "detailErrorCount": 4,
   "abnormalDrop": false,
   "previousCanonicalCount": 245,
   "candidateDropRatio": 0.0,
-  "errors": [],
-  "verifiedExamples": [
+  "errors": [
     {
       "sourceIdentity": "artmore:96334",
       "stableId": "96334",
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96334",
+      "error": "RuntimeError: detail body unexpectedly short after one retry"
+    },
+    {
+      "sourceIdentity": "artmore:96303",
+      "stableId": "96303",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96303",
+      "error": "RuntimeError: detail body unexpectedly short after one retry"
+    },
+    {
+      "sourceIdentity": "artmore:96257",
+      "stableId": "96257",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96257",
+      "error": "RuntimeError: detail body unexpectedly short after one retry"
+    },
+    {
+      "sourceIdentity": "artmore:96209",
+      "stableId": "96209",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96209",
+      "error": "RuntimeError: detail body unexpectedly short after one retry"
+    }
+  ],
+  "verifiedExamples": [
+    {
+      "sourceIdentity": "artmore:96336",
+      "stableId": "96336",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96336",
+      "httpStatus": 200
+    },
+    {
+      "sourceIdentity": "artmore:96335",
+      "stableId": "96335",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96335",
       "httpStatus": 200
     },
     {
@@ -111,12 +142,6 @@
       "sourceIdentity": "artmore:96304",
       "stableId": "96304",
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96304",
-      "httpStatus": 200
-    },
-    {
-      "sourceIdentity": "artmore:96303",
-      "stableId": "96303",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96303",
       "httpStatus": 200
     },
     {
