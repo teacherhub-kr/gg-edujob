@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2027-01-02T10:35:12+09:00",
+  "generatedAt": "2027-01-02T16:19:00+09:00",
   "policy": "unified-search-v3-private-source-labelled-user-judgment",
-  "canonicalOfficialJobs": 15808,
+  "canonicalOfficialJobs": 15821,
   "canonicalFoundationOfficialJobs": 9,
   "canonicalPrivateJobs": 5075,
-  "selectedCanonicalOfficialJobs": 3057,
+  "selectedCanonicalOfficialJobs": 3018,
   "selectedFoundationOfficialJobs": 0,
-  "selectedOfficialJobs": 3057,
+  "selectedOfficialJobs": 3018,
   "selectedPrivateJobs": 4796,
-  "publishedJobs": 7849,
+  "publishedJobs": 7810,
   "perFeed": {
-    "official": 3057,
+    "official": 3018,
     "private": 4792
   },
   "privateSources": {
@@ -27,7 +27,7 @@
       "lastVerifiedAt": "2026-12-28T21:28:52+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 109.11,
+        "ageHours": 114.84,
         "maxAgeHours": 6,
         "evidenceAt": "2026-12-28T21:28:52+09:00"
       },
@@ -50,7 +50,7 @@
       "lastVerifiedAt": "2026-10-13T18:36:07+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1935.98,
+        "ageHours": 1941.71,
         "maxAgeHours": 24,
         "evidenceAt": "2026-10-13T18:36:07+09:00"
       },
@@ -72,8 +72,8 @@
       "excludedFromUnifiedCount": 0,
       "lastVerifiedAt": "2027-01-02T09:16:39+09:00",
       "verificationFreshness": {
-        "state": "fresh",
-        "ageHours": 1.31,
+        "state": "stale",
+        "ageHours": 7.04,
         "maxAgeHours": 6,
         "evidenceAt": "2027-01-02T09:16:28+09:00"
       },
@@ -93,12 +93,12 @@
       "count": 244,
       "rawCandidateCount": 245,
       "excludedFromUnifiedCount": 1,
-      "lastVerifiedAt": "2027-01-02T05:30:04+09:00",
+      "lastVerifiedAt": "2027-01-02T12:00:33+09:00",
       "verificationFreshness": {
         "state": "fresh",
-        "ageHours": 5.09,
+        "ageHours": 4.31,
         "maxAgeHours": 6,
-        "evidenceAt": "2027-01-02T05:30:04+09:00"
+        "evidenceAt": "2027-01-02T12:00:33+09:00"
       },
       "missingAfterCount": 0,
       "detailErrorCount": 0,
@@ -118,8 +118,8 @@
       "excludedFromUnifiedCount": 0,
       "lastVerifiedAt": "2027-01-02T09:00:37+09:00",
       "verificationFreshness": {
-        "state": "fresh",
-        "ageHours": 1.58,
+        "state": "stale",
+        "ageHours": 7.31,
         "maxAgeHours": 6,
         "evidenceAt": "2027-01-02T09:00:37+09:00"
       },
@@ -142,7 +142,7 @@
       "lastVerifiedAt": "2026-10-12T18:48:38+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1959.78,
+        "ageHours": 1965.51,
         "maxAgeHours": 12,
         "evidenceAt": "2026-10-12T18:48:38+09:00"
       },
@@ -165,7 +165,7 @@
       "lastVerifiedAt": "2026-10-12T02:45:15+09:00",
       "verificationFreshness": {
         "state": "stale",
-        "ageHours": 1975.83,
+        "ageHours": 1981.56,
         "maxAgeHours": 12,
         "evidenceAt": "2026-10-12T02:45:15+09:00"
       },
@@ -187,6 +187,8 @@
   "stalePrivateSources": [
     "lessoninfo",
     "cleaneye",
+    "jobteacher",
+    "gonggonggangsa",
     "seekle",
     "boramyc"
   ],
